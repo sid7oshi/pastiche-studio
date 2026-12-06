@@ -38,6 +38,8 @@
 - First mlx-whisper run downloads whisper-large-v3-turbo (~1.6 GB, ~6 min) into ~/.cache/huggingface.
 - Hype/strobe edits: measured cuts/min counts flash frames. Read "idea rate" off the contact sheet separately.
 
+- `audio.cut_alignment`: the score is `cuts_on_onset_ratio`; `chance_ratio` is the random baseline. Report both, never chance alone.
+- vox-explainer genome now counts our own KNOCK-ON renders (3 of 5 refs): cite clean refs (vox-01/02) for targets.
 ## remotion (Knock On)
 - Use Node 24 (`export PATH=/opt/homebrew/bin:$PATH`). First headless launch can hang on "Waiting for root component" behind a macOS pop-up; it clears on retry.
 - Motion blur = N full `<Frame>` samples at opacity 1/(j+1), clamped to the last hard cut. Draw captions/kickers OUTSIDE the samples or they ghost.

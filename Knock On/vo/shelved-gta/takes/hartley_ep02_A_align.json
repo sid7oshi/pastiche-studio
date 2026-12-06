@@ -1,0 +1,866 @@
+[
+{
+"text": "[curious]",
+"type": "word",
+"start": 0.0,
+"end": 0.128
+},
+{
+"text": "One",
+"type": "word",
+"start": 0.16,
+"end": 0.32
+},
+{
+"text": "video",
+"type": "word",
+"start": 0.48,
+"end": 0.8
+},
+{
+"text": "game\u2026",
+"type": "word",
+"start": 0.88,
+"end": 1.4
+},
+{
+"text": "just",
+"type": "word",
+"start": 1.6,
+"end": 1.76
+},
+{
+"text": "cost",
+"type": "word",
+"start": 1.84,
+"end": 2.0
+},
+{
+"text": "America",
+"type": "word",
+"start": 2.08,
+"end": 2.56
+},
+{
+"text": "a",
+"type": "word",
+"start": 2.64,
+"end": 2.76
+},
+{
+"text": "billion",
+"type": "word",
+"start": 2.88,
+"end": 3.28
+},
+{
+"text": "dollars.",
+"type": "word",
+"start": 3.36,
+"end": 3.867
+},
+{
+"text": "[pause]",
+"type": "word",
+"start": 3.893,
+"end": 4.36
+},
+{
+"text": "Apparently.",
+"type": "word",
+"start": 4.4,
+"end": 5.2
+},
+{
+"text": "[sarcastic]",
+"type": "word",
+"start": 5.44,
+"end": 5.507
+},
+{
+"text": "One",
+"type": "word",
+"start": 5.52,
+"end": 5.6
+},
+{
+"text": "and",
+"type": "word",
+"start": 5.64,
+"end": 5.68
+},
+{
+"text": "a",
+"type": "word",
+"start": 5.76,
+"end": 5.8
+},
+{
+"text": "half",
+"type": "word",
+"start": 5.84,
+"end": 6.0
+},
+{
+"text": "million",
+"type": "word",
+"start": 6.24,
+"end": 6.56
+},
+{
+"text": "people",
+"type": "word",
+"start": 6.64,
+"end": 6.96
+},
+{
+"text": "called",
+"type": "word",
+"start": 7.04,
+"end": 7.2
+},
+{
+"text": "in",
+"type": "word",
+"start": 7.32,
+"end": 7.44
+},
+{
+"text": "sick",
+"type": "word",
+"start": 7.52,
+"end": 7.68
+},
+{
+"text": "for",
+"type": "word",
+"start": 7.76,
+"end": 7.92
+},
+{
+"text": "GTA",
+"type": "word",
+"start": 7.96,
+"end": 8.48
+},
+{
+"text": "6?",
+"type": "word",
+"start": 8.56,
+"end": 9.12
+},
+{
+"text": "[warmly]",
+"type": "word",
+"start": 9.28,
+"end": 9.344
+},
+{
+"text": "Let's",
+"type": "word",
+"start": 9.36,
+"end": 9.6
+},
+{
+"text": "knock",
+"type": "word",
+"start": 9.653,
+"end": 9.76
+},
+{
+"text": "it",
+"type": "word",
+"start": 9.84,
+"end": 9.92
+},
+{
+"text": "down.",
+"type": "word",
+"start": 10.04,
+"end": 10.36
+},
+{
+"text": "[curious]",
+"type": "word",
+"start": 10.56,
+"end": 10.62
+},
+{
+"text": "That",
+"type": "word",
+"start": 10.64,
+"end": 10.8
+},
+{
+"text": "billion",
+"type": "word",
+"start": 10.88,
+"end": 11.28
+},
+{
+"text": "first",
+"type": "word",
+"start": 11.36,
+"end": 11.52
+},
+{
+"text": "showed",
+"type": "word",
+"start": 11.6,
+"end": 11.76
+},
+{
+"text": "up",
+"type": "word",
+"start": 11.84,
+"end": 11.92
+},
+{
+"text": "in",
+"type": "word",
+"start": 11.96,
+"end": 12.0
+},
+{
+"text": "a",
+"type": "word",
+"start": 12.16,
+"end": 12.32
+},
+{
+"text": "Spanish",
+"type": "word",
+"start": 12.48,
+"end": 12.64
+},
+{
+"text": "news",
+"type": "word",
+"start": 12.72,
+"end": 12.88
+},
+{
+"text": "article\u2026",
+"type": "word",
+"start": 12.96,
+"end": 13.56
+},
+{
+"text": "with",
+"type": "word",
+"start": 13.6,
+"end": 13.84
+},
+{
+"text": "no",
+"type": "word",
+"start": 13.92,
+"end": 14.16
+},
+{
+"text": "source",
+"type": "word",
+"start": 14.28,
+"end": 14.4
+},
+{
+"text": "for",
+"type": "word",
+"start": 14.48,
+"end": 14.56
+},
+{
+"text": "the",
+"type": "word",
+"start": 14.6,
+"end": 14.64
+},
+{
+"text": "number.",
+"type": "word",
+"start": 14.8,
+"end": 15.12
+},
+{
+"text": "[mischievously]",
+"type": "word",
+"start": 15.28,
+"end": 15.4
+},
+{
+"text": "The",
+"type": "word",
+"start": 15.42,
+"end": 15.44
+},
+{
+"text": "maths",
+"type": "word",
+"start": 15.56,
+"end": 15.72
+},
+{
+"text": "is",
+"type": "word",
+"start": 15.76,
+"end": 15.84
+},
+{
+"text": "real,",
+"type": "word",
+"start": 15.92,
+"end": 16.12
+},
+{
+"text": "though.",
+"type": "word",
+"start": 16.16,
+"end": 16.68
+},
+{
+"text": "One",
+"type": "word",
+"start": 16.72,
+"end": 16.76
+},
+{
+"text": "and",
+"type": "word",
+"start": 16.8,
+"end": 16.88
+},
+{
+"text": "a",
+"type": "word",
+"start": 16.92,
+"end": 16.96
+},
+{
+"text": "half",
+"type": "word",
+"start": 17.04,
+"end": 17.12
+},
+{
+"text": "million",
+"type": "word",
+"start": 17.28,
+"end": 17.6
+},
+{
+"text": "workers\u2026",
+"type": "word",
+"start": 17.88,
+"end": 18.2
+},
+{
+"text": "times",
+"type": "word",
+"start": 18.24,
+"end": 18.48
+},
+{
+"text": "eight",
+"type": "word",
+"start": 18.56,
+"end": 18.72
+},
+{
+"text": "hours\u2026",
+"type": "word",
+"start": 18.8,
+"end": 19.24
+},
+{
+"text": "times",
+"type": "word",
+"start": 19.28,
+"end": 19.6
+},
+{
+"text": "eighty-three",
+"type": "word",
+"start": 19.68,
+"end": 20.08
+},
+{
+"text": "dollars",
+"type": "word",
+"start": 20.16,
+"end": 20.4
+},
+{
+"text": "an",
+"type": "word",
+"start": 20.44,
+"end": 20.48
+},
+{
+"text": "hour.",
+"type": "word",
+"start": 20.56,
+"end": 21.2
+},
+{
+"text": "One",
+"type": "word",
+"start": 21.28,
+"end": 21.36
+},
+{
+"text": "billion.",
+"type": "word",
+"start": 21.52,
+"end": 22.274
+},
+{
+"text": "[serious]",
+"type": "word",
+"start": 22.309,
+"end": 22.411
+},
+{
+"text": "But",
+"type": "word",
+"start": 22.446,
+"end": 22.48
+},
+{
+"text": "on",
+"type": "word",
+"start": 22.56,
+"end": 22.64
+},
+{
+"text": "a",
+"type": "word",
+"start": 22.8,
+"end": 22.907
+},
+{
+"text": "normal",
+"type": "word",
+"start": 23.013,
+"end": 23.12
+},
+{
+"text": "day,",
+"type": "word",
+"start": 23.2,
+"end": 23.56
+},
+{
+"text": "three",
+"type": "word",
+"start": 23.6,
+"end": 23.68
+},
+{
+"text": "point",
+"type": "word",
+"start": 23.84,
+"end": 24.08
+},
+{
+"text": "nine",
+"type": "word",
+"start": 24.16,
+"end": 24.24
+},
+{
+"text": "million",
+"type": "word",
+"start": 24.4,
+"end": 24.56
+},
+{
+"text": "Americans",
+"type": "word",
+"start": 24.64,
+"end": 25.12
+},
+{
+"text": "are",
+"type": "word",
+"start": 25.16,
+"end": 25.2
+},
+{
+"text": "already",
+"type": "word",
+"start": 25.28,
+"end": 25.68
+},
+{
+"text": "off",
+"type": "word",
+"start": 25.8,
+"end": 25.92
+},
+{
+"text": "work.",
+"type": "word",
+"start": 26.2,
+"end": 26.507
+},
+{
+"text": "And",
+"type": "word",
+"start": 26.533,
+"end": 26.56
+},
+{
+"text": "economists",
+"type": "word",
+"start": 26.64,
+"end": 27.04
+},
+{
+"text": "say",
+"type": "word",
+"start": 27.16,
+"end": 27.28
+},
+{
+"text": "most",
+"type": "word",
+"start": 27.36,
+"end": 27.52
+},
+{
+"text": "gamers",
+"type": "word",
+"start": 27.6,
+"end": 27.92
+},
+{
+"text": "didn't",
+"type": "word",
+"start": 28.0,
+"end": 28.24
+},
+{
+"text": "lose",
+"type": "word",
+"start": 28.36,
+"end": 28.48
+},
+{
+"text": "a",
+"type": "word",
+"start": 28.52,
+"end": 28.56
+},
+{
+"text": "day\u2026",
+"type": "word",
+"start": 28.64,
+"end": 29.12
+},
+{
+"text": "they",
+"type": "word",
+"start": 29.2,
+"end": 29.28
+},
+{
+"text": "moved",
+"type": "word",
+"start": 29.44,
+"end": 29.6
+},
+{
+"text": "one.",
+"type": "word",
+"start": 29.68,
+"end": 30.17
+},
+{
+"text": "[surprised]",
+"type": "word",
+"start": 30.18,
+"end": 30.23
+},
+{
+"text": "Meanwhile,",
+"type": "word",
+"start": 30.24,
+"end": 30.84
+},
+{
+"text": "GTA",
+"type": "word",
+"start": 30.88,
+"end": 31.28
+},
+{
+"text": "6",
+"type": "word",
+"start": 31.44,
+"end": 31.6
+},
+{
+"text": "made",
+"type": "word",
+"start": 31.72,
+"end": 31.84
+},
+{
+"text": "three",
+"type": "word",
+"start": 31.92,
+"end": 32.08
+},
+{
+"text": "point",
+"type": "word",
+"start": 32.16,
+"end": 32.48
+},
+{
+"text": "seven",
+"type": "word",
+"start": 32.64,
+"end": 32.8
+},
+{
+"text": "nine",
+"type": "word",
+"start": 32.88,
+"end": 32.96
+},
+{
+"text": "billion",
+"type": "word",
+"start": 33.28,
+"end": 33.68
+},
+{
+"text": "dollars.",
+"type": "word",
+"start": 33.76,
+"end": 34.36
+},
+{
+"text": "In",
+"type": "word",
+"start": 34.4,
+"end": 34.64
+},
+{
+"text": "one",
+"type": "word",
+"start": 34.72,
+"end": 34.96
+},
+{
+"text": "day.",
+"type": "word",
+"start": 35.04,
+"end": 35.56
+},
+{
+"text": "[pause]",
+"type": "word",
+"start": 35.84,
+"end": 35.87
+},
+{
+"text": "[curious]",
+"type": "word",
+"start": 35.88,
+"end": 35.91
+},
+{
+"text": "So\u2026",
+"type": "word",
+"start": 35.92,
+"end": 36.52
+},
+{
+"text": "did",
+"type": "word",
+"start": 36.56,
+"end": 36.72
+},
+{
+"text": "GTA",
+"type": "word",
+"start": 36.8,
+"end": 37.2
+},
+{
+"text": "6",
+"type": "word",
+"start": 37.28,
+"end": 37.52
+},
+{
+"text": "cause",
+"type": "word",
+"start": 37.6,
+"end": 37.76
+},
+{
+"text": "a",
+"type": "word",
+"start": 37.84,
+"end": 37.92
+},
+{
+"text": "billion-dollar",
+"type": "word",
+"start": 38.0,
+"end": 38.4
+},
+{
+"text": "sick",
+"type": "word",
+"start": 38.48,
+"end": 38.64
+},
+{
+"text": "day?",
+"type": "word",
+"start": 38.72,
+"end": 39.36
+},
+{
+"text": "[short",
+"type": "word",
+"start": 39.38,
+"end": 39.42
+},
+{
+"text": "pause]",
+"type": "word",
+"start": 39.44,
+"end": 39.48
+},
+{
+"text": "[warmly]",
+"type": "word",
+"start": 39.5,
+"end": 39.58
+},
+{
+"text": "Mostly",
+"type": "word",
+"start": 39.6,
+"end": 39.92
+},
+{
+"text": "false.",
+"type": "word",
+"start": 40.0,
+"end": 40.64
+},
+{
+"text": "The",
+"type": "word",
+"start": 40.667,
+"end": 40.693
+},
+{
+"text": "money",
+"type": "word",
+"start": 40.72,
+"end": 40.96
+},
+{
+"text": "didn't",
+"type": "word",
+"start": 41.04,
+"end": 41.28
+},
+{
+"text": "vanish\u2026",
+"type": "word",
+"start": 41.36,
+"end": 41.92
+},
+{
+"text": "it",
+"type": "word",
+"start": 42.0,
+"end": 42.08
+},
+{
+"text": "changed",
+"type": "word",
+"start": 42.24,
+"end": 42.4
+},
+{
+"text": "hands.",
+"type": "word",
+"start": 42.6,
+"end": 43.12
+},
+{
+"text": "[excited]",
+"type": "word",
+"start": 43.143,
+"end": 43.234
+},
+{
+"text": "That's",
+"type": "word",
+"start": 43.257,
+"end": 43.36
+},
+{
+"text": "the",
+"type": "word",
+"start": 43.44,
+"end": 43.48
+},
+{
+"text": "knock-on",
+"type": "word",
+"start": 43.52,
+"end": 43.84
+},
+{
+"text": "effect.",
+"type": "word",
+"start": 44.04,
+"end": 44.48
+},
+{
+"text": "Follow",
+"type": "word",
+"start": 44.6,
+"end": 44.72
+},
+{
+"text": "for",
+"type": "word",
+"start": 44.8,
+"end": 44.88
+},
+{
+"text": "the",
+"type": "word",
+"start": 44.92,
+"end": 44.96
+},
+{
+"text": "next",
+"type": "word",
+"start": 45.04,
+"end": 45.2
+},
+{
+"text": "weird",
+"type": "word",
+"start": 45.28,
+"end": 45.52
+},
+{
+"text": "chain.",
+"type": "word",
+"start": 45.68,
+"end": 46.08
+}
+]
