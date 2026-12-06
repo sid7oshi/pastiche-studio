@@ -91,13 +91,13 @@ def sample_times(shots: list[tuple[float, float]], duration: float, max_frames: 
 
 def study(src: str, slug: str | None = None, genre: str = "other", speech: str = "auto",
           threshold: float = 12.0, max_frames: int = 48, notes: str | None = None, crop: str | None = None,
-          capture: str = "clean") -> Path:
+          capture: str = "clean", max_height: int = 1080) -> Path:
     """capture: clean (original file) | screen (screen recording) | phone (phone filming a screen).
     Non-clean captures keep their audio numbers in metrics.json but they are excluded from the genome."""
     if capture not in CAPTURES:
         raise ValueError(f"capture must be one of {CAPTURES}")
     if is_url(src):
-        path, source = fetch(src, genre)
+        path, source = fetch(src, genre, max_height=max_height)
     else:
         path = Path(src).expanduser().resolve()
         if not path.exists():

@@ -1,35 +1,39 @@
 {
  "film": {
-  "n_refs": 1,
+  "n_refs": 5,
   "refs": [
-   "film-01"
+   "film-01",
+   "gawx-artist-athlete",
+   "gawx-creative-process",
+   "gawx-cuerda-manual-trailer",
+   "gawx-your-space"
   ],
   "asl": 1.626,
-  "median_shot": 0.417,
+  "median_shot": 1.062,
   "cuts_per_min": 32.8,
-  "luma": 0.204,
-  "contrast": 0.199,
-  "saturation": 0.584,
-  "warmth": 0.122,
-  "motion_energy": 0.051,
-  "lufs": null,
-  "cuts_on_onset": null,
-  "wpm": null,
-  "n_clean_audio": 0,
+  "luma": 0.221,
+  "contrast": 0.148,
+  "saturation": 0.348,
+  "warmth": 0.059,
+  "motion_energy": 0.037,
+  "lufs": -13.9,
+  "cuts_on_onset": 0.245,
+  "wpm": 88.6,
+  "n_clean_audio": 4,
   "look_tags": [
    "low-key",
-   "moderate contrast",
-   "saturated",
+   "crushed blacks",
    "warm",
-   "crushed blacks"
+   "flat/soft contrast",
+   "natural saturation"
   ],
   "palette": [
+   "#100d0c",
+   "#120f11",
+   "#0b0b0c",
    "#090204",
-   "#291412",
-   "#5a341c",
-   "#865c41",
-   "#b7875e",
-   "#d4b796"
+   "#141412",
+   "#050707"
   ]
  },
  "lifestyle": {

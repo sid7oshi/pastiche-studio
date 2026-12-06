@@ -1,0 +1,360 @@
+{
+ "slug": "gawx-cuerda-manual-trailer",
+ "genre": "film",
+ "capture": "clean",
+ "studied_at": "2026-12-06T18:41:07",
+ "format": {
+  "width": 960,
+  "height": 720,
+  "aspect": "4:3",
+  "orientation": "horizontal",
+  "fps": 24.0,
+  "fps_exact": "24/1",
+  "duration": 50.689
+ },
+ "pacing": {
+  "shots": 14,
+  "cuts": 13,
+  "duration": 50.689,
+  "asl": 3.621,
+  "median_shot": 2.562,
+  "p10_shot": 1.792,
+  "p90_shot": 6.371,
+  "longest_shot": 6.958,
+  "cuts_per_min": 15.39,
+  "shot_length_buckets": {
+   "<0.5s": 0,
+   "0.5-1s": 0,
+   "1-2s": 4,
+   "2-4s": 4,
+   "4-8s": 6,
+   ">8s": 0
+  },
+  "pacing_curve": {
+   "window_s": 10.0,
+   "cuts": [
+    1,
+    3,
+    4,
+    4,
+    1,
+    0
+   ]
+  },
+  "asl_by_third": {
+   "open": 5.431,
+   "middle": 2.556,
+   "close": 3.813
+  },
+  "acceleration": "decays"
+ },
+ "cuts": [
+  {
+   "t": 6.958,
+   "score": 45.5
+  },
+  {
+   "t": 13.542,
+   "score": 54.2
+  },
+  {
+   "t": 16.292,
+   "score": 54.7
+  },
+  {
+   "t": 18.583,
+   "score": 23.3
+  },
+  {
+   "t": 20.375,
+   "score": 31.4
+  },
+  {
+   "t": 22.375,
+   "score": 47.3
+  },
+  {
+   "t": 27.458,
+   "score": 55.3
+  },
+  {
+   "t": 29.25,
+   "score": 35.1
+  },
+  {
+   "t": 31.625,
+   "score": 38.1
+  },
+  {
+   "t": 36.125,
+   "score": 27.1
+  },
+  {
+   "t": 37.833,
+   "score": 25.0
+  },
+  {
+   "t": 39.75,
+   "score": 35.1
+  },
+  {
+   "t": 45.625,
+   "score": 57.7
+  }
+ ],
+ "grade": {
+  "mean": {
+   "luma": 0.1628,
+   "contrast": 0.1357,
+   "saturation": 0.2855,
+   "warmth": 0.0244,
+   "tint": 0.0061,
+   "crushed_blacks": 0.1739,
+   "clipped_whites": 0.0
+  },
+  "shot_to_shot_spread": {
+   "luma": 0.0884,
+   "saturation": 0.1056,
+   "warmth": 0.0417
+  },
+  "split_tone": {
+   "shadows": {
+    "r-b": 0.0182,
+    "g-rb": 0.0009
+   },
+   "midtones": {
+    "r-b": 0.0466,
+    "g-rb": 0.0253
+   },
+   "highlights": {
+    "r-b": 0.0753,
+    "g-rb": 0.0327
+   }
+  },
+  "luma_histogram_10": [
+   0.5077,
+   0.2209,
+   0.1055,
+   0.0566,
+   0.0376,
+   0.0385,
+   0.0197,
+   0.0122,
+   0.0013,
+   0.0
+  ],
+  "look": [
+   "low-key",
+   "flat/soft contrast",
+   "natural saturation",
+   "neutral white balance",
+   "crushed blacks"
+  ]
+ },
+ "palette": [
+  {
+   "hex": "#141412",
+   "share": 0.2931
+  },
+  {
+   "hex": "#050707",
+   "share": 0.2519
+  },
+  {
+   "hex": "#2c241e",
+   "share": 0.1793
+  },
+  {
+   "hex": "#3d423d",
+   "share": 0.0755
+  },
+  {
+   "hex": "#63675b",
+   "share": 0.0648
+  },
+  {
+   "hex": "#899086",
+   "share": 0.0591
+  },
+  {
+   "hex": "#593c28",
+   "share": 0.0551
+  },
+  {
+   "hex": "#bcbaa3",
+   "share": 0.0213
+  }
+ ],
+ "motion": {
+  "mean_energy": 0.0234,
+  "p90_energy": 0.0551,
+  "still_ratio": 0.219,
+  "label": "lively",
+  "curve_5s": [
+   0.0297,
+   0.0237,
+   0.0176,
+   0.022,
+   0.0516,
+   0.0719,
+   0.0261,
+   0.023,
+   0.0411,
+   0.015,
+   0.0
+  ]
+ },
+ "audio": {
+  "has_audio": true,
+  "loudness": {
+   "integrated_lufs": -23.4,
+   "loudness_range_lu": 11.3,
+   "true_peak_dbfs": -4.9
+  },
+  "tempo": {
+   "bpm": 184.6,
+   "confidence": 0.217
+  },
+  "onsets_per_sec": 0.75,
+  "silence_ratio": 0.144,
+  "cut_alignment": {
+   "cuts_on_onset_ratio": 0.231,
+   "chance_ratio": 0.114,
+   "tolerance_s": 0.06,
+   "median_offset_ms": 103.8
+  }
+ },
+ "speech": {
+  "has_speech": true,
+  "language": "es",
+  "words": 48,
+  "wpm": 56.8,
+  "wpm_while_speaking": 146.0,
+  "speech_coverage": 0.389,
+  "pauses_over_600ms": 5,
+  "first_word_at": 1.08,
+  "cuts_vs_speech": {
+   "cut_mid_word": 0.462,
+   "cut_on_word_edge": 0.077,
+   "cut_in_pause": 0.462
+  },
+  "transcript_path": "media/derived/transcripts/gawx-cuerda-manual-trailer.json"
+ },
+ "frames": [
+  {
+   "n": 1,
+   "t": 1.078,
+   "shot": 1
+  },
+  {
+   "n": 2,
+   "t": 3.479,
+   "shot": 1
+  },
+  {
+   "n": 3,
+   "t": 5.392,
+   "shot": 1
+  },
+  {
+   "n": 4,
+   "t": 7.549,
+   "shot": 2
+  },
+  {
+   "n": 5,
+   "t": 10.25,
+   "shot": 2
+  },
+  {
+   "n": 6,
+   "t": 11.863,
+   "shot": 2
+  },
+  {
+   "n": 7,
+   "t": 14.917,
+   "shot": 3
+  },
+  {
+   "n": 8,
+   "t": 17.438,
+   "shot": 4
+  },
+  {
+   "n": 9,
+   "t": 19.479,
+   "shot": 5
+  },
+  {
+   "n": 10,
+   "t": 21.375,
+   "shot": 6
+  },
+  {
+   "n": 11,
+   "t": 24.917,
+   "shot": 7
+  },
+  {
+   "n": 12,
+   "t": 28.354,
+   "shot": 8
+  },
+  {
+   "n": 13,
+   "t": 30.438,
+   "shot": 9
+  },
+  {
+   "n": 14,
+   "t": 32.355,
+   "shot": 10
+  },
+  {
+   "n": 15,
+   "t": 33.875,
+   "shot": 10
+  },
+  {
+   "n": 16,
+   "t": 36.979,
+   "shot": 11
+  },
+  {
+   "n": 17,
+   "t": 38.792,
+   "shot": 12
+  },
+  {
+   "n": 18,
+   "t": 40.983,
+   "shot": 13
+  },
+  {
+   "n": 19,
+   "t": 42.688,
+   "shot": 13
+  },
+  {
+   "n": 20,
+   "t": 44.218,
+   "shot": 13
+  },
+  {
+   "n": 21,
+   "t": 46.375,
+   "shot": 14
+  },
+  {
+   "n": 22,
+   "t": 48.157,
+   "shot": 14
+  },
+  {
+   "n": 23,
+   "t": 49.611,
+   "shot": 14
+  }
+ ]
+}

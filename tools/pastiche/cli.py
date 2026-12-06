@@ -35,6 +35,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--notes")
     s.add_argument("--capture", default="clean", choices=["clean", "screen", "phone"],
                    help="how the reference was captured; non-clean audio is kept out of the genome")
+    s.add_argument("--max-height", type=int, default=1080, help="download resolution cap for URLs (720 is plenty for analysis)")
     s.add_argument("--crop", help="W:H:X:Y: analyse only this region (screen recordings, phone-filmed screens)")
 
     f = sub.add_parser("fetch")
@@ -64,7 +65,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if a.cmd == "study":
         from .study import study
-        study(a.src, a.slug, a.genre, a.speech, a.threshold, notes=a.notes, crop=a.crop, capture=a.capture)
+        study(a.src, a.slug, a.genre, a.speech, a.threshold, notes=a.notes, crop=a.crop, capture=a.capture, max_height=a.max_height)
     elif a.cmd == "fetch":
         from .fetch import fetch
         p, meta = fetch(a.url, a.genre)

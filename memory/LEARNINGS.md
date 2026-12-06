@@ -1,6 +1,7 @@
 # LEARNINGS: tool gotchas (grep this, don't cat it). One line each, grouped by tool. Newest last within a group.
 
 ## machine
+- Shell is zsh: unquoted `$var` is NOT word-split (`set -- $spec` gives one arg). Use a function with explicit args or `${=spec}`.
 - M2 Pro, macOS, Homebrew at /opt/homebrew. Plain `node` on PATH is v20 (~/.zshrc puts node@20 first); Node 26 = /opt/homebrew/bin/node. AE MCP needs Node ≥24.
 - The home directory (~) is itself a git repo ("first commit", 2024). This project has its OWN repo; never run git commands from ~.
 - Python toolkit runs on uv-managed CPython 3.12 in tools/.venv (system python3 is 3.15, too new for some wheels).
