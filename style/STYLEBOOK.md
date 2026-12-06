@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|---|---|---|
 | film | 5 | 1.626s | 32.8 | low-key, crushed blacks, warm | #100d0c #120f11 #0b0b0c #090204 #141412 | -13.9 | 0.245 | 88.6 |
 | lifestyle | 1 | 0.333s | 177.87 | low-key, moderate contrast, natural saturation | #030207 #1b1f24 #d6dcd8 #364a4c #707a76 | None | None | None |
-| vox-explainer | 2 | 5.135s | 8.92 | mid-key, desaturated, flat/soft contrast | #2b2b2a #edeced #1c1f26 #99989d #b0b7c0 | None | None | None |
+| vox-explainer | 5 | 4.555s | 11.98 | mid-key, cool, moderate contrast | #181b3c #2b2b2a #1a539d #19529d #edeced | -14.2 | 0.5 | 153.1 |
 
 <!-- GENOME:END -->
 Reading it: screen and phone captures don't count toward audio numbers (LUFS/hits/WPM show `None` until a clean source is studied).

@@ -1,0 +1,337 @@
+{
+ "slug": "knockon-ep01-v2",
+ "genre": "vox-explainer",
+ "capture": "clean",
+ "studied_at": "2026-12-06T20:44:45",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "aspect": "9:16",
+  "orientation": "vertical",
+  "fps": 30.0,
+  "fps_exact": "30/1",
+  "duration": 50.1
+ },
+ "pacing": {
+  "shots": 11,
+  "cuts": 10,
+  "duration": 50.1,
+  "asl": 4.555,
+  "median_shot": 4.367,
+  "p10_shot": 2.6,
+  "p90_shot": 7.067,
+  "longest_shot": 9.067,
+  "cuts_per_min": 11.98,
+  "shot_length_buckets": {
+   "<0.5s": 0,
+   "0.5-1s": 0,
+   "1-2s": 1,
+   "2-4s": 3,
+   "4-8s": 6,
+   ">8s": 1
+  },
+  "pacing_curve": {
+   "window_s": 10.0,
+   "cuts": [
+    3,
+    2,
+    3,
+    1,
+    1,
+    0
+   ]
+  },
+  "asl_by_third": {
+   "open": 3.76,
+   "middle": 4.467,
+   "close": 6.717
+  },
+  "acceleration": "decays"
+ },
+ "cuts": [
+  {
+   "t": 5.8,
+   "score": 22.5
+  },
+  {
+   "t": 7.133,
+   "score": 12.2
+  },
+  {
+   "t": 9.8,
+   "score": 14.0
+  },
+  {
+   "t": 13.8,
+   "score": 30.3
+  },
+  {
+   "t": 18.8,
+   "score": 23.6
+  },
+  {
+   "t": 23.933,
+   "score": 34.0
+  },
+  {
+   "t": 26.533,
+   "score": 13.2
+  },
+  {
+   "t": 29.6,
+   "score": 30.4
+  },
+  {
+   "t": 36.667,
+   "score": 45.3
+  },
+  {
+   "t": 45.733,
+   "score": 24.1
+  }
+ ],
+ "grade": {
+  "mean": {
+   "luma": 0.3363,
+   "contrast": 0.1972,
+   "saturation": 0.7041,
+   "warmth": -0.3475,
+   "tint": -0.025,
+   "crushed_blacks": 0.0336,
+   "clipped_whites": 0.0019
+  },
+  "shot_to_shot_spread": {
+   "luma": 0.0617,
+   "saturation": 0.0701,
+   "warmth": 0.0598
+  },
+  "split_tone": {
+   "shadows": {
+    "r-b": -0.3682,
+    "g-rb": -0.038
+   },
+   "midtones": {
+    "r-b": -0.4283,
+    "g-rb": -0.0275
+   },
+   "highlights": {
+    "r-b": 0.1269,
+    "g-rb": 0.0383
+   }
+  },
+  "luma_histogram_10": [
+   0.0568,
+   0.0865,
+   0.4853,
+   0.179,
+   0.0371,
+   0.0186,
+   0.0163,
+   0.0358,
+   0.0682,
+   0.0165
+  ],
+  "look": [
+   "mid-key",
+   "moderate contrast",
+   "saturated",
+   "cool",
+   "magenta tint"
+  ]
+ },
+ "palette": [
+  {
+   "hex": "#1a539d",
+   "share": 0.4
+  },
+  {
+   "hex": "#103d81",
+   "share": 0.3242
+  },
+  {
+   "hex": "#0b0e15",
+   "share": 0.073
+  },
+  {
+   "hex": "#cac8c5",
+   "share": 0.0564
+  },
+  {
+   "hex": "#5c7695",
+   "share": 0.0509
+  },
+  {
+   "hex": "#e8e5e0",
+   "share": 0.0443
+  },
+  {
+   "hex": "#e5bc49",
+   "share": 0.0259
+  },
+  {
+   "hex": "#9ba1a4",
+   "share": 0.0252
+  }
+ ],
+ "motion": {
+  "mean_energy": 0.0183,
+  "p90_energy": 0.0349,
+  "still_ratio": 0.005,
+  "label": "lively",
+  "curve_5s": [
+   0.0168,
+   0.0335,
+   0.0241,
+   0.0323,
+   0.0202,
+   0.0356,
+   0.0183,
+   0.0211,
+   0.0144,
+   0.0183
+  ]
+ },
+ "audio": {
+  "has_audio": true,
+  "loudness": {
+   "integrated_lufs": -14.5,
+   "loudness_range_lu": 2.7,
+   "true_peak_dbfs": -0.8
+  },
+  "tempo": {
+   "bpm": 86.1,
+   "confidence": 0.148
+  },
+  "onsets_per_sec": 2.2,
+  "silence_ratio": 0.005,
+  "cut_alignment": {
+   "cuts_on_onset_ratio": 0.8,
+   "chance_ratio": 0.268,
+   "tolerance_s": 0.06,
+   "median_offset_ms": -12.0
+  }
+ },
+ "speech": {
+  "has_speech": true,
+  "language": "en",
+  "words": 128,
+  "wpm": 153.3,
+  "wpm_while_speaking": 163.7,
+  "speech_coverage": 0.937,
+  "pauses_over_600ms": 1,
+  "first_word_at": 0.0,
+  "cuts_vs_speech": {
+   "cut_mid_word": 0.6,
+   "cut_on_word_edge": 0.3,
+   "cut_in_pause": 0.1
+  },
+  "transcript_path": "media/derived/transcripts/knockon-ep01-v2.json"
+ },
+ "frames": [
+  {
+   "n": 1,
+   "t": 1.222,
+   "shot": 1
+  },
+  {
+   "n": 2,
+   "t": 2.9,
+   "shot": 1
+  },
+  {
+   "n": 3,
+   "t": 4.888,
+   "shot": 1
+  },
+  {
+   "n": 4,
+   "t": 6.467,
+   "shot": 2
+  },
+  {
+   "n": 5,
+   "t": 8.467,
+   "shot": 3
+  },
+  {
+   "n": 6,
+   "t": 11.8,
+   "shot": 4
+  },
+  {
+   "n": 7,
+   "t": 13.441,
+   "shot": 4
+  },
+  {
+   "n": 8,
+   "t": 16.3,
+   "shot": 5
+  },
+  {
+   "n": 9,
+   "t": 18.329,
+   "shot": 5
+  },
+  {
+   "n": 10,
+   "t": 21.367,
+   "shot": 6
+  },
+  {
+   "n": 11,
+   "t": 23.217,
+   "shot": 6
+  },
+  {
+   "n": 12,
+   "t": 25.233,
+   "shot": 7
+  },
+  {
+   "n": 13,
+   "t": 28.067,
+   "shot": 8
+  },
+  {
+   "n": 14,
+   "t": 30.549,
+   "shot": 9
+  },
+  {
+   "n": 15,
+   "t": 33.133,
+   "shot": 9
+  },
+  {
+   "n": 16,
+   "t": 35.437,
+   "shot": 9
+  },
+  {
+   "n": 17,
+   "t": 37.88,
+   "shot": 10
+  },
+  {
+   "n": 18,
+   "t": 41.2,
+   "shot": 10
+  },
+  {
+   "n": 19,
+   "t": 42.768,
+   "shot": 10
+  },
+  {
+   "n": 20,
+   "t": 45.212,
+   "shot": 10
+  },
+  {
+   "n": 21,
+   "t": 47.917,
+   "shot": 11
+  }
+ ]
+}

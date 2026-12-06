@@ -1,0 +1,61 @@
+{
+ "L_q": [
+  0.96,
+  1.14,
+  1.23,
+  1.43,
+  2.41,
+  4.34,
+  7.86,
+  13.19,
+  20.31,
+  29.18,
+  37.02,
+  49.37,
+  69.28,
+  82.49,
+  88.19,
+  90.66,
+  92.41
+ ],
+ "tint": {
+  "shadows": [
+   -0.0,
+   -0.19
+  ],
+  "mids": [
+   -3.94,
+   3.92
+  ],
+  "highlights": [
+   -0.8,
+   10.32
+  ]
+ },
+ "chroma": {
+  "shadows": 9.09,
+  "mids": 18.94,
+  "highlights": 21.2
+ },
+ "share": {
+  "shadows": 0.566,
+  "mids": 0.242,
+  "highlights": 0.115
+ },
+ "vignette": 0.753,
+ "grain": 0.269,
+ "letterbox": {
+  "bars": false,
+  "crop": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "aspect": 1.371
+ },
+ "frames": 40,
+ "name": "Gawx Your Space",
+ "source": "gawx-your-space",
+ "summary": "black point L*1 (p1), shadows L*2, mid L*20, highlights L*69, white L*91 (p99) \u00b7 contrast p5-p95 81 \u00b7 shadows neutral, mids warm/green, highlights warm \u00b7 chroma 9/19/21 \u00b7 vignette 25% \u00b7 grain 0.27 \u00b7 aspect 1.371"
+}

@@ -37,3 +37,13 @@
 - Continuous animation (Vox map oners) has few cuts → contact sheets are topped up with time-based frames (min 18).
 - First mlx-whisper run downloads whisper-large-v3-turbo (~1.6 GB, ~6 min) into ~/.cache/huggingface.
 - Hype/strobe edits: measured cuts/min counts flash frames. Read "idea rate" off the contact sheet separately.
+
+## remotion (Knock On)
+- Use Node 24 (`export PATH=/opt/homebrew/bin:$PATH`). First headless launch can hang on "Waiting for root component" behind a macOS pop-up; it clears on retry.
+- Motion blur = N full `<Frame>` samples at opacity 1/(j+1), clamped to the last hard cut. Draw captions/kickers OUTSIDE the samples or they ghost.
+- Numbers under blur smear: snap the counter's time to the held drawing (`snap()` must match POSTER/FPS: 15 dps → `round((t+1/60)*15)/15`).
+- Highlighter: reveal with clip-path inset, never opacity/scaleX ramps (half-transparent strokes read as "half done").
+- d3-geo needs clockwise outer rings; pyshp's `__geo_interface__` can hand back CCW → fill covers the globe. Rewind if geoArea > 2π.
+## voice (ElevenLabs MCP)
+- `creative_generate_speech` (eleven_v4) returns per-word alignment in `creative_get_flow_run_status` → skip whisper; drop `[tags]` and dashes.
+- Free tier: 10k chars/month (868 chars per 47 s take), non-commercial + attribution. Wikimedia thumbs: request standard widths (1280px), odd widths 4xx.

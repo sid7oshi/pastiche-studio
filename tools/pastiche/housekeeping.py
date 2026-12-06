@@ -42,28 +42,12 @@ def diary(title: str, body: str = "") -> Path:
     return f
 
 
-SFX_EXT = {".wav", ".mp3", ".aif", ".aiff", ".flac", ".m4a", ".ogg"}
 
 
 def sfx_catalog(folders: list[Path]) -> Path:
-    """Index local SFX (name, duration, folder) into assets/sfx/catalog.tsv so /sfx can grep instead of listing disks."""
-    from .media import FFPROBE
-    rows = ["name\tseconds\tpath"]
-    for root in folders:
-        for f in sorted(Path(root).expanduser().rglob("*")):
-            if f.suffix.lower() not in SFX_EXT or any(p.startswith(".") or p == "CacheClip" for p in f.parts):
-                continue
-            try:
-                d = subprocess.run([FFPROBE, "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
-                                   capture_output=True, text=True, timeout=10).stdout.strip()
-                secs = f"{float(d):.2f}" if d else ""
-            except Exception:
-                secs = ""
-            rows.append(f"{f.stem}\t{secs}\t{str(f).replace(str(Path.home()), '~', 1)}")
-    out = paths.ASSETS / "sfx" / "catalog.tsv"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("\n".join(rows) + "\n")
-    return out
+    """Kept for callers of the old name: the licence-aware catalogue lives in sfxlib."""
+    from .sfxlib import catalog
+    return catalog(folders)
 
 
 def doctor() -> list[tuple[str, bool, str]]:
@@ -100,4 +84,13 @@ def doctor() -> list[tuple[str, bool, str]]:
     for s in ("premiere-pro", "aftereffects", "blender"):
         add(f"MCP registered: {s}", s in servers, "bash scripts/setup.sh")
     add("vendor submodules checked out", (paths.VENDOR / "ghost-editor/SKILL.md").exists(), "git submodule update --init --depth 1")
+    try:
+        import google.genai  # noqa: F401
+        add("google-genai (clone / editlog / copylook --describe)", True)
+    except ImportError:
+        add("google-genai (clone / editlog / copylook --describe)", False, "cd tools && uv sync")
+    from .gemini import api_key
+    add("Gemini key in .env (needed by clone, editlog)", api_key(),
+        "get one at https://aistudio.google.com/apikey, then add GEMINI_API_KEY=... to .env (gitignored)")
+    add("free SFX kit (media/sfx/mixkit)", any((paths.MEDIA / "sfx/mixkit").glob("*.wav")), "pastiche sfx-fetch")
     return checks

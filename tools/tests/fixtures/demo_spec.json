@@ -1,0 +1,29 @@
+{
+  "title": "demo: the document beat",
+  "width": 1280, "height": 720, "fps": 30, "duration": 4,
+  "background": "#F2EDE4", "grain": 0.05, "vignette": 0.2,
+  "layers": [
+    {"id": "card", "kind": "rect", "start": 0, "end": 4,
+     "style": {"fill": "#FFFFFF", "radius": 18, "shadow": "#00000055", "shadow_blur": 30, "shadow_y": 12},
+     "keys": [{"t": 0, "x": 240, "y": 800, "w": 800, "h": 420, "ease": "out"}, {"t": 0.6, "x": 240, "y": 150, "w": 800, "h": 420}]},
+    {"id": "hl", "kind": "rect", "start": 1.2, "end": 4, "style": {"fill": "#FFE14D"},
+     "keys": [{"t": 1.2, "x": 300, "y": 230, "w": 520, "h": 70, "reveal": 0, "ease": "inout"}, {"t": 1.7, "x": 300, "y": 230, "w": 520, "h": 70, "reveal": 1}]},
+    {"id": "head", "kind": "text", "text": "The Rate Went Up\nAgain.", "start": 0.6, "end": 4,
+     "style": {"font": "Georgia", "size": 64, "weight": 700, "fill": "#141414", "leading": 1.1},
+     "keys": [{"t": 0.6, "x": 300, "y": 225, "w": 680, "h": 150, "reveal": 0, "ease": "linear"}, {"t": 1.2, "x": 300, "y": 225, "w": 680, "h": 150, "reveal": 1}]},
+    {"id": "underline", "kind": "path", "path": "M0 60 C 30 40, 70 80, 100 50", "start": 1.8, "end": 4,
+     "style": {"stroke": "#E8372C", "stroke_width": 8},
+     "keys": [{"t": 1.8, "x": 300, "y": 380, "w": 500, "h": 30, "reveal": 0, "ease": "out"}, {"t": 2.3, "x": 300, "y": 380, "w": 500, "h": 30, "reveal": 1}]},
+    {"id": "badge", "kind": "group", "start": 2.4, "end": 4,
+     "keys": [{"t": 2.4, "x": 900, "y": 420, "w": 200, "h": 200, "scale": 0, "rotation": -20, "ease": "back"}, {"t": 2.9, "x": 900, "y": 420, "w": 200, "h": 200, "scale": 1, "rotation": 8}]},
+    {"id": "badge_disc", "parent": "badge", "kind": "ellipse", "start": 2.4, "end": 4,
+     "style": {"fill": "#E8372C", "fill2": "#B0201A", "angle": 180},
+     "keys": [{"t": 2.4, "x": 0, "y": 0, "w": 200, "h": 200}]},
+    {"id": "badge_txt", "parent": "badge", "kind": "text", "text": "+0.25%", "start": 2.4, "end": 4,
+     "style": {"font": "DIN Condensed", "size": 56, "weight": 700, "fill": "#FFFFFF", "align": "center", "caps": true, "tracking": 2},
+     "keys": [{"t": 2.4, "x": 0, "y": 68, "w": 200, "h": 64}]},
+    {"id": "photo", "kind": "plate", "text": "archival photo of the central bank", "start": 3.0, "end": 4,
+     "style": {"radius": 6},
+     "keys": [{"t": 3.0, "x": 60, "y": 470, "w": 260, "h": 180, "opacity": 0, "blur": 12, "ease": "expo"}, {"t": 3.4, "x": 60, "y": 470, "w": 260, "h": 180, "opacity": 1, "blur": 0}]}
+  ]
+}

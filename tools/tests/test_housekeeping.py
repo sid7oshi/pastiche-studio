@@ -34,4 +34,5 @@ def test_sfx_catalog(sandbox_root, tmp_path, synth_video):
     (lib / "notes.txt").write_text("x")
     out = housekeeping.sfx_catalog([lib])
     rows = out.read_text().splitlines()
-    assert rows[0] == "name\tseconds\tpath" and len(rows) == 2 and rows[1].startswith("Whoosh Fast\t")
+    assert rows[0] == "name\tseconds\tlicence\ttags\tpath" and len(rows) == 2 and rows[1].startswith("Whoosh Fast\t")
+    assert "unknown" in rows[1].split("\t")[2]

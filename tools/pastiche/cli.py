@@ -7,7 +7,16 @@
   pastiche genome                                                        rebuild style/INDEX.md, genome.json, STYLEBOOK numbers
   pastiche vendor-index                                                  rebuild the third-party skill router
   pastiche sfx-index [folders...]                                        catalogue local SFX into assets/sfx/catalog.tsv
-  pastiche sfx <words...>                                                search the SFX catalogue
+  pastiche sfx <words...> [--commercial]                                 search the SFX catalogue (licence-aware)
+  pastiche clone <url|file> [--slug S] [--brief "..."] [--author gemini|manual]   rebuild a motion piece as an editable spec
+  pastiche clone-render <slug> [--variant house] [--no-render]           re-render + re-score after editing spec.json
+  pastiche clone-remix <slug>                                            the clone in the house look (spec.house.json ...)
+  pastiche copylook make <ref|slug> --name N [--describe]                capture a look (LUT + look.json) into style/looks/
+  pastiche copylook apply <look> <clip> <out> [--strength 0.8]           grade a clip into a look, then measure the result
+  pastiche copylook split <look> <clip> <out.jpg> [--at s] | list        before/after still · list looks
+  pastiche editlog <slug>                                                Gemini edit log of a studied reference
+  pastiche gemini                                                        key + model check (never prints the key)
+  pastiche sfx-fetch                                                     fetch the free Mixkit kit into media/sfx/mixkit
   pastiche diary "<title>" ["<body>"]                                    append to memory/diary/<today>.md
   pastiche budget                                                        check the always-read files stay small
   pastiche doctor                                                        toolchain + MCP health
@@ -52,9 +61,62 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("genome")
     sub.add_parser("vendor-index")
     si = sub.add_parser("sfx-index")
-    si.add_argument("folders", nargs="*", default=[str(Path.home() / "Desktop/SFX"), str(paths.ASSETS / "sfx")])
+    si.add_argument("folders", nargs="*", help="default: ~/Desktop/SFX, media/sfx/mixkit, the CC0 pack, assets/sfx")
     sq = sub.add_parser("sfx")
     sq.add_argument("words", nargs="+")
+    sq.add_argument("--commercial", action="store_true", help="only CC0 / commercial-OK sounds")
+    sf = sub.add_parser("sfx-fetch")
+    sf.add_argument("--only", help="comma-separated kit ids")
+    sf.add_argument("--force", action="store_true")
+
+    cl = sub.add_parser("clone")
+    cl.add_argument("src")
+    cl.add_argument("--slug")
+    cl.add_argument("--brief", default="", help="a note for the rebuild, e.g. 'ignore the logo bug top-right'")
+    cl.add_argument("--author", default="gemini", choices=["gemini", "manual"])
+    cl.add_argument("--scene-seconds", type=float, default=6.0)
+    cl.add_argument("--revise", type=int, default=2, help="revision rounds for the worst scenes (0 = off)")
+    cl.add_argument("--workers", type=int, default=2)
+    cl.add_argument("--model", help="Gemini model id (default: newest pro the key can use)")
+    cl.add_argument("--no-render", action="store_true")
+    cl.add_argument("--render-width", type=int)
+    cr = sub.add_parser("clone-render")
+    cr.add_argument("slug")
+    cr.add_argument("--variant", default="", help="'' (the clone) or 'house'")
+    cr.add_argument("--no-render", action="store_true")
+    cr.add_argument("--render-width", type=int)
+    cm = sub.add_parser("clone-remix")
+    cm.add_argument("slug")
+    cm.add_argument("--no-render", action="store_true")
+    cm.add_argument("--render-width", type=int)
+
+    lk2 = sub.add_parser("copylook")
+    lsub = lk2.add_subparsers(dest="action", required=True)
+    lm = lsub.add_parser("make")
+    lm.add_argument("src", help="a file or a studied reference slug")
+    lm.add_argument("--name", required=True)
+    lm.add_argument("--frames", type=int, default=32)
+    lm.add_argument("--describe", action="store_true", help="add a Gemini colourist write-up (look.md)")
+    la = lsub.add_parser("apply")
+    la.add_argument("look")
+    la.add_argument("clip")
+    la.add_argument("out")
+    la.add_argument("--strength", type=float, default=1.0)
+    la.add_argument("--generic", action="store_true", help="use the generic LUT instead of measuring the clip")
+    la.add_argument("--grain", type=float, help="override grain (0 = none)")
+    la.add_argument("--no-vignette", action="store_true")
+    ls_ = lsub.add_parser("split")
+    ls_.add_argument("look")
+    ls_.add_argument("clip")
+    ls_.add_argument("out")
+    ls_.add_argument("--at", type=float)
+    ls_.add_argument("--strength", type=float, default=1.0)
+    lsub.add_parser("list")
+
+    el = sub.add_parser("editlog")
+    el.add_argument("slug")
+    el.add_argument("--model")
+    sub.add_parser("gemini")
     d = sub.add_parser("diary")
     d.add_argument("title")
     d.add_argument("body", nargs="?", default="")
@@ -91,18 +153,71 @@ def main(argv: list[str] | None = None) -> int:
         from .index import vendor_index
         print(vendor_index())
     elif a.cmd == "sfx-index":
-        from .housekeeping import sfx_catalog
-        out = sfx_catalog([Path(x) for x in a.folders])
+        from .sfxlib import catalog, default_folders
+        out = catalog([Path(x) for x in a.folders] if a.folders else default_folders())
         print(f"{len(out.read_text().splitlines()) - 1} sounds -> {paths.rel(out)}")
     elif a.cmd == "sfx":
-        cat = paths.ASSETS / "sfx" / "catalog.tsv"
-        if not cat.exists():
-            print("no catalogue yet: run `pastiche sfx-index`", file=sys.stderr)
-            return 1
-        words = [w.lower() for w in a.words]
-        for line in cat.read_text().splitlines()[1:]:
-            if all(w in line.split("\t")[0].lower() for w in words):
+        from .sfxlib import search
+        try:
+            for line in search(a.words, a.commercial):
                 print(line)
+        except FileNotFoundError as e:
+            print(e, file=sys.stderr)
+            return 1
+    elif a.cmd == "sfx-fetch":
+        from .sfxlib import catalog, default_folders, fetch_mixkit
+        r = fetch_mixkit(a.only.split(",") if a.only else None, a.force)
+        print(f"fetched {r['fetched']} ({r['total']} in {r['dir']})" + (f"; failed: {r['failed']}" if r["failed"] else ""))
+        out = catalog(default_folders())
+        print(f"catalogue: {len(out.read_text().splitlines()) - 1} sounds -> {paths.rel(out)}")
+        return 1 if r["failed"] else 0
+    elif a.cmd == "clone":
+        from .clone import pipeline
+        slug = a.slug or paths.slugify(Path(a.src).stem if not a.src.startswith("http") else a.src.rsplit("/", 1)[-1])
+        res = pipeline.run(a.src, slug, brief=a.brief, author_mode=a.author, scene_seconds=a.scene_seconds,
+                           revise=a.revise, workers=a.workers, render=not a.no_render, render_width=a.render_width,
+                           model_name=a.model)
+        if isinstance(res, Path):
+            print(f"prompt packs -> {paths.rel(res)}\nAuthor projects/clones/{slug}/scenes/scene-XX.json for each "
+                  f"scene (prompt.md has the rules + schema), then: pastiche clone-render {slug}")
+        else:
+            _clone_summary(res)
+    elif a.cmd == "clone-render":
+        from .clone import pipeline
+        res = pipeline.finish(a.slug, pipeline.load_spec(a.slug, a.variant), render=not a.no_render,
+                              render_width=a.render_width, variant=a.variant)
+        _clone_summary(res)
+    elif a.cmd == "clone-remix":
+        from .clone import pipeline
+        from .clone.remix import remix
+        res = pipeline.finish(a.slug, remix(pipeline.load_spec(a.slug)), render=not a.no_render,
+                              render_width=a.render_width, variant="house")
+        _clone_summary(res)
+    elif a.cmd == "copylook":
+        from . import copylook
+        if a.action == "make":
+            look = copylook.make(a.src, a.name, frames=a.frames, describe=a.describe)
+            print(f"{a.name}: {look['summary']}\n-> style/looks/{paths.slugify(a.name)}/ (look.json, generic.cube, reference.jpg)")
+        elif a.action == "apply":
+            r = copylook.apply(a.look, a.clip, a.out, strength=a.strength, generic=a.generic, grain=a.grain,
+                               vignette=not a.no_vignette)
+            print(json.dumps(r, indent=1))
+        elif a.action == "split":
+            print(copylook.split_still(a.clip, a.look, a.out, at=a.at, strength=a.strength))
+        else:
+            for lk_ in copylook.list_looks():
+                print(f"{lk_['name']:<28} {lk_['summary']}")
+    elif a.cmd == "editlog":
+        from .editlog import run as editlog_run
+        print(paths.rel(editlog_run(a.slug, a.model)))
+    elif a.cmd == "gemini":
+        from .gemini import status
+        st = status()
+        if not st["key"]:
+            print(f"no key: add GEMINI_API_KEY=... to {paths.ROOT / '.env'} (gitignored); get one at https://aistudio.google.com/apikey")
+            return 1
+        print(f"key: present · pro: {st['pro']} · flash: {st['flash']}" + (f" · error: {st['error']}" if st["error"] else ""))
+        return 1 if st["error"] else 0
     elif a.cmd == "diary":
         from .housekeeping import diary
         print(paths.rel(diary(a.title, a.body)))
@@ -120,6 +235,15 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{bad} missing")
         return 1 if bad else 0
     return 0
+
+
+def _clone_summary(res) -> None:
+    print(f"\n{res.slug}: mean RGB-SSIM {res.mean:.3f} over {len(res.scores)} scene(s), {len(res.spec.layers)} layers")
+    for k, v in res.files.items():
+        print(f"  {k:<8} {v}")
+    for w in res.warnings[:8]:
+        print(f"  ! {w}")
+    print(f"  report   projects/clones/{res.slug}/report{'.house' if res.spec.title.endswith('(house)') else ''}.md")
 
 
 if __name__ == "__main__":

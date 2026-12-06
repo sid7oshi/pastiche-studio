@@ -39,6 +39,11 @@ def detect_cuts(path: str | Path, threshold: float = 12.0, min_shot: float | Non
     (default 2 frames) merge.
     """
     d, fps = frame_differences(path)
+    return cuts_from_diffs(d, fps, threshold, min_shot)
+
+
+def cuts_from_diffs(d: np.ndarray, fps: float, threshold: float = 12.0, min_shot: float | None = None) -> list[dict]:
+    """detect_cuts on precomputed frame differences (so one decode can serve several thresholds)."""
     if not len(d):
         return []
     min_shot = min_shot if min_shot is not None else 2.0 / max(fps, 1.0)
