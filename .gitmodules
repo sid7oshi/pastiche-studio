@@ -1,6 +1,7 @@
 [submodule "vendor/premiere-mcp"]
 	path = vendor/premiere-mcp
 	url = https://github.com/hetpatel-11/Adobe_Premiere_Pro_MCP.git
+	ignore = dirty
 [submodule "vendor/ghost-editor"]
 	path = vendor/ghost-editor
 	url = https://github.com/kurbaitaev/ghost-editor.git

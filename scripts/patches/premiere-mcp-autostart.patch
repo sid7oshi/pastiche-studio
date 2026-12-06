@@ -1,0 +1,12 @@
+diff --git a/cep-plugin/bridge-cep.js b/cep-plugin/bridge-cep.js
+index 0b776cc..aca054f 100644
+--- a/cep-plugin/bridge-cep.js
++++ b/cep-plugin/bridge-cep.js
+@@ -316,6 +316,7 @@
+         this.loadConfig();
+         this.updateUI();
+         this.startCommandPolling();
++        this.startBridge(); // auto-start (claude editor)
+     };
+ 
+     MCPPremiereBridge.prototype.getTempDirectory = function() {

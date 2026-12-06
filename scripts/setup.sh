@@ -15,7 +15,10 @@ git submodule update --init --depth 1
 say "Python toolkit (tools/.venv, Python 3.12)"
 (cd tools && uv sync --group dev)
 
-say "Premiere connector build + CEP panel"
+say "Premiere connector build + CEP panel (with our auto-start patch)"
+if ! grep -q "auto-start (claude editor)" vendor/premiere-mcp/cep-plugin/bridge-cep.js; then
+  git -C vendor/premiere-mcp apply "$R/scripts/patches/premiere-mcp-autostart.patch"
+fi
 if [ ! -f vendor/premiere-mcp/dist/index.js ]; then
   (cd vendor/premiere-mcp && npm install && npm run build)
 fi
