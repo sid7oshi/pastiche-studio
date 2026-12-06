@@ -1,0 +1,38 @@
+# LEARNINGS: tool gotchas (grep this, don't cat it). One line each, grouped by tool. Newest last within a group.
+
+## machine
+- M2 Pro, macOS, Homebrew at /opt/homebrew. Plain `node` on PATH is v20 (~/.zshrc puts node@20 first); Node 26 = /opt/homebrew/bin/node. AE MCP needs Node ≥24.
+- The home directory (~) is itself a git repo ("first commit", 2024). This project has its OWN repo; never run git commands from ~.
+- Python toolkit runs on uv-managed CPython 3.12 in tools/.venv (system python3 is 3.15, too new for some wheels).
+
+## premiere
+- Premiere Pro 2027 (CEP runtime CSXS.12). Panel "MCP Bridge (CEP)" installed at ~/Library/Application Support/Adobe/CEP/extensions/MCPBridgeCEP; PlayerDebugMode set for CSXS 9–15.
+- Bridge temp dir /tmp/premiere-mcp-bridge must match PREMIERE_TEMP_DIR. The panel is patched (v1) to auto-start the bridge on load.
+- Panels are scanned only at launch: after installing or changing the panel, fully quit Premiere (Cmd+Q) and relaunch.
+- Premiere truncates source in/out given in float seconds → 1-frame gaps. Always pass (frame + 0.25)/fps. pr_build.mjs does this.
+- add_to_timeline_batch with linkAudio:false deletes an A-track clip of the SAME media starting on the SAME frame. Lay silent upper tracks BEFORE V1 dialogue.
+- speed_change / set_clip_speed_qe fail ("Illegal Parameter type") on recent builds. Slow-mo = ffmpeg minterpolate into media/derived/, then import.
+- add_transition_to_clip "Dip to Black" at the end works and verifies.
+- Mixed-resolution clips sit unscaled in the sequence (crop). Set the sequence to the delivery size and scale explicitly.
+- Imported items get ids like 000f4242; list_project_items maps names → ids for the EDL "sources" block.
+- An unsaved import is lost on a relaunch. save_project after imports.
+
+## after-effects
+- AE 2027 installed. The AE MCP (v0.3.2) only auto-finds 2024–2026 → AE_MCP_EXE points at the 2027 .app (set in MCP config + scripts/setup.sh).
+- Needs AE Preferences > Scripting & Expressions > "Allow Scripts to Write Files and Access Network" ON, plus macOS Automation permission for the terminal/Claude app.
+- A modal dialog (missing footage, crash recovery) blocks every script: instance.dialogs / instance.dismiss_dialog. Open projects via project.open to suppress the missing-files dialog.
+- Arbitrary ExtendScript (AE_MCP_ENABLE_EVAL) is OFF on purpose. Ask Gato before enabling it.
+- Every MCP call is one undo group. Back up (catalog → backup op) before big changes.
+
+## blender
+- Blender 5.3. Addon "MCP for Blender" installed + enabled persistently (blender_mcp.py in ~/Library/Application Support/Blender/5.3/scripts/addons). Server auto-starts when Blender opens.
+- MCP server started with DISABLE_TELEMETRY=true.
+
+## analysis (pastiche study)
+- ffmpeg scdet misses colour-only cuts (equal luma, e.g. red→blue graphics). We use our own RGB + histogram detector.
+- 60 fps captures of 24/30 fps content duplicate every other frame. The cut gate uses the local 75th percentile (not the median) to avoid false cuts.
+- Screen recordings often carry no system audio (refs came in at -42 to -48 LUFS). Use --capture screen|phone so audio stays out of the genome.
+- Phone-filmed screens / letterboxed captures: measure a full frame, then --crop W:H:X:Y (lifestyle-fastpaced-01 = 718:400:52:455, film-01 = 826:528:0:68).
+- Continuous animation (Vox map oners) has few cuts → contact sheets are topped up with time-based frames (min 18).
+- First mlx-whisper run downloads whisper-large-v3-turbo (~1.6 GB, ~6 min) into ~/.cache/huggingface.
+- Hype/strobe edits: measured cuts/min counts flash frames. Read "idea rate" off the contact sheet separately.

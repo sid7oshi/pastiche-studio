@@ -1,0 +1,304 @@
+{
+ "name": "NIGHT SHIFT v2",
+ "fps": "24000/1001",
+ "end_frame": 1800,
+ "items": [
+  {
+   "track": "V1",
+   "clip": "c05",
+   "in": 1448,
+   "out": 1594,
+   "at": 0,
+   "audio": true,
+   "note": "COLD OPEN: she sprints out of the dark, he is right behind her with the axe, he charges the lens"
+  },
+  {
+   "track": "V1",
+   "clip": "c07",
+   "in": 5634,
+   "out": 5849,
+   "at": 146,
+   "audio": true,
+   "note": "K: 'Hey' / 'Hey' / 'I just had the weirdest dream ever. I was in this warehouse and...'"
+  },
+  {
+   "track": "V1",
+   "clip": "c07",
+   "in": 5860,
+   "out": 6004,
+   "at": 613,
+   "audio": true,
+   "note": "VO: 'there was this maniac in a yellow suit, and he was chasing me... I just couldn't get away.'"
+  },
+  {
+   "track": "V1",
+   "clip": "c07",
+   "in": 6004,
+   "out": 6138,
+   "at": 757,
+   "audio": true,
+   "note": "VO: 'And he was chasing me just all through the warehouse, and we went up these stairs,'"
+  },
+  {
+   "track": "V1",
+   "clip": "c07",
+   "in": 2966,
+   "out": 3018,
+   "at": 949,
+   "audio": true,
+   "note": "VO (wide take): 'Like, every time I turned around, he was just right there.'"
+  },
+  {
+   "track": "V1",
+   "clip": "c07",
+   "in": 6138,
+   "out": 6263,
+   "at": 1169,
+   "audio": true,
+   "note": "VO: 'and he... got on top of me and was about to swing his axe'"
+  },
+  {
+   "track": "V1",
+   "clip": "c07",
+   "in": 6263,
+   "out": 6625,
+   "at": 1376,
+   "audio": true,
+   "note": "VO/K: 'and do me in, and then all of a sudden it was like I woke up. But it was so crazy.' 'That's terrible.' 'Yeah, it seems so real.' 'You need this more than I do.' 'Thanks.' + silence"
+  },
+  {
+   "track": "V2",
+   "clip": "c07",
+   "in": 6694,
+   "out": 6766,
+   "at": 146,
+   "audio": false,
+   "note": "kettle on the stove, morning quiet ('Hey.' 'Hey.' off screen)"
+  },
+  {
+   "track": "V2",
+   "clip": "c07",
+   "in": 7920,
+   "out": 7959,
+   "at": 270,
+   "audio": false,
+   "note": "roommate CU, listening (her pause)"
+  },
+  {
+   "track": "V2",
+   "clip": "c03",
+   "in": 2733,
+   "out": 2785,
+   "at": 309,
+   "audio": false,
+   "note": "FLASHBACK: empty aisle, light through the fog  ('...was in this warehouse')"
+  },
+  {
+   "track": "V2",
+   "clip": "c08",
+   "in": 465,
+   "out": 542,
+   "at": 361,
+   "audio": false,
+   "note": "she slips in behind the cabinet, glancing back"
+  },
+  {
+   "track": "V2",
+   "clip": "c06",
+   "in": 1160,
+   "out": 1224,
+   "at": 438,
+   "audio": false,
+   "note": "CU: she listens, eyes up"
+  },
+  {
+   "track": "V2",
+   "clip": "c03",
+   "in": 494,
+   "out": 552,
+   "at": 502,
+   "audio": false,
+   "note": "wide: a masked figure searching the aisles in the fog"
+  },
+  {
+   "track": "V2",
+   "clip": "c06",
+   "in": 1007,
+   "out": 1060,
+   "at": 560,
+   "audio": false,
+   "note": "CU: hand over her mouth, holding her breath"
+  },
+  {
+   "track": "V2",
+   "clip": "c01",
+   "in": 1592,
+   "out": 1667,
+   "at": 613,
+   "audio": false,
+   "note": "he emerges from the fog with the hatchet, turns to the lens ('there was this maniac in a yellow suit')"
+  },
+  {
+   "track": "V2",
+   "clip": "c03",
+   "in": 3524,
+   "out": 3629,
+   "at": 688,
+   "audio": false,
+   "note": "she looks over her shoulder, he's coming down the aisle, she bolts \u2014 one unbroken take ('...chasing me... couldn't get away')"
+  },
+  {
+   "track": "V2",
+   "clip": "c03",
+   "in": 3678,
+   "out": 3730,
+   "at": 793,
+   "audio": false,
+   "note": "he rushes past the lens, axe up ('...chasing me just all through the warehouse')"
+  },
+  {
+   "track": "V2",
+   "clip": "c09",
+   "in": 3601,
+   "out": 3632,
+   "at": 845,
+   "audio": false,
+   "note": "warehouse: she runs at the lens, him behind her in the dark"
+  },
+  {
+   "track": "V2",
+   "clip": "c10",
+   "in": 911,
+   "out": 974,
+   "at": 876,
+   "audio": false,
+   "note": "the stairs: she races up, he follows with the axe ('...we went up these stairs')"
+  },
+  {
+   "track": "V2",
+   "clip": "c10",
+   "in": 1539,
+   "out": 1580,
+   "at": 939,
+   "audio": false,
+   "note": "she scrambles up and looks back ('every time I turned around...')"
+  },
+  {
+   "track": "V2",
+   "clip": "c10",
+   "in": 1611,
+   "out": 1646,
+   "at": 980,
+   "audio": false,
+   "note": "...he was right there"
+  },
+  {
+   "track": "V2",
+   "clip": "c11",
+   "in": 583,
+   "out": 651,
+   "at": 1015,
+   "audio": false,
+   "note": "window room: she bursts in, he's in the doorway behind her"
+  },
+  {
+   "track": "V2",
+   "clip": "c11",
+   "in": 4575,
+   "out": 4622,
+   "at": 1083,
+   "audio": false,
+   "note": "he strides in, axe raised"
+  },
+  {
+   "track": "V2",
+   "clip": "c11",
+   "in": 2604,
+   "out": 2688,
+   "at": 1130,
+   "audio": false,
+   "note": "struggle, he takes her down ('and he...')"
+  },
+  {
+   "track": "V2",
+   "clip": "c11",
+   "in": 8924,
+   "out": 8954,
+   "at": 1214,
+   "audio": false,
+   "note": "overhead: pinned under the axe handle ('got on top of me')"
+  },
+  {
+   "track": "V2",
+   "clip": "c11",
+   "in": 9212,
+   "out": 9238,
+   "at": 1244,
+   "audio": false,
+   "note": "she looks up at him, terrified ('and was about to')"
+  },
+  {
+   "track": "V2",
+   "clip": "s11",
+   "in": 43,
+   "out": 168,
+   "at": 1270,
+   "audio": false,
+   "note": "HER POV, half speed: the mask stares down, the axe goes up and comes down ('swing his axe ... and do me in')"
+  },
+  {
+   "track": "V2",
+   "clip": "c02",
+   "in": 2682,
+   "out": 2751,
+   "at": 1395,
+   "audio": false,
+   "note": "BED: she gasps awake ('and then all of a sudden it was like I woke up')"
+  },
+  {
+   "track": "V2",
+   "clip": "c07",
+   "in": 9571,
+   "out": 9599,
+   "at": 1500,
+   "audio": false,
+   "note": "roommate CU: 'That's terrible.' (same line, her close-up take, word-aligned)"
+  },
+  {
+   "track": "V2",
+   "clip": "c07",
+   "in": 9613,
+   "out": 9641,
+   "at": 1573,
+   "audio": false,
+   "note": "roommate CU: 'You need this more than I do.' (word-aligned)"
+  },
+  {
+   "track": "V2",
+   "clip": "c07",
+   "in": 6819,
+   "out": 6864,
+   "at": 1642,
+   "audio": false,
+   "note": "the kettle: steam starting to rise"
+  },
+  {
+   "track": "V2",
+   "clip": "c07",
+   "in": 5193,
+   "out": 5244,
+   "at": 1687,
+   "audio": false,
+   "note": "she turns and looks over her shoulder"
+  },
+  {
+   "track": "V2",
+   "clip": "c01",
+   "in": 8159,
+   "out": 8221,
+   "at": 1738,
+   "audio": false,
+   "note": "THE MASK. (fade to black)"
+  }
+ ]
+}

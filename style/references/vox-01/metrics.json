@@ -1,0 +1,349 @@
+{
+ "slug": "vox-01",
+ "genre": "vox-explainer",
+ "capture": "screen",
+ "studied_at": "2026-12-06T18:27:56",
+ "format": {
+  "width": 2180,
+  "height": 1222,
+  "aspect": "41:23",
+  "orientation": "horizontal",
+  "fps": 60.0,
+  "fps_exact": "60/1",
+  "duration": 27.433
+ },
+ "pacing": {
+  "shots": 7,
+  "cuts": 6,
+  "duration": 27.433,
+  "asl": 3.919,
+  "median_shot": 1.6,
+  "p10_shot": 0.36,
+  "p90_shot": 9.743,
+  "longest_shot": 13.933,
+  "cuts_per_min": 13.12,
+  "shot_length_buckets": {
+   "<0.5s": 1,
+   "0.5-1s": 1,
+   "1-2s": 2,
+   "2-4s": 1,
+   "4-8s": 1,
+   ">8s": 1
+  },
+  "pacing_curve": {
+   "window_s": 10.0,
+   "cuts": [
+    4,
+    0,
+    2
+   ]
+  },
+  "asl_by_third": {
+   "open": 2.9,
+   "middle": 7.6,
+   "close": 1.767
+  },
+  "acceleration": "decays"
+ },
+ "cuts": [
+  {
+   "t": 0.15,
+   "score": 31.7
+  },
+  {
+   "t": 1.75,
+   "score": 31.7
+  },
+  {
+   "t": 8.7,
+   "score": 85.4
+  },
+  {
+   "t": 9.967,
+   "score": 89.4
+  },
+  {
+   "t": 23.9,
+   "score": 100.8
+  },
+  {
+   "t": 24.4,
+   "score": 31.7
+  }
+ ],
+ "grade": {
+  "mean": {
+   "luma": 0.535,
+   "contrast": 0.1369,
+   "saturation": 0.0402,
+   "warmth": 0.0049,
+   "tint": -0.0007,
+   "crushed_blacks": 0.0087,
+   "clipped_whites": 0.0602
+  },
+  "shot_to_shot_spread": {
+   "luma": 0.3243,
+   "saturation": 0.0324,
+   "warmth": 0.0097
+  },
+  "split_tone": {
+   "shadows": {
+    "r-b": 0.0062,
+    "g-rb": 0.0003
+   },
+   "midtones": {
+    "r-b": 0.0395,
+    "g-rb": -0.0003
+   },
+   "highlights": {
+    "r-b": -0.0057,
+    "g-rb": -0.0019
+   }
+  },
+  "luma_histogram_10": [
+   0.0207,
+   0.3973,
+   0.0377,
+   0.0269,
+   0.0134,
+   0.0178,
+   0.0261,
+   0.0266,
+   0.1114,
+   0.3219
+  ],
+  "look": [
+   "mid-key",
+   "flat/soft contrast",
+   "desaturated",
+   "neutral white balance",
+   "blown highlights"
+  ]
+ },
+ "palette": [
+  {
+   "hex": "#2b2b2a",
+   "share": 0.4058
+  },
+  {
+   "hex": "#edeced",
+   "share": 0.3767
+  },
+  {
+   "hex": "#ccd3d6",
+   "share": 0.0738
+  },
+  {
+   "hex": "#9da09e",
+   "share": 0.0553
+  },
+  {
+   "hex": "#53504e",
+   "share": 0.0381
+  },
+  {
+   "hex": "#13100a",
+   "share": 0.0281
+  },
+  {
+   "hex": "#86573d",
+   "share": 0.0198
+  },
+  {
+   "hex": "#086787",
+   "share": 0.0024
+  }
+ ],
+ "motion": {
+  "mean_energy": 0.0077,
+  "p90_energy": 0.0169,
+  "still_ratio": 0.51,
+  "label": "calm",
+  "curve_5s": [
+   0.011,
+   0.0405,
+   0.012,
+   0.0156,
+   0.0377,
+   0.003
+  ]
+ },
+ "audio": {
+  "has_audio": true,
+  "loudness": {
+   "integrated_lufs": -46.8,
+   "loudness_range_lu": 5.4,
+   "true_peak_dbfs": -23.3
+  },
+  "tempo": {
+   "bpm": 71.8,
+   "confidence": 0.361
+  },
+  "onsets_per_sec": 0.77,
+  "silence_ratio": 0.67,
+  "cut_alignment": {
+   "cuts_on_onset_ratio": 0.0,
+   "chance_ratio": 0.092,
+   "tolerance_s": 0.06,
+   "median_offset_ms": 558.4
+  }
+ },
+ "speech": {
+  "has_speech": true,
+  "language": "en",
+  "words": 2,
+  "wpm": 4.4,
+  "wpm_while_speaking": 250.0,
+  "speech_coverage": 0.017,
+  "pauses_over_600ms": 0,
+  "first_word_at": 4.58,
+  "cuts_vs_speech": {
+   "cut_mid_word": 0.0,
+   "cut_on_word_edge": 0.0,
+   "cut_in_pause": 1.0
+  },
+  "transcript_path": "media/derived/transcripts/vox-01.json"
+ },
+ "frames": [
+  {
+   "n": 1,
+   "t": 0.075,
+   "shot": 1
+  },
+  {
+   "n": 2,
+   "t": 0.95,
+   "shot": 2
+  },
+  {
+   "n": 3,
+   "t": 2.494,
+   "shot": 3
+  },
+  {
+   "n": 4,
+   "t": 3.325,
+   "shot": 3
+  },
+  {
+   "n": 5,
+   "t": 4.157,
+   "shot": 3
+  },
+  {
+   "n": 6,
+   "t": 5.225,
+   "shot": 3
+  },
+  {
+   "n": 7,
+   "t": 6.651,
+   "shot": 3
+  },
+  {
+   "n": 8,
+   "t": 7.482,
+   "shot": 3
+  },
+  {
+   "n": 9,
+   "t": 8.313,
+   "shot": 3
+  },
+  {
+   "n": 10,
+   "t": 9.333,
+   "shot": 4
+  },
+  {
+   "n": 11,
+   "t": 10.807,
+   "shot": 5
+  },
+  {
+   "n": 12,
+   "t": 11.638,
+   "shot": 5
+  },
+  {
+   "n": 13,
+   "t": 12.47,
+   "shot": 5
+  },
+  {
+   "n": 14,
+   "t": 13.301,
+   "shot": 5
+  },
+  {
+   "n": 15,
+   "t": 14.132,
+   "shot": 5
+  },
+  {
+   "n": 16,
+   "t": 14.964,
+   "shot": 5
+  },
+  {
+   "n": 17,
+   "t": 15.795,
+   "shot": 5
+  },
+  {
+   "n": 18,
+   "t": 16.933,
+   "shot": 5
+  },
+  {
+   "n": 19,
+   "t": 18.289,
+   "shot": 5
+  },
+  {
+   "n": 20,
+   "t": 19.12,
+   "shot": 5
+  },
+  {
+   "n": 21,
+   "t": 19.952,
+   "shot": 5
+  },
+  {
+   "n": 22,
+   "t": 20.783,
+   "shot": 5
+  },
+  {
+   "n": 23,
+   "t": 21.614,
+   "shot": 5
+  },
+  {
+   "n": 24,
+   "t": 22.445,
+   "shot": 5
+  },
+  {
+   "n": 25,
+   "t": 23.277,
+   "shot": 5
+  },
+  {
+   "n": 26,
+   "t": 24.15,
+   "shot": 6
+  },
+  {
+   "n": 27,
+   "t": 24.939,
+   "shot": 7
+  },
+  {
+   "n": 28,
+   "t": 25.917,
+   "shot": 7
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "enabledPlugins": {
+    "ui-ux-pro-max@ui-ux-pro-max-skill": false,
+    "andrej-karpathy-skills@karpathy-skills": false,
+    "superpowers@superpowers-dev": false
+  },
+  "permissions": {
+    "allow": [
+      "Bash(tools/.venv/bin/pastiche:*)",
+      "Bash(/opt/homebrew/bin/ffmpeg:*)",
+      "Bash(/opt/homebrew/bin/ffprobe:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(ffprobe:*)",
+      "Bash(/opt/homebrew/bin/node scripts/pr.mjs:*)",
+      "Bash(/opt/homebrew/bin/node scripts/pr_build.mjs:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Read(./style/**)",
+      "Read(./memory/**)",
+      "Read(./projects/**)",
+      "mcp__premiere-pro__get_project_info",
+      "mcp__premiere-pro__list_sequences",
+      "mcp__premiere-pro__list_sequence_tracks",
+      "mcp__premiere-pro__list_project_items",
+      "mcp__premiere-pro__verify_premiere_connection",
+      "mcp__aftereffects__ae_context",
+      "mcp__aftereffects__ae_project_info",
+      "mcp__aftereffects__ae_comp_info",
+      "mcp__aftereffects__ae_layer_info",
+      "mcp__aftereffects__ae_catalog",
+      "mcp__aftereffects__ae_render_frame",
+      "mcp__blender__get_scene_info",
+      "mcp__blender__get_object_info",
+      "mcp__blender__get_viewport_screenshot"
+    ],
+    "deny": [
+      "Read(./media/**/*.mov)",
+      "Read(./media/**/*.mp4)",
+      "Read(./media/**/*.wav)",
+      "Read(**/*.prproj)",
+      "Read(**/*.aep)",
+      "Read(./vendor/premiere-mcp/node_modules/**)"
+    ]
+  }
+}

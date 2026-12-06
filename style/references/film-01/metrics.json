@@ -1,0 +1,319 @@
+{
+ "slug": "film-01",
+ "genre": "film",
+ "capture": "screen",
+ "studied_at": "2026-12-06T18:28:49",
+ "format": {
+  "width": 826,
+  "height": 528,
+  "aspect": "36:23",
+  "orientation": "horizontal",
+  "fps": 60.0,
+  "fps_exact": "60/1",
+  "duration": 14.633
+ },
+ "pacing": {
+  "shots": 9,
+  "cuts": 8,
+  "duration": 14.633,
+  "asl": 1.626,
+  "median_shot": 0.417,
+  "p10_shot": 0.08,
+  "p90_shot": 4.653,
+  "longest_shot": 6.467,
+  "cuts_per_min": 32.8,
+  "shot_length_buckets": {
+   "<0.5s": 5,
+   "0.5-1s": 0,
+   "1-2s": 2,
+   "2-4s": 0,
+   "4-8s": 2,
+   ">8s": 0
+  },
+  "pacing_curve": {
+   "window_s": 10.0,
+   "cuts": [
+    5,
+    3
+   ]
+  },
+  "asl_by_third": {
+   "open": 4.2,
+   "middle": 0.808,
+   "close": 1.8
+  },
+  "acceleration": "flat"
+ },
+ "cuts": [
+  {
+   "t": 4.2,
+   "score": 19.1
+  },
+  {
+   "t": 5.7,
+   "score": 16.2
+  },
+  {
+   "t": 5.783,
+   "score": 21.5
+  },
+  {
+   "t": 7.367,
+   "score": 13.1
+  },
+  {
+   "t": 7.433,
+   "score": 13.1
+  },
+  {
+   "t": 13.9,
+   "score": 17.3
+  },
+  {
+   "t": 14.0,
+   "score": 19.1
+  },
+  {
+   "t": 14.417,
+   "score": 19.5
+  }
+ ],
+ "grade": {
+  "mean": {
+   "luma": 0.2042,
+   "contrast": 0.1988,
+   "saturation": 0.584,
+   "warmth": 0.1219,
+   "tint": -0.0221,
+   "crushed_blacks": 0.2936,
+   "clipped_whites": 0.0016
+  },
+  "shot_to_shot_spread": {
+   "luma": 0.0775,
+   "saturation": 0.1272,
+   "warmth": 0.065
+  },
+  "split_tone": {
+   "shadows": {
+    "r-b": 0.0726,
+    "g-rb": -0.0262
+   },
+   "midtones": {
+    "r-b": 0.2275,
+    "g-rb": -0.016
+   },
+   "highlights": {
+    "r-b": 0.1817,
+    "g-rb": 0.0135
+   }
+  },
+  "luma_histogram_10": [
+   0.4755,
+   0.1444,
+   0.1016,
+   0.0842,
+   0.0622,
+   0.0482,
+   0.0474,
+   0.0304,
+   0.0039,
+   0.0021
+  ],
+  "look": [
+   "low-key",
+   "moderate contrast",
+   "saturated",
+   "warm",
+   "crushed blacks",
+   "magenta tint"
+  ]
+ },
+ "palette": [
+  {
+   "hex": "#090204",
+   "share": 0.3236
+  },
+  {
+   "hex": "#291412",
+   "share": 0.2433
+  },
+  {
+   "hex": "#5a341c",
+   "share": 0.1362
+  },
+  {
+   "hex": "#865c41",
+   "share": 0.1083
+  },
+  {
+   "hex": "#b7875e",
+   "share": 0.0796
+  },
+  {
+   "hex": "#d4b796",
+   "share": 0.0506
+  },
+  {
+   "hex": "#41475c",
+   "share": 0.0423
+  },
+  {
+   "hex": "#79aedc",
+   "share": 0.016
+  }
+ ],
+ "motion": {
+  "mean_energy": 0.0508,
+  "p90_energy": 0.128,
+  "still_ratio": 0.18,
+  "label": "kinetic",
+  "curve_5s": [
+   0.0324,
+   0.0872,
+   0.0658
+  ]
+ },
+ "audio": {
+  "has_audio": true,
+  "loudness": {
+   "integrated_lufs": -41.9,
+   "loudness_range_lu": 9.1,
+   "true_peak_dbfs": -15.1
+  },
+  "tempo": {
+   "bpm": 92.3,
+   "confidence": 0.242
+  },
+  "onsets_per_sec": 2.53,
+  "silence_ratio": 0.603,
+  "cut_alignment": {
+   "cuts_on_onset_ratio": 0.25,
+   "chance_ratio": 0.306,
+   "tolerance_s": 0.06,
+   "median_offset_ms": -52.8
+  }
+ },
+ "speech": {
+  "has_speech": true,
+  "language": "en",
+  "words": 15,
+  "wpm": 61.5,
+  "wpm_while_speaking": 328.5,
+  "speech_coverage": 0.187,
+  "pauses_over_600ms": 4,
+  "first_word_at": 3.62,
+  "cuts_vs_speech": {
+   "cut_mid_word": 0.0,
+   "cut_on_word_edge": 0.375,
+   "cut_in_pause": 0.625
+  },
+  "transcript_path": "media/derived/transcripts/film-01.json"
+ },
+ "frames": [
+  {
+   "n": 1,
+   "t": 0.395,
+   "shot": 1
+  },
+  {
+   "n": 2,
+   "t": 1.186,
+   "shot": 1
+  },
+  {
+   "n": 3,
+   "t": 2.1,
+   "shot": 1
+  },
+  {
+   "n": 4,
+   "t": 2.768,
+   "shot": 1
+  },
+  {
+   "n": 5,
+   "t": 3.559,
+   "shot": 1
+  },
+  {
+   "n": 6,
+   "t": 4.35,
+   "shot": 2
+  },
+  {
+   "n": 7,
+   "t": 4.95,
+   "shot": 2
+  },
+  {
+   "n": 8,
+   "t": 5.742,
+   "shot": 3
+  },
+  {
+   "n": 9,
+   "t": 6.575,
+   "shot": 4
+  },
+  {
+   "n": 10,
+   "t": 7.4,
+   "shot": 5
+  },
+  {
+   "n": 11,
+   "t": 7.91,
+   "shot": 6
+  },
+  {
+   "n": 12,
+   "t": 8.701,
+   "shot": 6
+  },
+  {
+   "n": 13,
+   "t": 9.492,
+   "shot": 6
+  },
+  {
+   "n": 14,
+   "t": 10.667,
+   "shot": 6
+  },
+  {
+   "n": 15,
+   "t": 11.074,
+   "shot": 6
+  },
+  {
+   "n": 16,
+   "t": 11.865,
+   "shot": 6
+  },
+  {
+   "n": 17,
+   "t": 12.656,
+   "shot": 6
+  },
+  {
+   "n": 18,
+   "t": 13.447,
+   "shot": 6
+  },
+  {
+   "n": 19,
+   "t": 13.95,
+   "shot": 7
+  },
+  {
+   "n": 20,
+   "t": 14.208,
+   "shot": 8
+  },
+  {
+   "n": 21,
+   "t": 14.525,
+   "shot": 9
+  }
+ ]
+}

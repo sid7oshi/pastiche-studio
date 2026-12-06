@@ -1,0 +1,289 @@
+{
+ "slug": "vox-02",
+ "genre": "vox-explainer",
+ "capture": "screen",
+ "studied_at": "2026-12-06T18:28:20",
+ "format": {
+  "width": 2180,
+  "height": 1226,
+  "aspect": "16:9",
+  "orientation": "horizontal",
+  "fps": 60.0,
+  "fps_exact": "60/1",
+  "duration": 12.7
+ },
+ "pacing": {
+  "shots": 2,
+  "cuts": 1,
+  "duration": 12.7,
+  "asl": 6.35,
+  "median_shot": 6.35,
+  "p10_shot": 4.83,
+  "p90_shot": 7.87,
+  "longest_shot": 8.25,
+  "cuts_per_min": 4.72,
+  "shot_length_buckets": {
+   "<0.5s": 0,
+   "0.5-1s": 0,
+   "1-2s": 0,
+   "2-4s": 0,
+   "4-8s": 1,
+   ">8s": 1
+  },
+  "pacing_curve": {
+   "window_s": 10.0,
+   "cuts": [
+    1,
+    0
+   ]
+  },
+  "asl_by_third": {
+   "open": 8.25,
+   "middle": null,
+   "close": 4.45
+  },
+  "acceleration": "flat"
+ },
+ "cuts": [
+  {
+   "t": 8.25,
+   "score": 13.5
+  }
+ ],
+ "grade": {
+  "mean": {
+   "luma": 0.4296,
+   "contrast": 0.2361,
+   "saturation": 0.1564,
+   "warmth": -0.053,
+   "tint": -0.0039,
+   "crushed_blacks": 0.0,
+   "clipped_whites": 0.0062
+  },
+  "shot_to_shot_spread": {
+   "luma": 0.0188,
+   "saturation": 0.0254,
+   "warmth": 0.0101
+  },
+  "split_tone": {
+   "shadows": {
+    "r-b": -0.0399,
+    "g-rb": -0.0073
+   },
+   "midtones": {
+    "r-b": -0.0612,
+    "g-rb": -0.0026
+   },
+   "highlights": {
+    "r-b": -0.0259,
+    "g-rb": 0.0004
+   }
+  },
+  "luma_histogram_10": [
+   0.0745,
+   0.227,
+   0.0176,
+   0.0836,
+   0.1371,
+   0.1681,
+   0.1782,
+   0.0898,
+   0.0055,
+   0.0186
+  ],
+  "look": [
+   "mid-key",
+   "moderate contrast",
+   "desaturated",
+   "cool"
+  ]
+ },
+ "palette": [
+  {
+   "hex": "#1c1f26",
+   "share": 0.309
+  },
+  {
+   "hex": "#99989d",
+   "share": 0.1713
+  },
+  {
+   "hex": "#b0b7c0",
+   "share": 0.152
+  },
+  {
+   "hex": "#787b81",
+   "share": 0.1494
+  },
+  {
+   "hex": "#5c5f63",
+   "share": 0.1293
+  },
+  {
+   "hex": "#799ac0",
+   "share": 0.0612
+  },
+  {
+   "hex": "#f1f0f0",
+   "share": 0.0215
+  },
+  {
+   "hex": "#27bb86",
+   "share": 0.0063
+  }
+ ],
+ "motion": {
+  "mean_energy": 0.026,
+  "p90_energy": 0.0661,
+  "still_ratio": 0.208,
+  "label": "lively",
+  "curve_5s": [
+   0.0379,
+   0.0214,
+   0.0161
+  ]
+ },
+ "audio": {
+  "has_audio": true,
+  "loudness": {
+   "integrated_lufs": -48.2,
+   "loudness_range_lu": 8.0,
+   "true_peak_dbfs": -27.4
+  },
+  "tempo": {
+   "bpm": 95.7,
+   "confidence": 0.447
+  },
+  "onsets_per_sec": 0.24,
+  "silence_ratio": 0.878,
+  "cut_alignment": {
+   "cuts_on_onset_ratio": 0.0,
+   "chance_ratio": 0.031,
+   "tolerance_s": 0.06,
+   "median_offset_ms": 689.7
+  }
+ },
+ "speech": {
+  "has_speech": true,
+  "language": "en",
+  "words": 1,
+  "wpm": 4.7,
+  "wpm_while_speaking": 42.9,
+  "speech_coverage": 0.11,
+  "pauses_over_600ms": 0,
+  "first_word_at": 5.94,
+  "cuts_vs_speech": {
+   "cut_mid_word": 0.0,
+   "cut_on_word_edge": 0.0,
+   "cut_in_pause": 1.0
+  },
+  "transcript_path": "media/derived/transcripts/vox-02.json"
+ },
+ "frames": [
+  {
+   "n": 1,
+   "t": 0.552,
+   "shot": 1
+  },
+  {
+   "n": 2,
+   "t": 1.104,
+   "shot": 1
+  },
+  {
+   "n": 3,
+   "t": 1.657,
+   "shot": 1
+  },
+  {
+   "n": 4,
+   "t": 2.209,
+   "shot": 1
+  },
+  {
+   "n": 5,
+   "t": 2.761,
+   "shot": 1
+  },
+  {
+   "n": 6,
+   "t": 3.313,
+   "shot": 1
+  },
+  {
+   "n": 7,
+   "t": 4.125,
+   "shot": 1
+  },
+  {
+   "n": 8,
+   "t": 4.97,
+   "shot": 1
+  },
+  {
+   "n": 9,
+   "t": 5.522,
+   "shot": 1
+  },
+  {
+   "n": 10,
+   "t": 6.074,
+   "shot": 1
+  },
+  {
+   "n": 11,
+   "t": 6.626,
+   "shot": 1
+  },
+  {
+   "n": 12,
+   "t": 7.178,
+   "shot": 1
+  },
+  {
+   "n": 13,
+   "t": 7.73,
+   "shot": 1
+  },
+  {
+   "n": 14,
+   "t": 8.283,
+   "shot": 2
+  },
+  {
+   "n": 15,
+   "t": 8.835,
+   "shot": 2
+  },
+  {
+   "n": 16,
+   "t": 9.387,
+   "shot": 2
+  },
+  {
+   "n": 17,
+   "t": 9.939,
+   "shot": 2
+  },
+  {
+   "n": 18,
+   "t": 10.475,
+   "shot": 2
+  },
+  {
+   "n": 19,
+   "t": 11.043,
+   "shot": 2
+  },
+  {
+   "n": 20,
+   "t": 11.596,
+   "shot": 2
+  },
+  {
+   "n": 21,
+   "t": 12.148,
+   "shot": 2
+  }
+ ]
+}

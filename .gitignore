@@ -1,0 +1,39 @@
+# --- media never goes to git (GitHub: 100 MB/file hard limit; repo stays light) ---
+media/
+*.mov
+*.mp4
+*.m4v
+*.mxf
+*.avi
+*.mkv
+*.wav
+*.aif
+*.aiff
+*.mp3
+*.m4a
+*.flac
+*.exr
+*.psd
+*.blend
+*.blend1
+*.aep
+*.prproj
+*.prin
+Adobe Premiere Pro Auto-Save/
+Adobe Premiere Pro Audio Previews/
+Adobe Premiere Pro Captured and Generated/
+Adobe Premiere Pro Video Previews/
+Adobe After Effects Auto-Save/
+
+# --- python / node ---
+tools/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+
+# --- local / secrets ---
+.env
+.env.*
+.claude/settings.local.json
+.DS_Store

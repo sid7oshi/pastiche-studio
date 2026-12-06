@@ -1,0 +1,30 @@
+[submodule "vendor/premiere-mcp"]
+	path = vendor/premiere-mcp
+	url = https://github.com/hetpatel-11/Adobe_Premiere_Pro_MCP.git
+[submodule "vendor/ghost-editor"]
+	path = vendor/ghost-editor
+	url = https://github.com/kurbaitaev/ghost-editor.git
+[submodule "vendor/claude-shorts"]
+	path = vendor/claude-shorts
+	url = https://github.com/AgriciDaniel/claude-shorts.git
+[submodule "vendor/threejs-skills"]
+	path = vendor/threejs-skills
+	url = https://github.com/CloudAI-X/threejs-skills.git
+[submodule "vendor/explainer-video-skills"]
+	path = vendor/explainer-video-skills
+	url = https://github.com/iart-ai/explainer-video-skills.git
+[submodule "vendor/map-animation-skills"]
+	path = vendor/map-animation-skills
+	url = https://github.com/iart-ai/map-animation-skills.git
+[submodule "vendor/kinetic-typography-skills"]
+	path = vendor/kinetic-typography-skills
+	url = https://github.com/iart-ai/kinetic-typography-skills.git
+[submodule "vendor/motion-design-skills"]
+	path = vendor/motion-design-skills
+	url = https://github.com/iart-ai/motion-design-skills.git
+[submodule "vendor/data-animation-skills"]
+	path = vendor/data-animation-skills
+	url = https://github.com/iart-ai/data-animation-skills.git
+[submodule "vendor/b-roll-skills"]
+	path = vendor/b-roll-skills
+	url = https://github.com/iart-ai/b-roll-skills.git

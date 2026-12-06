@@ -1,0 +1,485 @@
+{
+ "title": "NIGHT SHIFT",
+ "fps": "24000/1001",
+ "segments": [
+  {
+   "clip": "c01",
+   "start": 287.996,
+   "end": 288.7885,
+   "beat": "COLD OPEN",
+   "note": "gas mask flash",
+   "in_frame": 6905,
+   "out_frame": 6924
+  },
+  {
+   "clip": "c11",
+   "start": 483.9835,
+   "end": 484.6091,
+   "beat": "COLD OPEN",
+   "note": "scream flash",
+   "in_frame": 11604,
+   "out_frame": 11619
+  },
+  {
+   "clip": "c11",
+   "start": 649.9827,
+   "end": 650.9837,
+   "beat": "COLD OPEN",
+   "note": "hands on locked knob",
+   "in_frame": 15584,
+   "out_frame": 15608
+  },
+  {
+   "clip": "c07",
+   "start": 277.6107,
+   "end": 280.4885,
+   "beat": "ORDINARY",
+   "note": "kettle on the stove",
+   "in_frame": 6656,
+   "out_frame": 6725
+  },
+  {
+   "clip": "c07",
+   "start": 49.0073,
+   "end": 53.0113,
+   "beat": "ORDINARY",
+   "note": "two-shot, girls chatting",
+   "in_frame": 1175,
+   "out_frame": 1271
+  },
+  {
+   "clip": "c07",
+   "start": 191.9835,
+   "end": 195.487,
+   "beat": "ORDINARY",
+   "note": "CU braided girl",
+   "in_frame": 4603,
+   "out_frame": 4687
+  },
+  {
+   "clip": "c07",
+   "start": 330.7888,
+   "end": 333.4998,
+   "beat": "ORDINARY",
+   "note": "CU roommate",
+   "in_frame": 7931,
+   "out_frame": 7996
+  },
+  {
+   "clip": "c07",
+   "start": 300.008,
+   "end": 302.5105,
+   "beat": "ORDINARY",
+   "note": "kettle starts to steam",
+   "in_frame": 7193,
+   "out_frame": 7253
+  },
+  {
+   "clip": "c02",
+   "start": 17.017,
+   "end": 21.9803,
+   "beat": "SLEEP",
+   "note": "asleep, restless",
+   "in_frame": 408,
+   "out_frame": 527
+  },
+  {
+   "clip": "c01",
+   "start": 8.5085,
+   "end": 12.5125,
+   "beat": "DREAM",
+   "note": "fog void",
+   "in_frame": 204,
+   "out_frame": 300
+  },
+  {
+   "clip": "c01",
+   "start": 63.9806,
+   "end": 68.9856,
+   "beat": "DREAM",
+   "note": "hazmat emerges from fog",
+   "in_frame": 1534,
+   "out_frame": 1654
+  },
+  {
+   "clip": "c08",
+   "start": 10.01,
+   "end": 13.013,
+   "beat": "DREAM",
+   "note": "empty machine room",
+   "in_frame": 240,
+   "out_frame": 312
+  },
+  {
+   "clip": "c08",
+   "start": 19.5195,
+   "end": 22.4808,
+   "beat": "DREAM",
+   "note": "girl leans in, hiding",
+   "in_frame": 468,
+   "out_frame": 539
+  },
+  {
+   "clip": "c06",
+   "start": 39.9983,
+   "end": 43.0013,
+   "beat": "DREAM",
+   "note": "CU girl, scared",
+   "in_frame": 959,
+   "out_frame": 1031
+  },
+  {
+   "clip": "c03",
+   "start": 19.019,
+   "end": 23.9823,
+   "beat": "DREAM",
+   "note": "hazmat searching the fog",
+   "in_frame": 456,
+   "out_frame": 575
+  },
+  {
+   "clip": "c03",
+   "start": 63.4801,
+   "end": 67.4841,
+   "beat": "DREAM",
+   "note": "girl hides, hazmat behind her",
+   "in_frame": 1522,
+   "out_frame": 1618
+  },
+  {
+   "clip": "c06",
+   "start": 49.0073,
+   "end": 52.0103,
+   "beat": "DREAM",
+   "note": "CU girl listening",
+   "in_frame": 1175,
+   "out_frame": 1247
+  },
+  {
+   "clip": "c03",
+   "start": 101.5181,
+   "end": 104.4794,
+   "beat": "DREAM",
+   "note": "axe passes the lens",
+   "in_frame": 2434,
+   "out_frame": 2505
+  },
+  {
+   "clip": "c08",
+   "start": 63.4801,
+   "end": 65.9826,
+   "beat": "DREAM",
+   "note": "girl peeks out",
+   "in_frame": 1522,
+   "out_frame": 1582
+  },
+  {
+   "clip": "c01",
+   "start": 281.1976,
+   "end": 282.991,
+   "beat": "DREAM",
+   "note": "gas mask CU",
+   "in_frame": 6742,
+   "out_frame": 6785
+  },
+  {
+   "clip": "c03",
+   "start": 203.9955,
+   "end": 206.9985,
+   "beat": "DREAM",
+   "note": "girl hiding, hazmat in background",
+   "in_frame": 4891,
+   "out_frame": 4963
+  },
+  {
+   "clip": "c03",
+   "start": 180.0132,
+   "end": 181.5147,
+   "beat": "DREAM",
+   "note": "girl whirls - spotted",
+   "in_frame": 4316,
+   "out_frame": 4352
+  },
+  {
+   "clip": "c03",
+   "start": 151.9852,
+   "end": 153.4867,
+   "beat": "CHASE",
+   "note": "hazmat raises axe",
+   "in_frame": 3644,
+   "out_frame": 3680
+  },
+  {
+   "clip": "c09",
+   "start": 4.5045,
+   "end": 7.007,
+   "beat": "CHASE",
+   "note": "hazmat out of blue smoke",
+   "in_frame": 108,
+   "out_frame": 168
+  },
+  {
+   "clip": "c05",
+   "start": 28.9873,
+   "end": 30.7808,
+   "beat": "CHASE",
+   "note": "girl runs the dock",
+   "in_frame": 695,
+   "out_frame": 738
+  },
+  {
+   "clip": "c05",
+   "start": 31.9903,
+   "end": 33.4918,
+   "beat": "CHASE",
+   "note": "hazmat charges lens",
+   "in_frame": 767,
+   "out_frame": 803
+  },
+  {
+   "clip": "c09",
+   "start": 148.9822,
+   "end": 150.9842,
+   "beat": "CHASE",
+   "note": "girl runs at camera",
+   "in_frame": 3572,
+   "out_frame": 3620
+  },
+  {
+   "clip": "c09",
+   "start": 111.4864,
+   "end": 112.4874,
+   "beat": "CHASE",
+   "note": "hazmat lunges",
+   "in_frame": 2673,
+   "out_frame": 2697
+  },
+  {
+   "clip": "c10",
+   "start": 12.8045,
+   "end": 14.8065,
+   "beat": "CHASE",
+   "note": "grabbed on the stairs",
+   "in_frame": 307,
+   "out_frame": 355
+  },
+  {
+   "clip": "c10",
+   "start": 39.9983,
+   "end": 41.4998,
+   "beat": "CHASE",
+   "note": "hazmat climbs after",
+   "in_frame": 959,
+   "out_frame": 995
+  },
+  {
+   "clip": "c04",
+   "start": 27.4858,
+   "end": 29.4878,
+   "beat": "CHASE",
+   "note": "hazmat through the hatch",
+   "in_frame": 659,
+   "out_frame": 707
+  },
+  {
+   "clip": "c10",
+   "start": 63.9806,
+   "end": 65.4821,
+   "beat": "CHASE",
+   "note": "girl scrambles up",
+   "in_frame": 1534,
+   "out_frame": 1570
+  },
+  {
+   "clip": "c11",
+   "start": 16.016,
+   "end": 18.018,
+   "beat": "CHASE",
+   "note": "empty window room",
+   "in_frame": 384,
+   "out_frame": 432
+  },
+  {
+   "clip": "c11",
+   "start": 24.1908,
+   "end": 26.4848,
+   "beat": "CHASE",
+   "note": "girl sprints across",
+   "in_frame": 580,
+   "out_frame": 635
+  },
+  {
+   "clip": "c11",
+   "start": 619.9944,
+   "end": 622.4969,
+   "beat": "TRAPPED",
+   "note": "knob won't turn",
+   "in_frame": 14865,
+   "out_frame": 14925
+  },
+  {
+   "clip": "c11",
+   "start": 104.0206,
+   "end": 105.9809,
+   "beat": "TRAPPED",
+   "note": "hazmat fills the doorway",
+   "in_frame": 2494,
+   "out_frame": 2541
+  },
+  {
+   "clip": "c11",
+   "start": 659.9927,
+   "end": 661.9947,
+   "beat": "TRAPPED",
+   "note": "knob, frantic",
+   "in_frame": 15824,
+   "out_frame": 15872
+  },
+  {
+   "clip": "c12",
+   "start": 24.6079,
+   "end": 25.9843,
+   "beat": "TRAPPED",
+   "note": "she looks back",
+   "in_frame": 590,
+   "out_frame": 623
+  },
+  {
+   "clip": "c12",
+   "start": 31.9903,
+   "end": 33.4918,
+   "beat": "TRAPPED",
+   "note": "hazmat soft in doorway",
+   "in_frame": 767,
+   "out_frame": 803
+  },
+  {
+   "clip": "c11",
+   "start": 668.0007,
+   "end": 669.0017,
+   "beat": "TRAPPED",
+   "note": "knob",
+   "in_frame": 16016,
+   "out_frame": 16040
+  },
+  {
+   "clip": "c11",
+   "start": 275.984,
+   "end": 278.987,
+   "beat": "KILL",
+   "note": "low angle, axe raised",
+   "in_frame": 6617,
+   "out_frame": 6689
+  },
+  {
+   "clip": "c11",
+   "start": 371.9966,
+   "end": 373.9986,
+   "beat": "KILL",
+   "note": "overhead attack",
+   "in_frame": 8919,
+   "out_frame": 8967
+  },
+  {
+   "clip": "c11",
+   "start": 484.6091,
+   "end": 485.6101,
+   "beat": "KILL",
+   "note": "scream",
+   "in_frame": 11619,
+   "out_frame": 11643
+  },
+  {
+   "clip": "c11",
+   "start": 316.608,
+   "end": 317.8175,
+   "beat": "KILL",
+   "note": "axe swings at lens",
+   "in_frame": 7591,
+   "out_frame": 7620
+  },
+  {
+   "clip": "c11",
+   "start": 600.5166,
+   "end": 602.0181,
+   "beat": "KILL",
+   "note": "her hand grips his wrist",
+   "in_frame": 14398,
+   "out_frame": 14434
+  },
+  {
+   "clip": "c11",
+   "start": 529.7793,
+   "end": 531.1973,
+   "beat": "KILL",
+   "note": "her face fades",
+   "in_frame": 12702,
+   "out_frame": 12736
+  },
+  {
+   "clip": "c02",
+   "start": 111.4864,
+   "end": 114.7813,
+   "beat": "WAKE",
+   "note": "GASPS awake",
+   "in_frame": 2673,
+   "out_frame": 2752
+  },
+  {
+   "clip": "c02",
+   "start": 55.5138,
+   "end": 57.8077,
+   "beat": "WAKE",
+   "note": "looks under the bed",
+   "in_frame": 1331,
+   "out_frame": 1386
+  },
+  {
+   "clip": "c07",
+   "start": 283.992,
+   "end": 285.994,
+   "beat": "TWIST",
+   "note": "kettle screaming steam",
+   "in_frame": 6809,
+   "out_frame": 6857
+  },
+  {
+   "clip": "c07",
+   "start": 352.0183,
+   "end": 354.9796,
+   "beat": "TWIST",
+   "note": "roommate smiles",
+   "in_frame": 8440,
+   "out_frame": 8511
+  },
+  {
+   "clip": "c07",
+   "start": 363.9886,
+   "end": 365.9906,
+   "beat": "TWIST",
+   "note": "roommate turns away",
+   "in_frame": 8727,
+   "out_frame": 8775
+  },
+  {
+   "clip": "c02",
+   "start": 155.9892,
+   "end": 158.4917,
+   "beat": "TWIST",
+   "note": "empty pillow",
+   "in_frame": 3740,
+   "out_frame": 3800
+  },
+  {
+   "clip": "c01",
+   "start": 340.5068,
+   "end": 342.0083,
+   "beat": "TWIST",
+   "note": "gas mask - END",
+   "in_frame": 8164,
+   "out_frame": 8200
+  }
+ ],
+ "total_frames": 2957,
+ "total_seconds": 123.332
+}
