@@ -5,9 +5,9 @@ import { C, kf, clamp, prog, boil } from './lib';
 import { FPS, WORDS, T, S } from './timing';
 
 const ENV = env as number[];
-const envAt = (t: number) => ENV[clamp(Math.round(t * FPS), 0, ENV.length - 1)] ?? 0;
+const envAtOf = (E: number[]) => (t: number) => E[clamp(Math.round(t * FPS), 0, E.length - 1)] ?? 0;
 
-type Expr = 'neutral' | 'aha' | 'doubt' | 'thinking' | 'smile';
+export type Expr = 'neutral' | 'aha' | 'doubt' | 'thinking' | 'smile';
 const exprAt = (t: number): Expr => {
   if (t >= T.chatgpt && t < T.chatgpt + 0.75) return 'aha';
   if (t >= S.fake && t < T.knock - 0.2) return 'doubt';
@@ -17,9 +17,8 @@ const exprAt = (t: number): Expr => {
 };
 
 /** Mouth shapes after the host model sheet's phoneme chart (A/E · I · O · M,B,P · smile). */
-const mouthFor = (t: number, ex: Expr) => {
-  const a = envAt(t);
-  const word = WORDS.find((w) => t >= w.s && t < w.e);
+const mouthFor = (t: number, ex: Expr, a: number, words: { w: string; s: number; e: number }[]) => {
+  const word = words.find((w) => t >= w.s && t < w.e);
   if (!word || a < 0.14) {
     if (ex === 'smile') return 'smile';
     if (ex === 'doubt') return 'slant';
@@ -67,31 +66,35 @@ const Mouth: React.FC<{ shape: string }> = ({ shape }) => {
 /** Host placement per scene: [time, x, y, scale]. He stands on the bottom edge of the frame (bleeds off it), so his
  *  face sits inside the 3:4 stage and his mouth stays clear of captions and sources. Hidden when y >= 1915.
  *  Mouth on screen = (x + 337·s, y + 489·s). */
-const HOOK: [number, number, number] = [652, 1006, 0.72]; // bottom-right, mouth ≈ (895, 1358)
-const BIG: [number, number, number] = [207, 700, 0.95]; // centre for "Sounds fake?", mouth ≈ (527, 1165)
-const OUT: [number, number, number] = [-10, 1290, 0.5]; // bottom-left, mouth ≈ (158, 1535)
-const PLACES: [number, number, number, number][] = [
+export const HOOK: [number, number, number] = [652, 1006, 0.72]; // bottom-right, mouth ≈ (895, 1358)
+export const BIG: [number, number, number] = [207, 700, 0.95]; // centre for "Sounds fake?", mouth ≈ (527, 1165)
+export const OUT: [number, number, number] = [-10, 1290, 0.5]; // bottom-left, mouth ≈ (158, 1535)
+const PLACES: Place[] = [
   [0, HOOK[0], 1940, HOOK[2]], [0.1, HOOK[0], 1940, HOOK[2]], [0.5, ...HOOK], [S.fake - 0.01, ...HOOK],
   [S.fake, ...BIG], [T.knock - 0.25, ...BIG], [T.knock + 0.25, BIG[0], 1940, BIG[2]],
   [S.verdict - 0.01, HOOK[0], 1940, HOOK[2]], [S.verdict + 0.35, ...HOOK], [S.outro - 0.01, ...HOOK],
   [S.outro, OUT[0], 1940, OUT[2]], [S.outro + 0.4, ...OUT],
 ];
 
-export const Host: React.FC<{ t: number; step: number }> = ({ t, step }) => {
-  const x = kf(t, PLACES.map(([tt, xx]) => [tt, xx]));
-  const y = kf(t, PLACES.map(([tt, , yy]) => [tt, yy]));
-  const s = kf(t, PLACES.map(([tt, , , ss]) => [tt, ss]));
-  const hiddenStretch = t > T.knock + 0.25 && t < S.verdict;
-  if (y >= 1915 || hiddenStretch) return null;
-  const ex = exprAt(t);
-  const a = envAt(t);
+export type Place = [number, number, number, number];
+/** Generic host rig: placement keys, expression track, VO envelope + words drive the mouth. */
+export const HostRig: React.FC<{
+  t: number; step: number; places: Place[]; exprAt: (t: number) => Expr; env: number[]; words: { w: string; s: number; e: number }[];
+  hidden?: (t: number) => boolean; sweat?: (t: number) => number; nodAt?: number; leanUntil?: number;
+}> = ({ t, step, places, exprAt: exAt, env: E, words, hidden, sweat: sweatAt, nodAt, leanUntil = 0 }) => {
+  const x = kf(t, places.map(([tt, xx]) => [tt, xx]));
+  const y = kf(t, places.map(([tt, , yy]) => [tt, yy]));
+  const s = kf(t, places.map(([tt, , , ss]) => [tt, ss]));
+  if (y >= 1915 || hidden?.(t)) return null;
+  const ex = exAt(t);
+  const a = envAtOf(E)(t);
   const b = boil(step, 11, 1.2);
-  const tilt = { neutral: 0, aha: -2, doubt: -6, thinking: 4, smile: 1.5 }[ex] + (t < S.fake ? -4 : 0); // hook: leans toward the phone
-  const nod = t >= T.mostly && t < T.mostly + 0.5 ? Math.sin(prog(t, T.mostly, 0.5) * Math.PI * 2) * 3 : 0;
+  const tilt = { neutral: 0, aha: -2, doubt: -6, thinking: 4, smile: 1.5 }[ex] + (t < leanUntil ? -4 : 0);
+  const nod = nodAt !== undefined && t >= nodAt && t < nodAt + 0.5 ? Math.sin(prog(t, nodAt, 0.5) * Math.PI * 2) * 3 : 0;
   const headRot = tilt + nod + Math.sin(t * 1.9) * 1.2 + a * 1.8 + b.r * 1.5;
   const headY = -a * 5 + Math.sin(t * 2.3) * 1.5;
   const breathe = 1 + Math.sin(t * 2.1) * 0.004;
-  const sweat = t >= T.costlier - 0.1 && t < T.mostly ? prog(t, T.costlier - 0.1, 0.7) : -1;
+  const sweat = sweatAt ? sweatAt(t) : -1;
   const outline = 'drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff)';
   return (
     <div style={{ position: 'absolute', left: x + b.x, top: y + b.y, width: 720, height: 1283, transform: `scale(${s})`,
@@ -102,7 +105,7 @@ export const Host: React.FC<{ t: number; step: number }> = ({ t, step }) => {
         transform: `translateY(${headY}px) rotate(${headRot}deg)` }}>
         <Img src={staticFile('img/host_head.png')} style={{ position: 'absolute', left: 0, top: 0, width: 720, height: 670 }} />
         <svg width={720} height={670} style={{ position: 'absolute', left: 0, top: 0 }}>
-          <g transform="translate(337 489)"><Mouth shape={mouthFor(t, ex)} /></g>
+          <g transform="translate(337 489)"><Mouth shape={mouthFor(t, ex, a, words)} /></g>
           {sweat >= 0 && (
             <path transform={`translate(470 ${330 + sweat * 40})`} d="M 0 0 Q 13 20 0 30 Q -13 20 0 0 Z" fill="#cfe3ff" stroke={C.ink} strokeWidth={4} opacity={1 - sweat * 0.3} />
           )}
@@ -111,3 +114,9 @@ export const Host: React.FC<{ t: number; step: number }> = ({ t, step }) => {
     </div>
   );
 };
+
+export const Host: React.FC<{ t: number; step: number }> = ({ t, step }) => (
+  <HostRig t={t} step={step} places={PLACES} exprAt={exprAt} env={ENV} words={WORDS} nodAt={T.mostly} leanUntil={S.fake}
+    hidden={(tt) => tt > T.knock + 0.25 && tt < S.verdict}
+    sweat={(tt) => (tt >= T.costlier - 0.1 && tt < T.mostly ? prog(tt, T.costlier - 0.1, 0.7) : -1)} />
+);

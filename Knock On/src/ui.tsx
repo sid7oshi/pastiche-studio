@@ -88,63 +88,61 @@ export const Domino: React.FC<{ n: number; w: number; fall: number; active?: boo
   );
 };
 
-export const Tracker: React.FC<P & { visible: boolean }> = ({ t, step, visible }) => {
+/** Six-domino tracker (generic): tips[i] = when domino i falls; enterAt = when the row slides in. */
+export const TrackerRow: React.FC<P & { visible: boolean; tips: number[]; enterAt: number }> = ({ t, step, visible, tips, enterAt }) => {
   if (!visible) return null;
   const w = 48;
-  const enter = easeOut(prog(t, S.dc - 0.05, 0.35));
+  const enter = easeOut(prog(t, enterAt - 0.05, 0.35));
   // current step = first domino not yet fallen
-  const cur = TIPS.findIndex((tt) => t < tt);
+  const cur = tips.findIndex((tt) => t < tt);
   return (
     <div style={{ position: 'absolute', top: 398 - (1 - enter) * 40, left: 0, width: '100%', display: 'flex', justifyContent: 'center',
       gap: 26, opacity: enter }}>
       {[1, 2, 3, 4, 5, 6].map((n, i) => {
-        const fall = clamp(kf(t, [[TIPS[i], 0], [TIPS[i] + 0.28, 1]], easeIn));
+        const fall = clamp(kf(t, [[tips[i], 0], [tips[i] + 0.28, 1]], easeIn));
         return <Domino key={n} n={n} w={w} fall={fall} active={i === cur} step={step} seed={40 + i} />;
       })}
     </div>
   );
 };
+export const Tracker: React.FC<P & { visible: boolean }> = (p) => <TrackerRow {...p} tips={TIPS} enterAt={S.dc} />;
 
 /** Captions: the VO's own words (ElevenLabs alignment), ≤4 per chunk, broken on punctuation.
  *  Apple-keynote reveal: each word blurs/zooms in as it is spoken; key words stay yellow. Never over the host's mouth. */
-type Chunk = { words: typeof WORDS; s: number; e: number };
-const CHUNKS: Chunk[] = (() => {
+export type CapWord = { w: string; s: number; e: number };
+export type Chunk = { words: CapWord[]; s: number; e: number };
+export const buildChunks = (words: CapWord[]): Chunk[] => {
   const out: Chunk[] = [];
-  let cur: typeof WORDS = [];
-  WORDS.forEach((w, i) => {
+  let cur: CapWord[] = [];
+  words.forEach((w, i) => {
     cur.push(w);
     const brk = /[.,?!:…]$/.test(w.w) || cur.length >= 4;
-    if (brk || i === WORDS.length - 1) {
+    if (brk || i === words.length - 1) {
       out.push({ words: cur, s: cur[0].s, e: cur[cur.length - 1].e });
       cur = [];
     }
   });
   return out;
-})();
-const KEY = /^(chatgpt|ai|three|india|50%|16%|32|knock-on|mostly|true)$/;
-const bare = (w: string) => w.toLowerCase().replace(/[.,?!:…]/g, '');
-/** caption column per host position: [left, right] insets */
-const capBox = (t: number): [number, number] => {
-  if (t < S.fake) return [50, 470]; // host bottom-right
-  if (t >= S.verdict && t < S.outro) return [50, 470]; // host bottom-right
-  if (t >= S.outro) return [400, 40]; // host bottom-left
-  return [70, 70];
 };
-
-export const Captions: React.FC<P & { y?: number }> = ({ t, step, y = 1500 }) => {
-  const idx = CHUNKS.findIndex((c, i) => t >= c.s - 0.06 && (i === CHUNKS.length - 1 ? t < c.e + 0.8 : t < CHUNKS[i + 1].s - 0.06));
+const bare = (w: string) => w.toLowerCase().replace(/[.,?!:…]/g, '');
+/** generic caption track: chunks, key-word regex, caption column per time ([left, right] insets) */
+export const CaptionTrack: React.FC<P & { chunks: Chunk[]; keyRe: RegExp; box: (t: number) => [number, number]; y?: number; keyColor?: (w: string) => string | undefined }> = ({
+  t, step, chunks, keyRe, box, y = 1500, keyColor,
+}) => {
+  const idx = chunks.findIndex((c, i) => t >= c.s - 0.06 && (i === chunks.length - 1 ? t < c.e + 0.8 : t < chunks[i + 1].s - 0.06));
   if (idx < 0) return null;
-  const c = CHUNKS[idx];
-  const [l, r] = capBox(t);
+  const c = chunks[idx];
+  const [l, r] = box(t);
   return (
     <div style={{ position: 'absolute', top: y, left: l, right: r, textAlign: 'center', fontFamily: FONT.kin, fontWeight: 800,
       fontSize: 54, lineHeight: 1.18, letterSpacing: -0.6, color: C.paper, transform: boilT(step, 9, 0.4),
       textShadow: `0 2px 0 ${C.navy}, 3px 5px 0 ${C.shadow}`, fontVariationSettings: '"opsz" 32' }}>
       {c.words.map((w, i) => {
         const z = easeOut(prog(t, w.s - 0.04, 0.2));
+        const k = keyRe.test(bare(w.w));
         return (
           <span key={i} style={{ display: 'inline-block', marginLeft: i === 0 ? 0 : 14, opacity: z,
-            color: KEY.test(bare(w.w)) ? C.yellow : C.paper,
+            color: k ? (keyColor?.(bare(w.w)) ?? C.yellow) : C.paper,
             transform: `scale(${1.14 - 0.14 * z})`, filter: z > 0 && z < 1 ? `blur(${(1 - z) * 8}px)` : undefined }}>
             {w.w}
           </span>
@@ -153,6 +151,16 @@ export const Captions: React.FC<P & { y?: number }> = ({ t, step, y = 1500 }) =>
     </div>
   );
 };
+const CHUNKS = buildChunks(WORDS);
+const KEY = /^(chatgpt|ai|three|india|50%|16%|32|knock-on|mostly|true)$/;
+/** caption column per host position: [left, right] insets */
+const capBox = (t: number): [number, number] => {
+  if (t < S.fake) return [50, 470]; // host bottom-right
+  if (t >= S.verdict && t < S.outro) return [50, 470]; // host bottom-right
+  if (t >= S.outro) return [400, 40]; // host bottom-left
+  return [70, 70];
+};
+export const Captions: React.FC<P & { y?: number }> = (p) => <CaptionTrack {...p} chunks={CHUNKS} keyRe={KEY} box={capBox} />;
 
 /** Highlighter pen: a marker stroke sized to its text that always completes its swipe (p 0→1). */
 export const Highlighter: React.FC<{ p: number; color?: string; children: React.ReactNode; tilt?: number }> = ({ p, color = C.yellow, children, tilt = -1.2 }) => {

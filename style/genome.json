@@ -70,26 +70,27 @@
   ]
  },
  "vox-explainer": {
-  "n_refs": 5,
+  "n_refs": 6,
   "refs": [
    "knockon-ep01-v1",
    "knockon-ep01-v2",
+   "knockon-ep02-v1",
    "knockon-pilot-v0",
    "vox-01",
    "vox-02"
   ],
-  "asl": 4.555,
-  "median_shot": 4.367,
-  "cuts_per_min": 11.98,
-  "luma": 0.35,
-  "contrast": 0.197,
-  "saturation": 0.561,
-  "warmth": -0.11,
-  "motion_energy": 0.018,
-  "lufs": -14.2,
+  "asl": 4.319,
+  "median_shot": 4.287,
+  "cuts_per_min": 12.55,
+  "luma": 0.343,
+  "contrast": 0.196,
+  "saturation": 0.618,
+  "warmth": -0.225,
+  "motion_energy": 0.017,
+  "lufs": -14.25,
   "cuts_on_onset": 0.5,
-  "wpm": 153.1,
-  "n_clean_audio": 3,
+  "wpm": 153.2,
+  "n_clean_audio": 4,
   "look_tags": [
    "mid-key",
    "cool",
@@ -100,10 +101,10 @@
   "palette": [
    "#181b3c",
    "#2b2b2a",
+   "#1b549e",
    "#1a539d",
    "#19529d",
-   "#edeced",
-   "#103d81"
+   "#edeced"
   ]
  }
 }

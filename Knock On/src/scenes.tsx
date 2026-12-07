@@ -7,7 +7,7 @@ import { Paper, Headline, Draw, Counter, Source, Credit, Domino, Highlighter, FO
 const inS = (t: number, a: number, b: number) => t >= a && t < b;
 
 /** Halftone B&W photo fill (the Vox b-roll treatment) for cut-out cards. */
-const Halftone: React.FC<{ src: string; pos?: string; tint?: string; push?: number }> = ({ src, pos = 'center', tint = C.blue, push = 1 }) => (
+export const Halftone: React.FC<{ src: string; pos?: string; tint?: string; push?: number }> = ({ src, pos = 'center', tint = C.blue, push = 1 }) => (
   <>
     <Img src={staticFile(src)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: pos,
       transform: `scale(${push})`, filter: 'grayscale(1) contrast(1.4) brightness(1.06)' }} />
@@ -105,7 +105,7 @@ const Fake: React.FC<P> = ({ t, step }) => {
 };
 
 /* ---------- 3 · DATA CENTRE (b-roll collage, credited) ---------- */
-const Photo: React.FC<{ src: string; x: number; y: number; w: number; h: number; rot: number; s: number; push: number; step: number; seed: number }> = ({
+export const Photo: React.FC<{ src: string; x: number; y: number; w: number; h: number; rot: number; s: number; push: number; step: number; seed: number }> = ({
   src, x, y, w, h, rot, s, push, step, seed,
 }) =>
   s <= 0 ? null : (

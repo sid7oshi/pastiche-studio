@@ -47,12 +47,15 @@ brief ─/brief─▶ projects/<p>/brief.md (formula) ─/cut /motion /grade /sf
    and compare it with the target numbers in the brief. Show Gato the deltas, not adjectives.
 3. **Verify in the app.** After any MCP edit, read the state back (track list, comp layers, render a frame)
    before you say it's done. Premiere frame math: pass times as `(frame + 0.25) / fps` (see LEARNINGS).
-4. **Back up before you touch.** AE: `create backup` first. Premiere: duplicate the sequence before destructive edits.
+4. **Sources ship with the video.** Every delivered render comes with `projects/<p>/description.md`: a YouTube Shorts
+   description and an Instagram caption, each with a numbered SOURCES list (outlet, title, date, URL) for every on-screen fact,
+   plus asset/footage/voice credits, Veritasium-style. The verdict is only as good as these. No description = not delivered.
+5. **Back up before you touch.** AE: `create backup` first. Premiere: duplicate the sequence before destructive edits.
    Blender: save as `<name>_vNN.blend`.
-5. **Cheap context.** Contact sheets, not frames. `grep`, not `cat`. Index files, not folder walks.
+6. **Cheap context.** Contact sheets, not frames. `grep`, not `cat`. Index files, not folder walks.
    Hand heavy, repetitive work (batch renders, many-frame QA) to a `sonnet` subagent with a tight brief.
-6. **Licences.** New asset? Add a row to `assets/REGISTRY.md` before using it. Unknown licence = don't use it in client work.
-7. **Wrap.** Each session ends with `/wrap`.
+7. **Licences.** New asset? Add a row to `assets/REGISTRY.md` before using it. Unknown licence = don't use it in client work.
+8. **Wrap.** Each session ends with `/wrap`.
 
 ## Talking to Gato
 - Lead with the verdict: "Recut. The open is 40% slower than the Vox target. Here's the fix."

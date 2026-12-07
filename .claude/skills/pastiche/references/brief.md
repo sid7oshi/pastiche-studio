@@ -5,7 +5,7 @@ holds only text: brief, EDL, notes, approvals.
 
 ```md
 # <Title>
-**Deliverables:** <platform · aspect · length · fps · due>
+**Deliverables:** <platform · aspect · length · fps · due> + `description.md` (YT Shorts description + IG caption with numbered sources and credits)
 **Audience / one-line idea:** <who, and the single thing they should feel or know>
 
 ## Pastiche formula

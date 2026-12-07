@@ -1,4 +1,4 @@
-# KNOCK-ON EP02 · script v2: "Is astrology making your wedding expensive?"
+# KNOCK-ON EP03 · script v2: "Is astrology making your wedding expensive?"
 _v2 replaces v1 ("Why do billionaires use astrology?", kept below the brief as the alternate). Gato asked for: relatable to a common person,
 why it matters to them, funnier, with a verdict._
 

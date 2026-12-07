@@ -2,6 +2,7 @@
 
 ## machine
 - Shell is zsh: unquoted `$var` is NOT word-split (`set -- $spec` gives one arg). Use a function with explicit args or `${=spec}`.
+- zsh: `"$X:l..."` applies the :l (lowercase) modifier and eats the `l`. Brace it: `${X}:linear=true`. ffmpeg here has no drawtext.
 - M2 Pro, macOS, Homebrew at /opt/homebrew. Plain `node` on PATH is v20 (~/.zshrc puts node@20 first); Node 26 = /opt/homebrew/bin/node. AE MCP needs Node ≥24.
 - The home directory (~) is itself a git repo ("first commit", 2024). This project has its OWN repo; never run git commands from ~.
 - Python toolkit runs on uv-managed CPython 3.12 in tools/.venv (system python3 is 3.15, too new for some wheels).
@@ -46,6 +47,10 @@
 - Numbers under blur smear: snap the counter's time to the held drawing (`snap()` must match POSTER/FPS: 15 dps → `round((t+1/60)*15)/15`).
 - Highlighter: reveal with clip-path inset, never opacity/scaleX ramps (half-transparent strokes read as "half done").
 - d3-geo needs clockwise outer rings; pyshp's `__geo_interface__` can hand back CCW → fill covers the globe. Rewind if geoArea > 2π.
+- Caption key-word regexes match `bare()` text (all `.,?!:…` stripped): write `15 million`, `\$379 billion`, not `1.5`/`3.79`.
+- Bundle once, then `remotion still <bundle> <Comp> --frame=N --scale=0.33` for QA sheets; re-bundle after every code edit.
+- A scene boundary that lands before a late beat (circle, note) silently cuts it: check the beat's t0 < next S.* boundary.
 ## voice (ElevenLabs MCP)
 - `creative_generate_speech` (eleven_v4) returns per-word alignment in `creative_get_flow_run_status` → skip whisper; drop `[tags]` and dashes.
 - Free tier: 10k chars/month (868 chars per 47 s take), non-commercial + attribution. Wikimedia thumbs: request standard widths (1280px), odd widths 4xx.
+- loudnorm linear to TP −1 can land at −0.8 after AAC: target TP −1.4 / I −14.2 and re-measure with ebur128.
