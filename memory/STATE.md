@@ -1,36 +1,42 @@
 # STATE (rewritten by /wrap; ≤60 lines)
-_Last updated: 2026-12-07 · session 003 (KNOCK-ON EP02 GTA built; sources rule)_
+_Last updated: 2026-12-08 · session 004 (KNOCK-ON EP03 built, MMH flow, mix law, topic scout, media-house README)_
 
 ## Where we are
-- **Project: KNOCK-ON** (Gato's series: weird cause→effect chains, real facts). Code + brief in `Knock On/` (Remotion 4, React).
-  EP01 "Did ChatGPT make your phone costlier?" **v2 rendered**: `Knock On/out/knockon_ep01_v2.mp4` (50.0 s, −14.5 LUFS,
-  720p preview sent). Waiting on Gato's verdict.
-- v2 look: Vox grammar × mascot host × domino-chain spine. 30 fps posterized to 15, 3-sample blur, line boil, paper/grain.
-  Everything on a 3:4 stage (y 240–1680) over the full-9:16 blueprint; host stands on the bottom edge.
-- VO: ElevenLabs "Hartley" (eleven_v4, audio-tag direction), **take B** chosen by Gato. Captions = ElevenLabs alignment.
-- Measured v2 vs v1: ASL 4.6 s (4.1), cuts on hits 0.80 vs 0.27 chance (v1 0.09 vs 0.14), 153 wpm, −14.5 LUFS.
-- **Current project: KNOCK-ON EP02 "Did GTA 6 cause a $1 billion sick day?"** (GTA back on, 2026-12-07). Hartley take B,
-  `Knock On/src/ep02/` (KnockOnEp02), render `Knock On/out/knockon_ep02_v1.mp4`; sources + YT/IG captions in
-  `projects/knockon-ep02/description.md`. Verdict MOSTLY FALSE (ours; PolitiFact wrote an explainer, not a rating).
-  Shared rig now generic: `HostRig`, `CaptionTrack`/`buildChunks`, `TrackerRow`; el_words/envelope/check_anchors take paths.
-- **EP03 = astrology wedding** (script v2 approved): `projects/knockon-ep03-astrology/`, to build as `src/ep03/`.
-- **Rule (professor, 2026-12-07):** every render ships with description.md (YT + IG caption, numbered sources, credits).
-- EP02 v1 measured: ASL 3.8 s (12 cuts), cuts on hits 0.50 vs 0.18 chance, 156 wpm, −14.3 LUFS / TP −1.1. 720p preview sent.
+- **Pastiche → a media house, one step at a time** (README roadmap). KNOCK-ON is Gato's lab for audience, editing and taste.
+- **Project: KNOCK-ON** (weird cause→effect chains, real facts). Code in `Knock On/` (Remotion 4). Shared rig: `HostRig`,
+  `CaptionTrack`/`buildChunks`, `ui.tsx` (Paper/Source/Credit/Draw/Domino), `lib.ts`; new: `src/mix.tsx` + `src/duck.ts` (envelope duck).
+- EP01 v2 and EP02 v1 delivered (EP02 1080p polished master done). Gato: "good job on the video keep it up".
+- **Current: EP03 "Half of India is cursed. By maths."** (Manglik taboo; verdict "Mars can't ruin a marriage. It can still cancel one.")
+  `Knock On/src/ep03/` (KnockOnEp03), 48 s, Hartley take A. Direction (Gato 8 Dec): softer hook, ~1.5 s MMH flow, host only for
+  verdict + outro, court beat as a REC/HUD case file. Retro = seasoning only (CRT on screens, grain 0.3, light shake).
+  v1 → Gato: "looks perfect" except the drawn garland → **v2 swaps in a real CC0 garland cut-out** (`tools/cutout.swift`, Apple Vision).
+  Renders: `Knock On/out/knockon_ep03_v2_preview720.mp4`, `knockon_ep03_v2_1080p.mp4` (v1 files kept for comparison).
+  Script/beats/measurements: `projects/knockon-ep03-astrology/script_v3.md`; captions + 8 sources: `description.md`.
+- EP03 measured: ASL 1.23 s, 47.5 cuts/min, cuts-on-onset 1.27× chance (MMH's own 1.2–1.4×), −14.5 LUFS / TP −1.2.
+  Mix: bed 22.1 LU under VO (p5 13.5), SFX 8.6 dB under words → PASS. (EP02 was 8.7 / 1.0: the "bg too loud" note.)
+- **Topic scout:** `tools/.venv/bin/pastiche topics` (ANI via Google News mirror + Hacker News; scores, dedupes vs
+  `projects/_topics/covered.txt`). `/brief` Step 0 runs it and offers the top 3. Last run: `projects/_topics/2026-12-08.md`.
+- Laws now: every render ships with description.md · `vo/check_mix.py` PASS before showing a render · real photos for every
+  depicted object (props too), drawn only for data/diagrams · no like/subscribe CTAs, end on a question · never stamp a negative
+  label on real people or religious imagery.
 
 ## Next 3
-1. Gato reviews EP02 v1 (and EP01 v2) → `/critique`; log verdicts in memory/feedback.md.
-2. EP03 astrology: 2 Hartley takes → el_words number rules (4.3, 48, 34%, 85.1/63.6, 1989) → PD/CC photos → `src/ep03/`.
-3. Host rig: hi-res Gemini pieces per `Knock On/CHARACTER_GUIDE.md`; Rhubarb lip-sync once they land.
+1. Gato signs off EP03 v2 → he uploads (paste `description.md`, pin sources). Add any notes to memory/feedback.md.
+2. EP04: run `pastiche topics`, pick from the top 3 with Gato, `/brief` it in the EP03 kit (MMH flow + mix law).
+3. Audience loop (roadmap step 5): log each episode's views/retention/comment themes in `episodes/` and feed the scorer.
 
 ## Open decisions for Gato
 - **ElevenLabs is free tier = non-commercial + attribution.** Paid plan before any monetised upload (regen VO, same script).
-- **Host reads as John Lennon** (round glasses, mop-top, turtleneck): change 2 traits before monetising (guide has options).
-- GTA trailer inserts (~4.5 s, muted) may draw Content ID; key-art-only fallback if claimed.
+- **Host reads as John Lennon** (round glasses, mop-top, turtleneck): change 2 traits before monetising (CHARACTER_GUIDE options).
+- Daily topic scout on a schedule? (not installed; ask before adding anything persistent)
+- GTA trailer inserts in EP02 (~4.5 s, muted) may draw Content ID; key-art-only fallback if claimed.
 
 ## Rebuild a VO (any new take)
 `python3 vo/el_words.py <align.json> <out>` → `../tools/.venv/bin/python vo/envelope.py <wav> <words> <outdir>` →
-`python3 vo/check_anchors.py <srcdir>` (misses: 0) → `npx remotion render src/index.ts KnockOnEp0N out/x.mp4 --concurrency=6 --crf=16` → loudnorm −14.
+`python3 vo/check_anchors.py <srcdir>` (misses: 0) → `npm run levels` → bundle → `python3 vo/check_mix.py <bundle> <Comp> <env>` →
+render (preview: full-res CRF 16 → ffmpeg 720p; master: CRF 12 PNG bt709 → two-pass loudnorm −14.2/TP −1.4 + h264_metadata).
 
 ## Watch out
 - Assignment footage + .prproj in ~/Desktop/claude editor/{raw, action sequence exercise } is Gato's: never modify it.
-- AE MCP needs AE open + scripting permission; Premiere needs the MCP Bridge panel. Magnific free TTS/music caps hit daily.
+- Another session (FLAME COACHES hype) has uncommitted edits in feedback/LEARNINGS/INDEX/STYLEBOOK/genome: commit only your own hunks.
+- Remotion `--scale` must give integer dims (0.25/0.5). ANI RSS 403s scripts (mirror handles it). Magnific free caps hit daily.

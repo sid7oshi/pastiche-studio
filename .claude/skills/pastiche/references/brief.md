@@ -1,5 +1,12 @@
 # Briefing a project
 
+**Step 0, series episodes (KNOCK-ON and future shows): pick the topic from the scout, not from memory.**
+Run `tools/.venv/bin/pastiche topics` (ANI via RSS + Hacker News API → `projects/_topics/<date>.md`, ranked on
+the KNOCK-ON formula: money · everyday life · cause→effect · surprise · India; hard news penalised; covered topics
+removed). Offer Gato the top 3 with one-line angles; he picks. After the episode ships, add a line of its key words
+to `projects/_topics/covered.txt` so the scout never suggests it again. The scout finds topics; it never supplies facts:
+every claim still needs primary sources in `description.md`.
+
 Create `projects/<slug>/brief.md` from this template. Media stays in `media/` (gitignored). The project folder
 holds only text: brief, EDL, notes, approvals.
 

@@ -17,6 +17,7 @@
   pastiche editlog <slug>                                                Gemini edit log of a studied reference
   pastiche gemini                                                        key + model check (never prints the key)
   pastiche sfx-fetch                                                     fetch the free Mixkit kit into media/sfx/mixkit
+  pastiche topics [--limit 15] [--out DIR] [--json]                       topic scout: ANI RSS + Hacker News -> projects/_topics/<date>.md
   pastiche diary "<title>" ["<body>"]                                    append to memory/diary/<today>.md
   pastiche budget                                                        check the always-read files stay small
   pastiche doctor                                                        toolchain + MCP health
@@ -117,6 +118,10 @@ def main(argv: list[str] | None = None) -> int:
     el.add_argument("slug")
     el.add_argument("--model")
     sub.add_parser("gemini")
+    tp = sub.add_parser("topics")
+    tp.add_argument("--limit", type=int, default=15)
+    tp.add_argument("--out", help="output folder (default projects/_topics)")
+    tp.add_argument("--json", action="store_true", help="print the ranked list as JSON instead of a table")
     d = sub.add_parser("diary")
     d.add_argument("title")
     d.add_argument("body", nargs="?", default="")
@@ -218,6 +223,19 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(f"key: present · pro: {st['pro']} · flash: {st['flash']}" + (f" · error: {st['error']}" if st["error"] else ""))
         return 1 if st["error"] else 0
+    elif a.cmd == "topics":
+        from .topics import scout
+        md, ranked, errors = scout(limit=a.limit, out_dir=Path(a.out) if a.out else None)
+        if a.json:
+            from dataclasses import asdict
+            print(json.dumps([asdict(s) for s in ranked], indent=1, ensure_ascii=False))
+        else:
+            for i, s in enumerate(ranked, 1):
+                print(f"{i:>2}. {s.score:>5}  {s.source:<14} {s.title[:90]}")
+            for e in errors:
+                print(f"feed note: {e}", file=sys.stderr)
+            print(f"-> {paths.rel(md)}")
+        return 0 if ranked else 1
     elif a.cmd == "diary":
         from .housekeeping import diary
         print(paths.rel(diary(a.title, a.body)))

@@ -1,5 +1,5 @@
 # KNOCK-ON · EP 03: astrology
-> **Lead script is now v2, "Is astrology making your wedding expensive?" → `script_v2.md`** (relatable/witty, per Gato 6 Dec). The v1 billionaire version below is the alternate.
+> **Shipped: v3, "Half of India is cursed. By maths." → `script_v3.md`** (8 Dec: Manglik taboo, MMH flow, case-file court beat, measured mix). v2 (wedding costs) became its back half; v1 (billionaires) below is the alternate.
 
 ## v1 (alternate): "Why do billionaires use astrology?"
 **Deliverables:** Shorts / Reels / TikTok · 9:16 1080×1920, 3:4 graphics stage (y 240–1680) · 46–49 s · 30 fps posterized to 15 · draft for Gato's approval

@@ -18,6 +18,9 @@ PHRASES = [
     ('fifty percent', '50%'), ('sixteen percent', '16%'),
     ('one billion', '1 billion'),
     ('eight hours', '8 hours'),
+    # EP03
+    ('forty-two percent', '42%'), ('twenty twenty-three', '2023'), ('two hundred', '200'),
+    ('fifty-two lakh', '52 lakh'),
 ]
 PHRASES = [(p.split(), r) for p, r in sorted(PHRASES, key=lambda x: -len(x[0].split()))]
 bare = lambda s: re.sub(r'[.,?!:…]+$', '', s.lower())

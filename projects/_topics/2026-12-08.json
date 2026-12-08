@@ -1,0 +1,257 @@
+{
+ "generated": "2026-12-08T12:50:25.686151+00:00",
+ "n_in": 699,
+ "errors": [
+  "ANI national: direct feed refused (HTTPError: HTTP Error 403: Forbidden); used Google News mirror (100 items)",
+  "ANI business: direct feed refused (HTTPError: HTTP Error 403: Forbidden); used Google News mirror (100 items)",
+  "ANI tech: direct feed refused (HTTPError: HTTP Error 403: Forbidden); used Google News mirror (100 items)",
+  "ANI science: direct feed refused (HTTPError: HTTP Error 403: Forbidden); used Google News mirror (100 items)",
+  "ANI health: direct feed refused (HTTPError: HTTP Error 403: Forbidden); used Google News mirror (100 items)",
+  "ANI world: direct feed refused (HTTPError: HTTP Error 403: Forbidden); used Google News mirror (100 items)",
+  "ANI out-of-box: direct feed refused (HTTPError: HTTP Error 403: Forbidden); used Google News mirror (21 items)"
+ ],
+ "candidates": [
+  {
+   "title": "Why Building a Car Detailing Business Requires More Than a Love for Cars",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQS2pJTXR3TGJXNW81SERJUWFhNDJwa3JXbXFNdVZMNTYxOTZYRmV2MXhzRXBUeU51d0Z4X1gtMFFtbmN1UU5nbDJKQkVVTG00QS1ody1XTFdBdTJzcDgtcHd0QkRpXzlWX1llZmpteFlIUGxzZ2lWNExQcVhYSzdDVGMyNmFlSGE0LUwyLTZRQnpXU1ZuaFhSbXA1QS1PdjZHY0VHSWtEMy1LVWp6bzVfc2dyUEZ6Y3lRZXBCVDlmRWw?oc=5",
+   "source": "ani:science",
+   "published": "2026-12-07T11:36:00+00:00",
+   "summary": "Why Building a Car Detailing Business Requires More Than a Love for Cars &nbsp;&nbsp; ANI News",
+   "points": 0,
+   "comments": 0,
+   "score": 11.5,
+   "why": [
+    "money: ₹",
+    "everyday: car, cars",
+    "chain: why",
+    "cross-source: more, than"
+   ],
+   "angle": "What's the weird chain behind “Why Building a Car Detailing Business Requires More Than a Love for Cars”?"
+  },
+  {
+   "title": "India's ports handle 11.2 lakh EXIM containers in Oct, imports up 15% and exports surge 10% YoY",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQcWgyOUVHV2pfTGN4N0ppeDlmMXN4cUJvX09NcUxYbG5zcEZwNHh2SC1hU05oMjYydVhBRGtYQWF1S2g3b2V1T3Z3WHMyNlRicG1Kal9ZdmFrSmNtZ2FEQ1RPZ2pndjNCYkV4WWJmMUstekZrZFZpN0xTdDE5UzBUMXBYU2ZXUUFVdmpfNmhOTUZqNkhiODdyOHJtZE1RNExWWGhIenEzb1hQTGQ1R1A5U1JzZXJiVTdsWUh3bTQ4MU5lSUlWekFJM3BYS3BINXNiNmtRbTU1NGY?oc=5",
+   "source": "ani:business",
+   "published": "2026-12-07T09:18:00+00:00",
+   "summary": "India's ports handle 11.2 lakh EXIM containers in Oct, imports up 15% and exports surge 10% YoY &nbsp;&nbsp; ANI News",
+   "points": 0,
+   "comments": 0,
+   "score": 10.5,
+   "why": [
+    "money: ₹, lakh",
+    "chain: surge",
+    "india: india"
+   ],
+   "angle": "Is “India's ports handle 11.2 lakh EXIM containers in Oct, imports up 15% and exports surge 10% YoY” quietly changing what you pay?"
+  },
+  {
+   "title": "A dispute over a startup CEO’s $4.6M loan leads to wrongful-termination lawsuit",
+   "url": "https://www.inc.com/moses-jeanfrancois/robotics-startup-loaned-ceo-4-million-dollars-co-founder-questioned-it-got-fired/91447246",
+   "source": "hn",
+   "published": "2026-12-07T03:57:18+00:00",
+   "summary": "https://news.ycombinator.com/item?id=50790856",
+   "points": 129,
+   "comments": 42,
+   "score": 10.43,
+   "why": [
+    "money: loan",
+    "chain: leads to",
+    "hn: 129 pts, 42 comments",
+    "cross-source: startup"
+   ],
+   "angle": "Is “A dispute over a startup CEO’s $4.6M loan leads to wrongful-termination lawsuit” quietly changing what you pay?"
+  },
+  {
+   "title": "RBI announces Rs 34,000 crore auction of new 10-year government security",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOV09PSWYzLWFtOTBvZzBGdGppUnZsMTJFdmI2Smhnd2wyVjl2ajgta1p3VV8yV1NsNzVjLW5jN25JM2lqeEstYnRReE41NWhvS1NBUGlpSXAxSXV1X0RUNEJqemZIUmVDZm44Q2JoQ0FxYTg3d3JfcFBxREdrSXhQRGhmLXBDMmUyeGVQMUxzMndtTk5MTG4yX3RlNkZlUHZBVDRHSTNXNkVZWGM3aTExODBQM293MnI4QWlZbWtQMA?oc=5",
+   "source": "ani:business",
+   "published": "2026-12-07T13:47:00+00:00",
+   "summary": "RBI announces Rs 34,000 crore auction of new 10-year government security &nbsp;&nbsp; ANI News",
+   "points": 0,
+   "comments": 0,
+   "score": 10.0,
+   "why": [
+    "money: ₹, crore",
+    "india: rbi",
+    "cross-source: security"
+   ],
+   "angle": "Is “RBI announces Rs 34,000 crore auction of new 10-year government security” quietly changing what you pay?"
+  },
+  {
+   "title": "Jharkhand government intervention helps 42 workers stranded in Uzbekistan receive pending wages; first batch of 15 returns to India",
+   "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOTnpveWE4ZGhETmlCd3I0WmdGc0d4ZnIzaHRVVjA0ZnlEQWtwd1pTY2paN3NUVzdqSlJ0UXFDNUhnS0RPenBEYTZpMlFIckVyeEJvck1vdUdnZmlzUjVIOU5GYnJtV2Q5QjBwVjNCOVU2SXpnUFozLXdGdTN3Tm5XNWxJcWktUEtQbFlsWllPOFFEelUzWEd0QjJEMzFmTDkwbExudTFkYU9XTGFtVUhJZVB0UmhsaDBXd1otQlJXb0lQbDk2MXkwMEFSRlo2VGJzdkp0eVNhdmxYUVd2MXdDWkFsNFdZN0ozUEcxSHpHcWZQWFVJMnZScUFBMjN1aUVXTVFnSjFXV09UYlVlamVyUnppMUI2azJhd2NWOFBuYw?oc=5",
+   "source": "ani:national",
+   "published": "2026-12-08T02:34:00+00:00",
+   "summary": "Jharkhand government intervention helps 42 workers stranded in Uzbekistan receive pending wages; first batch of 15 returns to India &nbsp;&nbsp; ANI News",
+   "points": 0,
+   "comments": 0,
+   "score": 9.5,
+   "why": [
+    "money: ₹, wages",
+    "surprise: first",
+    "india: india"
+   ],
+   "angle": "Is “Jharkhand government intervention helps 42 workers stranded in Uzbekistan receive pending wages; first batch of 15 returns to India” quietly changing what you pay?"
+  },
+  {
+   "title": "AvenuesAI secures INR 90-crore international AI deal, driving growth beyond payments",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQTE9XMV90YV81OHl0MElqUGJobnBIYW8tVnByTVVnNG5QMmlpM0hLRW1Nc3BTYU1VVGJRaTQ5QzBZUF8wU3JXT0JqeHN2ZUYzN2dEdW81bkdhRlNOdjV3VlJnWk5TSW5ic2NsajlyZ0VheHhGMkpzSWZDZ194a0hJZk1oOWRZNXpSa2hpTmtDRmRXaktZcW1PVWRHREpXM2Q0VEk3Wi01N3A5UXkxazlWcVVBODltTTBlM0YtWnVldHYta2t2TVFfalAyc3ctRDQ?oc=5",
+   "source": "ani:business",
+   "published": "2026-12-07T11:24:00+00:00",
+   "summary": "AvenuesAI secures INR 90-crore international AI deal, driving growth beyond payments &nbsp;&nbsp; ANI News",
+   "points": 0,
+   "comments": 0,
+   "score": 9.5,
+   "why": [
+    "money: crore",
+    "everyday: ai",
+    "chain: driving",
+    "cross-source: beyond"
+   ],
+   "angle": "Is “AvenuesAI secures INR 90-crore international AI deal, driving growth beyond payments” quietly changing what you pay?"
+  },
+  {
+   "title": "Why Do Term Insurance Claims Get Rejected in India? 5 Reasons and How to Avoid Them",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOSFcyeEJ5SXlZVEJ5ZGtuSkNxeTdwaThyS0JOU0dZV3JSSW5oREpoclJJN3BqcmZjTlFTZXZDQWZONk5kWEc5cHptZU1BbDhmNTdVSHFKQVREb1p2eTllMVdXMGJUbEdIZll3T05CbGlEYzlzREFtXzVENThCM0F0SVBIanNzRE5ZMDRJZHY2TmRGQzJIMW5acmdNN19vM2xJX0h5SnhMTXVvRzh0V1NFcXV2MUJZQ29Ga3ZsYndxRDRUR1pPVDR4aWxiNzlzUQ?oc=5",
+   "source": "ani:health",
+   "published": "2026-12-08T10:42:00+00:00",
+   "summary": "Why Do Term Insurance Claims Get Rejected in India? 5 Reasons and How to Avoid Them &nbsp;&nbsp; ANI News",
+   "points": 0,
+   "comments": 0,
+   "score": 9.5,
+   "why": [
+    "chain: why, how",
+    "india: india",
+    "cross-source: claims"
+   ],
+   "angle": "What's the weird chain behind “Why Do Term Insurance Claims Get Rejected in India? 5 Reasons and How to Avoid Them”?"
+  },
+  {
+   "title": "India sees record vehicle sales in 2026, crosses 3 crore mark so far: FADA",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQM2dZTXMwSlBIZHFuVUtqcWs2ZU0yQkI4Qk9vaG5qZ2ZKQUJRU0MzTGJEendoWjlrZkxiblVPSzlyXzJIc2FwQzZ4R2VhQURaaDdHQ05oMWxFajBQLWt2eVNta2pybHRUOHZiM2VTMHdWMkFnX3F5VnM5YzZRNEE1RHJSV280UGZaNWxfLVA5UlkwV0JPTEd0ZmlaSV9idjNIVi0yajNwaWViQ3dkNlVrdlhJNUFCTXFJVG1LdVdPS2k?oc=5",
+   "source": "ani:business",
+   "published": "2026-12-07T04:27:00+00:00",
+   "summary": "India sees record vehicle sales in 2026, crosses 3 crore mark so far: FADA &nbsp;&nbsp; ANI News",
+   "points": 0,
+   "comments": 0,
+   "score": 8.5,
+   "why": [
+    "money: crore",
+    "surprise: record",
+    "india: india",
+    "cross-source: record"
+   ],
+   "angle": "Is “India sees record vehicle sales in 2026, crosses 3 crore mark so far: FADA” quietly changing what you pay?"
+  },
+  {
+   "title": "2026 Tata Transformation Prize Ceremony Honours Three Scientists Advancing Transformative Research in India",
+   "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQRnoxOGE1X2gwNi1DZk5nN1A5U0ZraDYwd25BTWdQblR5OUJ6eE92OFdRek1lVXJYcFVrcEd5djNrTkR3S0VyUDFiSlFmLUdjVWNtblQwYXhWR2JvS3hyWXpBdkpqOVlHUHlEVXBad1hIU2lGU2NkX3lzMWY5M1k0ZUZNNWpaRV9Jb2JtOWZMNVZELVIwalo0WmZVNTF3VUNXaHFXTW1VeUhaMDJNTGsyWGx3V1VoZjV4em9tekI3NTVIZERFRHk3Z0QwOXRrLVlRMFBReGoyTGU5aV9GVkQwMjVQQzNka25uMWpxMlJndw?oc=5",
+   "source": "ani:tech",
+   "published": "2026-12-07T08:44:00+00:00",
+   "summary": "2026 Tata Transformation Prize Ceremony Honours Three Scientists Advancing Transformative Research in India &nbsp;&nbsp; ANI News",
+   "points": 0,
+   "comments": 0,
+   "score": 8.5,
+   "why": [
+    "money: ₹",
+    "surprise: scientists",
+    "india: india",
+    "cross-source: research"
+   ],
+   "angle": "Is “2026 Tata Transformation Prize Ceremony Honours Three Scientists Advancing Transformative Research in India” quietly changing what you pay?"
+  },
+  {
+   "title": "The Flattening of Culture Enters the A.I. Era",
+   "url": "https://www.newyorker.com/culture/infinite-scroll/the-flattening-of-culture-enters-the-ai-era",
+   "source": "hn",
+   "published": "2026-12-07T13:37:15+00:00",
+   "summary": "https://news.ycombinator.com/item?id=50795092",
+   "points": 166,
+   "comments": 134,
+   "score": 8.29,
+   "why": [
+    "money: ₹",
+    "hn: 166 pts, 134 comments",
+    "cross-source: culture"
+   ],
+   "angle": "Is “The Flattening of Culture Enters the A.I. Era” quietly changing what you pay?"
+  },
+  {
+   "title": "Lawmakers Probe Data Security at ID Verification Firms",
+   "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/",
+   "source": "hn",
+   "published": "2026-12-07T15:19:41+00:00",
+   "summary": "https://news.ycombinator.com/item?id=50796259",
+   "points": 201,
+   "comments": 78,
+   "score": 8.25,
+   "why": [
+    "money: ₹",
+    "hn: 201 pts, 78 comments",
+    "cross-source: security"
+   ],
+   "angle": "Is “Lawmakers Probe Data Security at ID Verification Firms” quietly changing what you pay?"
+  },
+  {
+   "title": "Real Tracks Are Becoming Too Expensive for Racing Games",
+   "url": "https://www.thedrive.com/news/real-tracks-are-becoming-too-expensive-for-racing-games",
+   "source": "hn",
+   "published": "2026-12-04T21:40:33+00:00",
+   "summary": "https://news.ycombinator.com/item?id=50767286",
+   "points": 91,
+   "comments": 125,
+   "score": 8.01,
+   "why": [
+    "money: expensive",
+    "everyday: games",
+    "hn: 91 pts, 125 comments"
+   ],
+   "angle": "Is “Real Tracks Are Becoming Too Expensive for Racing Games” quietly changing what you pay?"
+  },
+  {
+   "title": "Indian chemical companies eye USD 50 billion global semiconductor market by 2030: HSBC",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOZmZiVU01TkJHN1dlZWpmaG1FSnNYWVczUmdhQWlacmtRZHM5eVNxbHFWVnZkbkh4dWVWSUdwRHFBSFRjeXZJU25aMm02ald2d1BfV2J6X0l2dzdYYUZNa2c3aWFubjBsQUd0UG1vbHlpc1RuYnVhNk5lS3NWd0hmMTVFV1hJMF9RckFmTExtMUNneGdWLTJUQnh4YjlYYjJ4UHpTQUZOZFM4YmtiZ2pNcWJCNGVvejF6a19NSmFiOWhtY3J6dVpvUlpwVkxTMEh6X1E?oc=5",
+   "source": "ani:business",
+   "published": "2026-12-08T06:53:00+00:00",
+   "summary": "Indian chemical companies eye USD 50 billion global semiconductor market by 2030: HSBC &nbsp;&nbsp; ANI News",
+   "points": 0,
+   "comments": 0,
+   "score": 8.0,
+   "why": [
+    "money: billion, market",
+    "india: indian"
+   ],
+   "angle": "Is “Indian chemical companies eye USD 50 billion global semiconductor market by 2030: HSBC” quietly changing what you pay?"
+  },
+  {
+   "title": "November retail inflation may rise to 6.33% on food price pressures: UBI",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNY2szRlUzd0JueFF4SnA2ZW9GUWk4S3ZhbEZPQ0JDeGtGck1VakJMVDBBZkVGc2J3WXRwaWV4MmtlWEt0aTBQRE9LYnBkSWNyRm1CdHYzM0czQ0w2MngteWtIaFhZMVhLeldTYW1DS2d6ZGs4TFg4S1d2OHlwbm9DeHo3dVV6ZG5oVTFkUG83Z3NkeENCVFgxNjJBY1NtYXdsSjZqbTNQUmRVNnFMV0N5TWNtZW5UOGFqTk8wNA?oc=5",
+   "source": "ani:business",
+   "published": "2026-12-08T02:07:00+00:00",
+   "summary": "November retail inflation may rise to 6.33% on food price pressures: UBI &nbsp;&nbsp; ANI News",
+   "points": 0,
+   "comments": 0,
+   "score": 8.0,
+   "why": [
+    "money: price, inflation",
+    "everyday: food"
+   ],
+   "angle": "Is “November retail inflation may rise to 6.33% on food price pressures: UBI” quietly changing what you pay?"
+  },
+  {
+   "title": "Rising multiple borrowings among gold loan customers pose risk to banks: Report",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPT2xRM1JLT2loaEp0dkFUZzBFTVlCazFYdjV3bXJaOWU0dE5XWnRJZm9HMEc2UXNsbDdOd0swMVQ1Zm5HZ1NkR0loaUIyRERmLW8yUE45SkpKTVFsQ1FFTkJTRW9VeC04Q1RPOUJrU0pwVElxODFkVzQzcHlPLVVjUGhCSFlJb181RE93cGY4NmptNTNEOTFOZzZfY09WbGRDcXBNMVFrenJNOF9ZWTkybVkxRGtGLVpHXzN1aE9IQUxtZXcxYWM0dQ?oc=5",
+   "source": "ani:business",
+   "published": "2026-12-07T05:53:00+00:00",
+   "summary": "Rising multiple borrowings among gold loan customers pose risk to banks: Report &nbsp;&nbsp; ANI News",
+   "points": 0,
+   "comments": 0,
+   "score": 8.0,
+   "why": [
+    "money: ₹, loan",
+    "everyday: gold"
+   ],
+   "angle": "Is “Rising multiple borrowings among gold loan customers pose risk to banks: Report” quietly changing what you pay?"
+  }
+ ]
+}

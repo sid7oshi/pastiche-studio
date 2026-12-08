@@ -36,6 +36,10 @@ Reading it: screen and phone captures don't count toward audio numbers (LUFS/hit
 - At most 3 labels on screen; remove before you add. A slow continuous push under every oner.
 - Palette base: paper `#edeced` / charcoal `#2b2b2a` / navy sea `#1c1f26` + one accent per beat.
 - Type: editorial serif (years, names, quotes) + heavy condensed sans caps (map labels) + small sans sublines.
+- **MMH flow** (KNOCK-ON EP03, ASL 1.23 s, 1.27× cuts-on-onset): cut *on* the word, one device per beat: word slam · type–photo sandwich ·
+  red wash on the turn · typewriter + cursor · REC/HUD case file · rubber stamp · ½-strength negative flash (3 per video max) · 1-frame black breath ·
+  music drop before the twist. Retro is seasoning (CRT on screens, grain 0.3). Never stamp a negative label on real people or religious imagery.
+- **Mix law** (Gato, EP02→03): bed ≥17 LU under the VO, SFX ≥6 dB under words, checked by `Knock On/vo/check_mix.py`.
 
 ### Hype / lifestyle (fast-paced): targets: idea every 0.6–0.8 s, strobe accents at 0.1 s on drops only
 - **Motif loop**: 4–6 hero images cycled, with each pass more treated (BW → colour wash → glitch → full impact stack).

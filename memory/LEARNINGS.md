@@ -6,6 +6,7 @@
 - M2 Pro, macOS, Homebrew at /opt/homebrew. Plain `node` on PATH is v20 (~/.zshrc puts node@20 first); Node 26 = /opt/homebrew/bin/node. AE MCP needs Node ≥24.
 - The home directory (~) is itself a git repo ("first commit", 2024). This project has its OWN repo; never run git commands from ~.
 - Python toolkit runs on uv-managed CPython 3.12 in tools/.venv (system python3 is 3.15, too new for some wheels).
+- macOS has no `timeout`; this Homebrew ffmpeg has no `drawtext` (build contact sheets without labels).
 
 ## premiere
 - Premiere Pro 2027 (CEP runtime CSXS.12). Panel "MCP Bridge (CEP)" installed at ~/Library/Application Support/Adobe/CEP/extensions/MCPBridgeCEP; PlayerDebugMode set for CSXS 9–15.
@@ -41,6 +42,7 @@
 
 - `audio.cut_alignment`: the score is `cuts_on_onset_ratio`; `chance_ratio` is the random baseline. Report both, never chance alone.
 - vox-explainer genome now counts our own KNOCK-ON renders (3 of 5 refs): cite clean refs (vox-01/02) for targets.
+- R128 momentary (400 ms) smears a hit that lands just before a word into the voiced window: judge SFX masking on 100 ms frames.
 ## remotion (Knock On)
 - Use Node 24 (`export PATH=/opt/homebrew/bin:$PATH`). First headless launch can hang on "Waiting for root component" behind a macOS pop-up; it clears on retry.
 - Motion blur = N full `<Frame>` samples at opacity 1/(j+1), clamped to the last hard cut. Draw captions/kickers OUTSIDE the samples or they ghost.
@@ -48,9 +50,15 @@
 - Highlighter: reveal with clip-path inset, never opacity/scaleX ramps (half-transparent strokes read as "half done").
 - d3-geo needs clockwise outer rings; pyshp's `__geo_interface__` can hand back CCW → fill covers the globe. Rewind if geoArea > 2π.
 - Caption key-word regexes match `bare()` text (all `.,?!:…` stripped): write `15 million`, `\$379 billion`, not `1.5`/`3.79`.
-- Bundle once, then `remotion still <bundle> <Comp> --frame=N --scale=0.33` for QA sheets; re-bundle after every code edit.
+- Bundle once, then `remotion still <bundle> <Comp> --frame=N --scale=0.25` for QA sheets (scale must give integer dims: 0.25/0.5 ok, 0.33 and 0.6667 fail; for a 720p preview render full-res and downscale in ffmpeg); re-bundle after every code edit.
 - A scene boundary that lands before a late beat (circle, note) silently cuts it: check the beat's t0 < next S.* boundary.
+- Real-photo cut-outs: `Knock On/tools/cutout.swift` (Apple Vision foreground mask, on-device) → RGBA PNG. If it matches the backdrop's colour, hang it OVER the photo frame with a white drop-shadow outline.
+- Mix = `src/mix.tsx` + `src/duck.ts` (tests: `npm run test:mix`); levels from `npm run levels` → `src/audio_levels.json`; QA `python3 vo/check_mix.py <bundle> <Comp> src/epNN/envelope.json`; prop `{"stem":"vo|bed|sfx"}` renders one stem.
 ## voice (ElevenLabs MCP)
 - `creative_generate_speech` (eleven_v4) returns per-word alignment in `creative_get_flow_run_status` → skip whisper; drop `[tags]` and dashes.
 - Free tier: 10k chars/month (868 chars per 47 s take), non-commercial + attribution. Wikimedia thumbs: request standard widths (1280px), odd widths 4xx.
 - loudnorm linear to TP −1 can land at −0.8 after AAC: target TP −1.4 / I −14.2 and re-measure with ebur128.
+
+## topics (pastiche topics)
+- ANI RSS returns 403 to scripts: fall back to Google News RSS `site:aninews.in` per section; Google 429s bursts → 1.5 s pause + backoff (`MIRROR_PAUSE`, 0 in tests).
+- Dedupe only within a feed family, or the ANI and HN copies of one story merge and lose the cross-source boost.

@@ -20,7 +20,7 @@ Persona, rules and workflow: `.claude/skills/pastiche/SKILL.md` (run `/pastiche`
 `/critique` judge a cut against the stylebook · `/wrap` end of session: STATE, diary, learnings, commit + push
 
 ## Toolchain (all on this Mac: M2 Pro)
-- CLI: `tools/.venv/bin/pastiche <cmd>` (study · cuts · look · genome · sfx · diary · budget · doctor).
+- CLI: `tools/.venv/bin/pastiche <cmd>` (study · cuts · look · genome · sfx · topics · diary · budget · doctor).
   Tests: `cd tools && uv run --group dev pytest -q`.
 - MCP: `premiere-pro` (needs the MCP Bridge CEP panel open in Premiere), `aftereffects` (needs AE open with
   "Allow Scripts to Write Files and Access Network" on), `blender` (needs Blender open; addon auto-starts).

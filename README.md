@@ -1,6 +1,7 @@
 # PASTICHE STUDIO
 
-*A personal editor, colourist and motion director, built on Claude Code, that learns one editor's taste.*
+*A media house in the making: an editor, colourist and motion director built on Claude Code that learns one editor's taste,
+then scouts, writes, cuts, mixes and packages the work.*
 `private · v0.1 · started 2026-12-06`
 
 > We don't hide our references. We name them, take them apart, and put them back together in a new order.
@@ -15,7 +16,27 @@
 | `/motion <beat>` | Vox-grammar explainer motion in **After Effects** through MCP (maps, documents, collage, kinetic type) |
 | `/grade`, `/sfx`, `/blender` | measured colour, sound design with a licence check, 3D/VFX in **Blender** through MCP |
 | `/critique <render>` | an APPROVE / RECUT / RETHINK verdict and fixes with timecodes. Gato's notes become rules |
+| `pastiche topics` | scouts ANI (India) + Hacker News, scores stories against the series' angles, skips what we already covered, writes `projects/_topics/<date>.md` |
 | `/wrap` | updates state, diary and learnings, then commits and pushes |
+
+## Where this is going: a media house, one step at a time
+Pastiche started as one editor's assistant. The plan is a small media house: series with their own formats, a repeatable pipeline from
+topic to published cut, and a taste that is measurably Gato's. Each step only ships once the one before it works.
+
+| step | what | status |
+|---|---|---|
+| 1 | **Taste engine**: study references, distil the stylebook, measure every cut against it | working (`/study`, `pastiche genome`) |
+| 2 | **A series as a lab**: KNOCK-ON, 45–50 s explainers that follow one weird chain of cause and effect | EP01–EP03 built |
+| 3 | **Automated topic selection**: ANI + Hacker News scout, scored against the series' angles, de-duplicated against covered topics | working (`pastiche topics`) |
+| 4 | **Production QA as code**: sources-in-description, licence registry, measured mix (`check_mix.py`), loudness/colour-tagged masters | working |
+| 5 | Audience loop: read each episode's numbers + comments back into the stylebook and the topic scorer | next |
+| 6 | More formats and voices on the same pipeline; paid licences (voice, music) before anything is monetised | later |
+
+### KNOCK-ON: the experiment
+KNOCK-ON is Gato's experiment in **knowing an audience, learning editing, and sharpening taste** in public-facing work. Each episode is a
+45–50 s chain ("X caused Y"), every on-screen number maps to a numbered source in the description, the verdict is labelled as ours,
+and the ending asks a question instead of asking for a like. What we learn per episode (pace, mix, what people argue about) goes back
+into `memory/feedback.md` and the stylebook. Code: `Knock On/` (Remotion). Episodes: `episodes/to-publish/`.
 
 ## How it learns
 ```
