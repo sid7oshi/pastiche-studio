@@ -1,0 +1,403 @@
+{
+ "slug": "flame-coaches-v2",
+ "genre": "lifestyle",
+ "capture": "clean",
+ "studied_at": "2026-12-07T20:06:29",
+ "format": {
+  "width": 1920,
+  "height": 1080,
+  "aspect": "16:9",
+  "orientation": "horizontal",
+  "fps": 30.0,
+  "fps_exact": "30/1",
+  "duration": 20.0
+ },
+ "pacing": {
+  "shots": 25,
+  "cuts": 24,
+  "duration": 20.0,
+  "asl": 0.8,
+  "median_shot": 0.133,
+  "p10_shot": 0.067,
+  "p90_shot": 2.827,
+  "longest_shot": 4.8,
+  "cuts_per_min": 72.0,
+  "shot_length_buckets": {
+   "<0.5s": 15,
+   "0.5-1s": 5,
+   "1-2s": 1,
+   "2-4s": 3,
+   "4-8s": 1,
+   ">8s": 0
+  },
+  "pacing_curve": {
+   "window_s": 10.0,
+   "cuts": [
+    13,
+    11
+   ]
+  },
+  "asl_by_third": {
+   "open": 1.8,
+   "middle": 0.267,
+   "close": 1.467
+  },
+  "acceleration": "flat"
+ },
+ "cuts": [
+  {
+   "t": 3.2,
+   "score": 102.2
+  },
+  {
+   "t": 3.267,
+   "score": 42.3
+  },
+  {
+   "t": 4.833,
+   "score": 64.7
+  },
+  {
+   "t": 7.2,
+   "score": 51.4
+  },
+  {
+   "t": 7.267,
+   "score": 31.2
+  },
+  {
+   "t": 8.0,
+   "score": 80.3
+  },
+  {
+   "t": 8.4,
+   "score": 42.1
+  },
+  {
+   "t": 8.533,
+   "score": 48.7
+  },
+  {
+   "t": 9.067,
+   "score": 47.3
+  },
+  {
+   "t": 9.2,
+   "score": 37.5
+  },
+  {
+   "t": 9.333,
+   "score": 33.5
+  },
+  {
+   "t": 9.467,
+   "score": 34.3
+  },
+  {
+   "t": 9.6,
+   "score": 42.9
+  },
+  {
+   "t": 10.133,
+   "score": 46.1
+  },
+  {
+   "t": 10.267,
+   "score": 31.2
+  },
+  {
+   "t": 10.4,
+   "score": 34.2
+  },
+  {
+   "t": 10.533,
+   "score": 33.8
+  },
+  {
+   "t": 10.667,
+   "score": 40.7
+  },
+  {
+   "t": 11.2,
+   "score": 26.7
+  },
+  {
+   "t": 16.0,
+   "score": 75.4
+  },
+  {
+   "t": 16.067,
+   "score": 19.8
+  },
+  {
+   "t": 19.2,
+   "score": 89.8
+  },
+  {
+   "t": 19.267,
+   "score": 54.3
+  },
+  {
+   "t": 19.8,
+   "score": 36.5
+  }
+ ],
+ "grade": {
+  "mean": {
+   "luma": 0.2112,
+   "contrast": 0.1052,
+   "saturation": 0.4005,
+   "warmth": -0.0561,
+   "tint": -0.0131,
+   "crushed_blacks": 0.201,
+   "clipped_whites": 0.0002
+  },
+  "shot_to_shot_spread": {
+   "luma": 0.1153,
+   "saturation": 0.2661,
+   "warmth": 0.0658
+  },
+  "split_tone": {
+   "shadows": {
+    "r-b": -0.0719,
+    "g-rb": -0.0193
+   },
+   "midtones": {
+    "r-b": -0.0313,
+    "g-rb": -0.0023
+   },
+   "highlights": {
+    "r-b": 0.0144,
+    "g-rb": -0.0141
+   }
+  },
+  "luma_histogram_10": [
+   0.2717,
+   0.2237,
+   0.2496,
+   0.1458,
+   0.0564,
+   0.0297,
+   0.0152,
+   0.0039,
+   0.0033,
+   0.0007
+  ],
+  "look": [
+   "low-key",
+   "flat/soft contrast",
+   "natural saturation",
+   "cool",
+   "crushed blacks"
+  ]
+ },
+ "palette": [
+  {
+   "hex": "#2f3632",
+   "share": 0.2758
+  },
+  {
+   "hex": "#060710",
+   "share": 0.2655
+  },
+  {
+   "hex": "#5c5c5a",
+   "share": 0.1741
+  },
+  {
+   "hex": "#162051",
+   "share": 0.1006
+  },
+  {
+   "hex": "#32457c",
+   "share": 0.0932
+  },
+  {
+   "hex": "#8d8d8a",
+   "share": 0.0514
+  },
+  {
+   "hex": "#6b4730",
+   "share": 0.0274
+  },
+  {
+   "hex": "#c7c3c6",
+   "share": 0.0119
+  }
+ ],
+ "motion": {
+  "mean_energy": 0.0499,
+  "p90_energy": 0.0717,
+  "still_ratio": 0.053,
+  "label": "kinetic",
+  "curve_5s": [
+   0.0388,
+   0.0647,
+   0.0764,
+   0.051
+  ]
+ },
+ "audio": {
+  "has_audio": true,
+  "loudness": {
+   "integrated_lufs": -14.2,
+   "loudness_range_lu": 5.1,
+   "true_peak_dbfs": -1.3
+  },
+  "tempo": {
+   "bpm": 76.0,
+   "confidence": 0.813
+  },
+  "onsets_per_sec": 1.35,
+  "silence_ratio": 0.0,
+  "cut_alignment": {
+   "cuts_on_onset_ratio": 0.25,
+   "chance_ratio": 0.169,
+   "tolerance_s": 0.06,
+   "median_offset_ms": -15.0
+  }
+ },
+ "speech": {
+  "has_speech": true,
+  "language": "en",
+  "words": 1,
+  "wpm": 3.0,
+  "wpm_while_speaking": 42.9,
+  "speech_coverage": 0.07,
+  "pauses_over_600ms": 0,
+  "first_word_at": 1.42,
+  "cuts_vs_speech": {
+   "cut_mid_word": 0.0,
+   "cut_on_word_edge": 0.0,
+   "cut_in_pause": 1.0
+  },
+  "transcript_path": "media/derived/transcripts/flame-coaches-v2.json"
+ },
+ "frames": [
+  {
+   "n": 1,
+   "t": 1.6,
+   "shot": 1
+  },
+  {
+   "n": 2,
+   "t": 3.233,
+   "shot": 2
+  },
+  {
+   "n": 3,
+   "t": 4.05,
+   "shot": 3
+  },
+  {
+   "n": 4,
+   "t": 6.017,
+   "shot": 4
+  },
+  {
+   "n": 5,
+   "t": 7.233,
+   "shot": 5
+  },
+  {
+   "n": 6,
+   "t": 7.633,
+   "shot": 6
+  },
+  {
+   "n": 7,
+   "t": 8.2,
+   "shot": 7
+  },
+  {
+   "n": 8,
+   "t": 8.467,
+   "shot": 8
+  },
+  {
+   "n": 9,
+   "t": 8.8,
+   "shot": 9
+  },
+  {
+   "n": 10,
+   "t": 9.133,
+   "shot": 10
+  },
+  {
+   "n": 11,
+   "t": 9.267,
+   "shot": 11
+  },
+  {
+   "n": 12,
+   "t": 9.4,
+   "shot": 12
+  },
+  {
+   "n": 13,
+   "t": 9.533,
+   "shot": 13
+  },
+  {
+   "n": 14,
+   "t": 9.867,
+   "shot": 14
+  },
+  {
+   "n": 15,
+   "t": 10.2,
+   "shot": 15
+  },
+  {
+   "n": 16,
+   "t": 10.333,
+   "shot": 16
+  },
+  {
+   "n": 17,
+   "t": 10.467,
+   "shot": 17
+  },
+  {
+   "n": 18,
+   "t": 10.6,
+   "shot": 18
+  },
+  {
+   "n": 19,
+   "t": 10.933,
+   "shot": 19
+  },
+  {
+   "n": 20,
+   "t": 13.6,
+   "shot": 20
+  },
+  {
+   "n": 21,
+   "t": 16.033,
+   "shot": 21
+  },
+  {
+   "n": 22,
+   "t": 17.633,
+   "shot": 22
+  },
+  {
+   "n": 23,
+   "t": 19.233,
+   "shot": 23
+  },
+  {
+   "n": 24,
+   "t": 19.533,
+   "shot": 24
+  },
+  {
+   "n": 25,
+   "t": 19.9,
+   "shot": 25
+  }
+ ]
+}

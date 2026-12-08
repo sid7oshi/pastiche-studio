@@ -62,3 +62,9 @@
 ## topics (pastiche topics)
 - ANI RSS returns 403 to scripts: fall back to Google News RSS `site:aninews.in` per section; Google 429s bursts → 1.5 s pause + backoff (`MIRROR_PAUSE`, 0 in tests).
 - Dedupe only within a feed family, or the ANI and HN copies of one story merge and lose the cross-source boost.
+## swift / vision
+- CLT swiftc fails "redefinition of module SwiftBridging": compile with `-vfsoverlay` mapping CommandLineTools/usr/include/swift/bridging.modulemap → empty file. Apple Vision person/instance mattes = no model download (projects/flame-coaches-hype/scripts/vmatte.swift).
+- Picking one person from Vision instances: torso (below centroid) median luma + HSV sat separates a navy suit (L 0.15–0.2, S 0.6) from grey polos (L 0.3+, S 0.4); add a <300 px continuity gate or it jumps to edge people.
+## machine (render)
+- 16 GB RAM: 5 parallel 4K decode workers w/ 60-frame caches → swap + load 500. Use ≤3 workers, cache ≤16 4K frames, cv2.setNumThreads(2–3), ffmpeg -threads 2.
+- Files on ~/Desktop can throw "Interrupted system call" under heavy load: retry the read.

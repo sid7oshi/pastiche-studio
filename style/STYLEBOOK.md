@@ -11,8 +11,8 @@
 | genre | refs | ASL | cuts/min | look | palette | LUFS | cuts on hits | WPM |
 |---|---|---|---|---|---|---|---|---|
 | film | 5 | 1.626s | 32.8 | low-key, crushed blacks, warm | #100d0c #120f11 #0b0b0c #090204 #141412 | -13.9 | 0.245 | 88.6 |
-| lifestyle | 1 | 0.333s | 177.87 | low-key, moderate contrast, natural saturation | #030207 #1b1f24 #d6dcd8 #364a4c #707a76 | None | None | None |
-| vox-explainer | 6 | 4.319s | 12.55 | mid-key, cool, moderate contrast | #181b3c #2b2b2a #1b549e #1a539d #19529d | -14.25 | 0.5 | 153.2 |
+| lifestyle | 2 | 0.567s | 124.935 | low-key, natural saturation, cool | #030207 #1b1f24 #2f3632 #060710 #5c5c5a | -14.2 | 0.25 | 3.0 |
+| vox-explainer | 11 | 3.762s | 14.72 | mid-key, moderate contrast, cool | #181b3c #070307 #2b2b2a #1b549e #1a539d | -14.2 | 0.373 | 168.55 |
 
 <!-- GENOME:END -->
 Reading it: screen and phone captures don't count toward audio numbers (LUFS/hits/WPM show `None` until a clean source is studied).

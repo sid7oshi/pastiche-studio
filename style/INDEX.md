@@ -5,6 +5,7 @@ One line per studied reference. Open `references/<slug>/analysis.md` only for th
 | slug | genre | len | shots | ASL s | cuts/min | look | eye notes |
 |---|---|---|---|---|---|---|---|
 | [film-01](references/film-01/analysis.md) | film | 15s | 9 | 1.626 | 32.8 | low-key, moderate contrast, saturated | yes |
+| [flame-coaches-v2](references/flame-coaches-v2/analysis.md) | lifestyle | 20s | 25 | 0.8 | 72.0 | low-key, flat/soft contrast, natural saturation | TODO |
 | [gawx-artist-athlete](references/gawx-artist-athlete/analysis.md) | film | 396s | 167 | 2.37 | 25.16 | low-key, flat/soft contrast, natural saturation | yes |
 | [gawx-creative-process](references/gawx-creative-process/analysis.md) | film | 102s | 78 | 1.312 | 45.14 | low-key, flat/soft contrast, saturated | yes |
 | [gawx-cuerda-manual-trailer](references/gawx-cuerda-manual-trailer/analysis.md) | film | 51s | 14 | 3.621 | 15.39 | low-key, flat/soft contrast, natural saturation | yes |

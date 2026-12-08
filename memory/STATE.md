@@ -38,5 +38,6 @@ render (preview: full-res CRF 16 → ffmpeg 720p; master: CRF 12 PNG bt709 → t
 
 ## Watch out
 - Assignment footage + .prproj in ~/Desktop/claude editor/{raw, action sequence exercise } is Gato's: never modify it.
-- Another session (FLAME COACHES hype) has uncommitted edits in feedback/LEARNINGS/INDEX/STYLEBOOK/genome: commit only your own hunks.
+- Parallel sessions share feedback/LEARNINGS/INDEX/STYLEBOOK/genome: if another session is mid-flight, commit only your own hunks
+  (HEAD + your edits via `git hash-object -w` / `update-index --cacheinfo`). FLAME COACHES hype v2 is committed (`projects/flame-coaches-hype/`).
 - Remotion `--scale` must give integer dims (0.25/0.5). ANI RSS 403s scripts (mirror handles it). Magnific free caps hit daily.

@@ -37,74 +37,80 @@
   ]
  },
  "lifestyle": {
-  "n_refs": 1,
+  "n_refs": 2,
   "refs": [
+   "flame-coaches-v2",
    "lifestyle-fastpaced-01"
   ],
-  "asl": 0.333,
-  "median_shot": 0.1,
-  "cuts_per_min": 177.87,
-  "luma": 0.263,
-  "contrast": 0.223,
-  "saturation": 0.427,
-  "warmth": -0.074,
-  "motion_energy": 0.19,
-  "lufs": null,
-  "cuts_on_onset": null,
-  "wpm": null,
-  "n_clean_audio": 0,
+  "asl": 0.567,
+  "median_shot": 0.117,
+  "cuts_per_min": 124.935,
+  "luma": 0.237,
+  "contrast": 0.164,
+  "saturation": 0.414,
+  "warmth": -0.065,
+  "motion_energy": 0.12,
+  "lufs": -14.2,
+  "cuts_on_onset": 0.25,
+  "wpm": 3.0,
+  "n_clean_audio": 1,
   "look_tags": [
    "low-key",
-   "moderate contrast",
    "natural saturation",
    "cool",
-   "crushed blacks"
+   "crushed blacks",
+   "flat/soft contrast"
   ],
   "palette": [
    "#030207",
    "#1b1f24",
-   "#d6dcd8",
-   "#364a4c",
-   "#707a76",
-   "#a5b7b5"
+   "#2f3632",
+   "#060710",
+   "#5c5c5a",
+   "#d6dcd8"
   ]
  },
  "vox-explainer": {
-  "n_refs": 6,
+  "n_refs": 11,
   "refs": [
    "knockon-ep01-v1",
    "knockon-ep01-v2",
    "knockon-ep02-v1",
+   "knockon-ep03-v1",
    "knockon-pilot-v0",
+   "mmh-bond-gta",
+   "mmh-dimon",
+   "mmh-paypal",
+   "mmh-sfx-timeline",
    "vox-01",
    "vox-02"
   ],
-  "asl": 4.319,
-  "median_shot": 4.287,
-  "cuts_per_min": 12.55,
-  "luma": 0.343,
-  "contrast": 0.196,
-  "saturation": 0.618,
-  "warmth": -0.225,
-  "motion_energy": 0.017,
-  "lufs": -14.25,
-  "cuts_on_onset": 0.5,
-  "wpm": 153.2,
-  "n_clean_audio": 4,
+  "asl": 3.762,
+  "median_shot": 1.6,
+  "cuts_per_min": 14.72,
+  "luma": 0.336,
+  "contrast": 0.178,
+  "saturation": 0.442,
+  "warmth": -0.053,
+  "motion_energy": 0.021,
+  "lufs": -14.2,
+  "cuts_on_onset": 0.373,
+  "wpm": 168.55,
+  "n_clean_audio": 9,
   "look_tags": [
    "mid-key",
-   "cool",
    "moderate contrast",
-   "saturated",
-   "magenta tint"
+   "cool",
+   "magenta tint",
+   "saturated"
   ],
   "palette": [
    "#181b3c",
+   "#070307",
    "#2b2b2a",
    "#1b549e",
    "#1a539d",
-   "#19529d",
-   "#edeced"
+   "#19529d"
   ]
  }
 }
