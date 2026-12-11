@@ -68,6 +68,17 @@ Reading it: screen and phone captures don't count toward audio numbers (LUFS/hit
   YouTube pieces run warm (warmth +0.06 to +0.15); cinema and doc pieces are neutral and muted (sat ~0.3). Colour comes from props and light, not the grade.
 - Sound: VO-led essays, -12 to -14 LUFS, compressed (LRA 4–8). Cinema mix: -23 LUFS, LRA 11. Picture cut independently of the VO (~50% mid-word).
 
+### Print / poster / book (graphic taste): from `references/print-taste-2026-12` (8 stills, Gato-picked 2026-12-12)
+- **Meaning > aesthetics.** One idea per spread you can say out loud; the design serves it.
+- Grounds: near-black `#0E0E0E`, paper `#F2EDE4`, or ONE flat flood colour per spread (Kodak yellow `#F5B400`, mint `#6FCF8B`,
+  pink `#F07FB0`, signal red). Colour = chapter. Kodak stripe band (yellow→orange→red→magenta→purple→blue) as rhythm.
+- Type is the hero: ultra-condensed heavy grotesk walls (Anton/Druk) · tight grotesk heads (−0.04em) · classic serif for the
+  witty Apple line ("Yum.") · one script word · mono caps pill for sub-heads · bubble type for the mascot. Distort, stack, oversize.
+- The hand stays visible: blue ballpoint notes + arrows, yellow highlighter swipe, marker scribbles, wobbly ink, spray/riso grain.
+- Controlled chaos: tilted cards and collage on a clean bento grid with even gutters; captions tiny, bold title + light line, bottom-left.
+- Rounded cards on black for containers. A friendly line-drawn mascot gives a system a face.
+- Images: real, high-res, public-domain art/photo (museum, NASA) over AI renders. Build recipe: `references/print-taste-2026-12/analysis.md`.
+
 ## Signature (Gato's own, promoted from memory/feedback.md after 3 or more confirmations)
 _Empty. This is the most important section and it fills only from Gato's verdicts on real cuts._
 

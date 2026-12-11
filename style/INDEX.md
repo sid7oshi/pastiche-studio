@@ -20,5 +20,6 @@ One line per studied reference. Open `references/<slug>/analysis.md` only for th
 | [mmh-dimon](references/mmh-dimon/analysis.md) | vox-explainer | 73s | 84 | 0.87 | 68.11 | mid-key, moderate contrast, natural saturation | TODO |
 | [mmh-paypal](references/mmh-paypal/analysis.md) | vox-explainer | 78s | 79 | 0.992 | 59.71 | mid-key, moderate contrast, natural saturation | TODO |
 | [mmh-sfx-timeline](references/mmh-sfx-timeline/analysis.md) | vox-explainer | 90s | 166 | 0.542 | 110.0 | low-key, moderate contrast, natural saturation | TODO |
+| [print-taste-2026-12](references/print-taste-2026-12/analysis.md) | print/graphic | 8 stills | — | — | — | black/paper + one flood colour, hand marks | yes |
 | [vox-01](references/vox-01/analysis.md) | vox-explainer | 27s | 7 | 3.919 | 13.12 | mid-key, flat/soft contrast, desaturated | yes |
 | [vox-02](references/vox-02/analysis.md) | vox-explainer | 13s | 2 | 6.35 | 4.72 | mid-key, moderate contrast, desaturated | yes |
