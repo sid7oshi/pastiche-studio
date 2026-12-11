@@ -80,7 +80,9 @@ Reading it: screen and phone captures don't count toward audio numbers (LUFS/hit
 - Images: real, high-res, public-domain art/photo (museum, NASA) over AI renders. Build recipe: `references/print-taste-2026-12/analysis.md`.
 
 ## Signature (Gato's own, promoted from memory/feedback.md after 3 or more confirmations)
-_Empty. This is the most important section and it fills only from Gato's verdicts on real cuts._
+1. **Blend, don't collage.** (3×: EP03 "be pastiche, not a copy" · FLAME "clean > clever" · Field Manual v1 "don't just use each reference")
+   References are dissolved into ONE coherent system; never one reference per section. One device per beat at half strength.
+   Variety comes from a planned progression (palette steps, pacing curve), never from switching styles. Readable first, clever second.
 
 ## Open questions (ask when relevant, then move the answer up)
 - ~~Milky vs deep blacks~~ → answered by measurement: deep shadows + protected highlights (Gawx 2024–26). Gato can still overrule.
