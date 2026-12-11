@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Claude Field Manual · Vol. 01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800;900&family=Mrs+Saint+Delafield&family=Permanent+Marker&family=Rubik+Bubbles&family=Space+Mono:wght@400;700&display=block" rel="stylesheet">
+<style>
+:root{
+  --ink:#141414; --black:#0E0E0E; --paper:#F2EDE4; --white:#FAFAF8; --canvas:#E4E3E1;
+  --kodak:#F5B400; --orange:#F2711C; --red:#E8372C; --magenta:#C8246E; --purple:#6A3FA0; --blue:#2B59C3;
+  --mint:#6FCF8B; --butter:#EEEE9E; --pink:#F48DB8; --hl:#FFE14D; --pen:#2340B5; --grey:#8a8780;
+  --stripes:linear-gradient(90deg,var(--orange) 0 16.66%,var(--red) 0 33.33%,var(--magenta) 0 50%,var(--purple) 0 66.66%,var(--blue) 0 83.33%,#1E9E6A 0);
+  --stripesV:linear-gradient(180deg,var(--orange) 0 16.66%,var(--red) 0 33.33%,var(--magenta) 0 50%,var(--purple) 0 66.66%,var(--blue) 0 83.33%,#1E9E6A 0);
+}
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0;background:#2a2a2a}
+body{font-family:"Inter Tight",sans-serif;color:var(--ink)}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;break-after:page;background:var(--paper)}
+@media screen{.page{margin:8mm auto;box-shadow:0 6px 30px rgba(0,0,0,.5)}}
+.abs{position:absolute}
+/* grain overlay */
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.16;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");background-size:300px}
+.grain.light::after{opacity:.09}
+.grain.dark::after{mix-blend-mode:screen;opacity:.07}
+/* type kit */
+.anton{font-family:Anton,sans-serif;text-transform:uppercase;line-height:.86;letter-spacing:-.005em}
+.tight{font-family:"Inter Tight";font-weight:800;letter-spacing:-.045em;line-height:.92}
+.serif{font-family:"Instrument Serif",serif;font-weight:400}
+.mono{font-family:"Space Mono",monospace}
+.marker{font-family:"Permanent Marker",cursive}
+.hand{font-family:Caveat,cursive;font-weight:700;color:var(--pen)}
+.script{font-family:"Mrs Saint Delafield",cursive}
+.bubble{font-family:"Rubik Bubbles",cursive}
+.pill{display:inline-block;border:1.4px solid currentColor;border-radius:99px;padding:1.6mm 4.5mm;font-family:"Space Mono";font-size:8.2pt;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.hl{background:linear-gradient(100deg,transparent 0 2%,var(--hl) 3% 96%,transparent 98%);padding:0 .15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.cap{font-size:7pt;font-family:"Space Mono";letter-spacing:.04em;text-transform:uppercase}
+.folio{position:absolute;bottom:7mm;font-family:"Space Mono";font-size:6.8pt;letter-spacing:.08em;text-transform:uppercase;z-index:60}
+.folio.l{left:10mm}.folio.r{right:10mm}
+code,.cmd{font-family:"Space Mono",monospace;font-size:.92em;background:rgba(20,20,20,.07);padding:.2mm 1.2mm;border-radius:1mm;white-space:nowrap}
+.dark code,.dark .cmd{background:rgba(255,255,255,.12)}
+.card{background:var(--white);border-radius:4mm}
+img.cover{width:100%;height:100%;object-fit:cover;display:block}
+.stripes{background:var(--stripes)} .stripesV{background:var(--stripesV)}
+svg.mascot{overflow:visible}
+.wob{filter:url(#wob)}
+
+/* reach-for-it table */
+.reach{width:100%;border-collapse:collapse;font-size:8.4pt;line-height:1.28}
+.reach td{padding:2.3mm 2mm 2.3mm 0;border-top:1px solid rgba(20,20,20,.18);vertical-align:top}
+.reach tr:last-child td{border-bottom:1px solid rgba(20,20,20,.18)}
+.reach td.when{width:31%;font-weight:700;letter-spacing:-.01em}
+.reach td.type{width:39%}
+.reach td.type code{display:inline-block;margin:0 .6mm .8mm 0}
+.reach td.get{color:#4b4943;font-size:7.8pt}
+.reach th{font-family:"Space Mono";font-weight:400;font-size:6.6pt;letter-spacing:.08em;text-transform:uppercase;text-align:left;color:var(--grey);padding-bottom:1.5mm}
+.recipe{border-radius:3.5mm;padding:4.5mm 5mm;background:var(--ink);color:var(--white)}
+.recipe .k{font-family:"Space Mono";font-size:6.8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--kodak);margin-bottom:2mm}
+.recipe .say{font-family:"Space Mono";font-size:9.4pt;line-height:1.55}
+.recipe .say b{color:var(--kodak);font-weight:400}
+.chno{font-family:Anton;font-size:84pt;line-height:.8}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+    <filter id="wob2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+    <!-- INDEX: the house mascot. An index card with legs and a pencil. -->
+    <symbol id="pip" viewBox="-10 0 180 175">
+      <g fill="none" stroke="#141414" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M54 120 L50 152"/><path d="M88 120 L93 152"/>
+        <path d="M30 157 q4 -11 20 -8 q8 2 6 8 z" fill="#141414"/>
+        <path d="M91 151 q14 -5 22 1 q3 5 -3 6 h-19 z" fill="#141414"/>
+        <path d="M16 70 q-16 4 -14 24" /><path d="M120 74 q16 -2 22 -16"/>
+        <path d="M24 20 h68 l24 24 v70 a9 9 0 0 1 -9 9 h-83 a9 9 0 0 1 -9 -9 v-85 a9 9 0 0 1 9 -9 z" fill="var(--body,#FAFAF8)"/>
+        <path d="M92 20 v15 a9 9 0 0 0 9 9 h15" fill="var(--fold,#E4E0D6)"/>
+        <path d="M30 96 h58 M30 107 h40" stroke="#E8372C" stroke-width="2.6"/>
+        <circle cx="49" cy="62" r="5" fill="#141414" stroke="none"/><circle cx="77" cy="62" r="5" fill="#141414" stroke="none"/>
+        <circle cx="51" cy="60" r="1.5" fill="#fff" stroke="none"/><circle cx="79" cy="60" r="1.5" fill="#fff" stroke="none"/>
+        <path d="M55 75 q8 8 17 0"/>
+        <path d="M36 74 q3 -2 6 0 M84 74 q3 -2 6 0" stroke="#F48DB8" stroke-width="3"/>
+      </g>
+      <g transform="rotate(32 146 52)">
+        <rect x="140" y="18" width="11" height="40" rx="1" fill="#F5B400" stroke="#141414" stroke-width="3.4"/>
+        <path d="M140 58 l5.5 12 l5.5 -12 z" fill="#F2EDE4" stroke="#141414" stroke-width="3.4" stroke-linejoin="round"/>
+        <rect x="140" y="12" width="11" height="7" fill="#F48DB8" stroke="#141414" stroke-width="3.4"/>
+      </g>
+    </symbol>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#141414" stroke-width="1.6"/></marker>
+    <marker id="arrb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10" fill="none" stroke="#2340B5" stroke-width="1.8" stroke-linecap="round"/></marker>
+  </defs>
+</svg>
+
+<!-- ============ 01 COVER (Kodak) ============ -->
+<section class="page grain" style="background:var(--kodak)">
+  <div class="abs stripesV" style="left:0;top:0;width:58mm;height:297mm;transform:none;background:var(--stripes)"></div>
+  <div class="abs" style="left:58mm;top:0;width:3mm;height:297mm;background:var(--ink)"></div>
+  <div class="abs" style="left:72mm;top:22mm;right:12mm">
+    <div class="tight" style="color:var(--red);font-size:30pt;font-weight:900;letter-spacing:-.05em">The Claude</div>
+    <div class="anton" style="font-size:112pt;margin-top:3mm">Field<br>Manual</div>
+    <div style="font-size:12.5pt;font-weight:600;line-height:1.25;margin-top:7mm;max-width:118mm;letter-spacing:-.01em">Every skill, agent, plugin and connector on this Mac, and the exact moment to reach for each one.</div>
+    <div class="pill" style="margin-top:6mm">Vol. 01 · Dec 2026 · built for Gato</div>
+  </div>
+  <!-- NEW starburst -->
+  <svg class="abs" style="right:8mm;top:132mm;width:46mm;height:46mm;transform:rotate(-12deg)" viewBox="0 0 100 100">
+    <polygon fill="#E8372C" stroke="#141414" stroke-width="1.6" points="50,2 58,16 74,8 75,25 93,24 85,40 98,50 85,60 93,76 75,75 74,92 58,84 50,98 42,84 26,92 25,75 7,76 15,60 2,50 15,40 7,24 25,25 26,8 42,16"/>
+    <text x="50" y="47" text-anchor="middle" font-family="Anton" font-size="22" fill="#FAFAF8">816</text>
+    <text x="50" y="62" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="7.4" fill="#FAFAF8" letter-spacing=".6">TOOLS INSIDE</text>
+  </svg>
+  <!-- blister pack with mascot -->
+  <div class="abs" style="left:76mm;top:168mm;width:92mm;height:98mm;border-radius:9mm;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.18) 40%,rgba(255,255,255,.32));border:1.4px solid rgba(20,20,20,.35);box-shadow:inset 0 0 0 3mm rgba(255,255,255,.18),0 3mm 0 rgba(20,20,20,.18)"></div>
+  <svg class="abs mascot wob" style="left:86mm;top:174mm;width:76mm;height:86mm"><use href="#pip"/></svg>
+  <div class="abs hand" style="left:150mm;top:250mm;font-size:17pt;color:var(--ink);transform:rotate(-6deg)">hi, I'm Index.</div>
+  <div class="abs mono" style="left:72mm;bottom:12mm;font-size:6.8pt;letter-spacing:.1em">MADE IN THE STUDIO BY GATO &amp; CLAUDE · PRINT ON A4, EDGE TO EDGE</div>
+  <div class="abs anton" style="left:8mm;bottom:10mm;font-size:13pt;color:var(--white);writing-mode:vertical-rl;transform:rotate(180deg)">C/01 — THINK · DESIGN · BUILD · CHECK · SHIP · MAKE</div>
+</section>
+
+<!-- ============ 02 APPLE INTRO ============ -->
+<section class="page grain dark" style="background:#1B1B1B">
+  <div class="abs card" style="left:12mm;top:12mm;right:12mm;bottom:12mm;border-radius:7mm;background:#F7F6F2"></div>
+  <div class="abs serif" style="left:12mm;right:12mm;top:30mm;text-align:center;line-height:.86">
+    <div style="font-size:64pt;letter-spacing:-.01em">816 TOOLS</div>
+    <div style="font-size:34pt;font-style:italic;margin:1mm 0">in your</div>
+    <div style="font-size:64pt">POCKET.</div>
+  </div>
+  <div class="abs" style="left:65mm;top:118mm;width:80mm;height:9mm;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.22),transparent);top:206mm"></div>
+  <svg class="abs mascot wob" style="left:62mm;top:116mm;width:86mm;height:94mm"><use href="#pip"/></svg>
+  <div class="abs serif" style="left:34mm;right:34mm;top:222mm;text-align:center;font-size:11pt;line-height:1.32;color:#333">A field manual for building with Claude. Every skill, agent, plugin and connector installed on this Mac, sorted by the moment you need it. Read it once, pin the cheat sheet on page 20, and stop guessing which tool to call.</div>
+  <div class="abs" style="left:0;right:0;top:256mm;text-align:center">
+    <svg width="9mm" height="9mm" style="vertical-align:middle"><use href="#pip"/></svg>
+    <div class="serif" style="font-size:9.5pt;color:#555;margin-top:1mm">Think in skills.</div>
+  </div>
+</section>
+
+<!-- ============ 03 CONTENTS (research canvas) ============ -->
+<section class="page grain light" style="background:var(--canvas)">
+  <div class="abs marker" style="left:14mm;top:14mm;font-size:30pt;letter-spacing:.02em"><span class="hl" style="padding:0 2mm">INSIDE</span></div>
+  <div class="abs cap" style="left:16mm;top:34mm;color:#777">Field Manual != the territory. Use it, then go build.</div>
+  <div id="toc" class="abs" style="left:14mm;top:42mm;width:84mm"></div>
+  <!-- image cards -->
+  <div class="abs cap" style="left:108mm;top:40mm;color:#6d6b66">Ch.01 · Think</div>
+  <div class="abs card" style="left:108mm;top:44mm;width:42mm;height:48mm;overflow:hidden;border-radius:2.5mm"><img class="cover" src="web/astronomer.jpg" style="object-position:40% 30%"></div>
+  <div class="abs cap" style="left:155mm;top:40mm;color:#6d6b66">Ch.02 · Design</div>
+  <div class="abs card" style="left:155mm;top:44mm;width:41mm;height:56mm;overflow:hidden;border-radius:2.5mm"><img class="cover" src="web/afklint.jpg"></div>
+  <div class="abs cap" style="left:108mm;top:98mm;color:#6d6b66">Ch.03 · Build</div>
+  <div class="abs card" style="left:108mm;top:102mm;width:42mm;height:56mm;overflow:hidden;border-radius:2.5mm"><img class="cover" src="web/mechanic.jpg" style="object-position:50% 40%"></div>
+  <div class="abs cap" style="left:155mm;top:106mm;color:#6d6b66">Ch.05 · Ship</div>
+  <div class="abs card" style="left:155mm;top:110mm;width:41mm;height:48mm;overflow:hidden;border-radius:2.5mm"><img class="cover" src="web/launch.jpg" style="object-position:50% 35%"></div>
+  <div class="abs cap" style="left:108mm;top:164mm;color:#6d6b66">Ch.06 · Make</div>
+  <div class="abs card" style="left:108mm;top:168mm;width:88mm;height:40mm;overflow:hidden;border-radius:2.5mm"><img class="cover" src="web/horse.jpg" style="object-position:50% 25%"></div>
+  <div class="abs cap" style="left:108mm;top:214mm;color:#6d6b66">Life · Work · Meta</div>
+  <div class="abs card" style="left:108mm;top:218mm;width:28mm;height:30mm;overflow:hidden;border-radius:2.5mm"><img class="cover" src="web/bedroom.jpg"></div>
+  <div class="abs card" style="left:138mm;top:218mm;width:28mm;height:30mm;overflow:hidden;border-radius:2.5mm"><img class="cover" src="web/rainy.jpg" style="object-position:70% 50%"></div>
+  <div class="abs card" style="left:168mm;top:218mm;width:28mm;height:30mm;overflow:hidden;border-radius:2.5mm;background:#000"><img class="cover" src="web/earthrise.jpg" style="object-position:50% 45%;transform:scale(1.4)"></div>
+  <!-- annotations -->
+  <div class="abs hand" style="left:20mm;top:246mm;font-size:21pt;transform:rotate(-3deg);line-height:.95">start with the loop (p.5),<br>&nbsp;&nbsp;&nbsp;then pin p.20 by the bed</div>
+  <svg class="abs" style="left:96mm;top:236mm;width:30mm;height:30mm;overflow:visible"><path d="M6 26 C 2 14, 8 6, 22 2" fill="none" stroke="#2340B5" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arrb)"/></svg>
+  <div class="abs hand" style="left:160mm;top:254mm;font-size:16pt;transform:rotate(4deg)">↳ a place to focus</div>
+  <div class="folio l">03 · Contents</div><div class="folio r">The Claude Field Manual</div>
+</section>
+
+<!-- ============ 04 MEET THE CREW (mascot branding) ============ -->
+<section class="page grain light" style="background:var(--white)">
+  <div class="abs tight" style="left:14mm;top:14mm;font-size:46pt">Meet the crew.</div>
+  <div class="abs" style="left:14mm;top:34mm;width:150mm;font-size:11pt;line-height:1.3;color:#3d3b37">Six kinds of help. Learn these six nouns once; everything else in this book is just a name.</div>
+  <div id="crew" class="abs" style="left:14mm;top:48mm;right:14mm;display:grid;grid-template-columns:1fr 1fr;gap:5mm"></div>
+  <div class="abs hand" style="left:16mm;bottom:15mm;font-size:17pt;transform:rotate(-2deg)">Not sure which? Just describe the job. Claude picks the skill. Naming it is faster.</div>
+  <div class="folio l">04 · The crew</div><div class="folio r">The Claude Field Manual</div>
+</section>
+
+<!-- ============ 05 THE LOOP (research canvas flowchart) ============ -->
+<section class="page grain light" style="background:var(--canvas)">
+  <div class="abs cap" style="left:14mm;top:12mm;color:#6d6b66">Map != Territory</div>
+  <div class="abs card" style="left:12mm;top:17mm;right:12mm;height:196mm;border-radius:2.5mm"></div>
+  <div class="abs serif" style="left:12mm;right:12mm;top:24mm;text-align:center;font-size:22pt;font-style:italic">“Ask, and the tools will appear.”</div>
+  <svg class="abs" style="left:12mm;top:17mm;width:186mm;height:196mm" viewBox="0 0 186 196">
+    <g font-family="Inter Tight" font-size="7.6" fill="#141414">
+      <g id="loopbox" fill="#fff" stroke="#141414" stroke-width=".5"></g>
+    </g>
+  </svg>
+  <div id="loop" class="abs" style="left:12mm;top:17mm;width:186mm;height:196mm"></div>
+  <!-- rules -->
+  <div class="abs" style="left:14mm;top:219mm;right:14mm;display:grid;grid-template-columns:repeat(3,1fr);gap:4mm">
+    <div class="card" style="padding:4mm;border-radius:2.5mm"><div class="anton" style="font-size:22pt">1. Name it.</div><div style="font-size:8.4pt;line-height:1.3;margin-top:1.5mm">“Use the <b>api-design</b> skill” beats “make a good API”. Names load the right playbook.</div></div>
+    <div class="card" style="padding:4mm;border-radius:2.5mm"><div class="anton" style="font-size:22pt">2. Plan first.</div><div style="font-size:8.4pt;line-height:1.3;margin-top:1.5mm">Anything over an hour starts with <code>/ecc:plan</code>. It waits for your OK before touching code.</div></div>
+    <div class="card" style="padding:4mm;border-radius:2.5mm"><div class="anton" style="font-size:22pt">3. Prove it.</div><div style="font-size:8.4pt;line-height:1.3;margin-top:1.5mm">Nothing is “done” until <code>ecc:verification-loop</code> says PASS. Skipping CHECK costs double later.</div></div>
+  </div>
+  <div class="abs hand" style="left:150mm;top:262mm;font-size:15pt;transform:rotate(-4deg)">every project ↺</div>
+  <div class="folio l">05 · The loop</div><div class="folio r">The Claude Field Manual</div>
+</section>
+
+<!-- ============ 06 THINK opener (Purpose & Authenticity) ============ -->
+<section class="page grain dark" style="background:var(--black);color:var(--white)">
+  <div class="abs anton" style="left:0;right:0;top:11mm;text-align:center;font-size:74pt;letter-spacing:-.01em">Think first.</div>
+  <div class="abs" style="left:0;right:0;top:41mm;text-align:center"><span class="pill" style="font-size:8.6pt">Meaning &gt; code. Ask, research, pressure-test.</span></div>
+  <div class="abs" style="left:10mm;right:10mm;top:55mm;bottom:20mm;border-radius:7mm;overflow:hidden"><img class="cover" src="web/astronomer.jpg" style="object-position:62% 40%;filter:contrast(1.05) saturate(1.05)"></div>
+  <div class="abs" style="left:10mm;right:10mm;top:55mm;bottom:20mm;border-radius:7mm;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.35) 70%,rgba(0,0,0,.55))"></div>
+  <div class="abs" style="left:0;right:0;top:150mm;text-align:center">
+    <div class="tight" style="font-size:52pt;font-weight:900;line-height:.86;text-transform:uppercase;letter-spacing:-.035em">The best<br>code is a</div>
+    <div class="script" style="font-size:74pt;line-height:.7;margin-top:2mm;transform:rotate(-4deg)">question</div>
+  </div>
+  <div class="abs mono" style="left:0;right:0;bottom:9mm;text-align:center;font-size:7.4pt;letter-spacing:.12em">(CHAPTER 01 · THINK · JOHANNES VERMEER, THE ASTRONOMER, 1668)</div>
+</section>
+
+<!-- ============ 07 THINK content ============ -->
+<section class="page grain light" style="background:var(--paper)">
+  <div class="abs chno" style="left:14mm;top:12mm">01</div>
+  <div class="abs" style="left:52mm;top:15mm;right:14mm">
+    <div class="tight" style="font-size:34pt">Think</div>
+    <div style="font-size:10pt;line-height:1.3;margin-top:2mm;color:#3d3b37">Most bad builds were bad questions first. Spend ten minutes here and save a day later.</div>
+  </div>
+  <div class="abs" style="left:14mm;top:48mm;right:14mm"><table class="reach" id="t-think"></table></div>
+  <div class="abs recipe" style="left:14mm;right:14mm;bottom:21mm">
+    <div class="k">Recipe · say exactly this</div>
+    <div class="say"><b>/grill-me</b> I want a savings-goal screen in Benjamin<br><b>/ecc:plan</b> savings-goal screen, using what we just decided</div>
+  </div>
+  <svg class="abs mascot wob" style="left:22mm;top:214mm;width:30mm;height:33mm;transform:rotate(-6deg)"><use href="#pip"/></svg><div class="abs hand" style="left:56mm;top:220mm;font-size:19pt;transform:rotate(-3deg);line-height:.95">fuzzy → brainstorm<br>clear → plan<br>huge → blueprint</div>
+  <div class="folio l">07 · Think</div><div class="folio r">The Claude Field Manual</div>
+</section>
+
+<!-- ============ 08 DESIGN opener (Expressive type) ============ -->
+<section class="page grain dark" style="background:var(--black);color:var(--white)">
+  <div class="abs anton" style="left:0;right:0;top:11mm;text-align:center;font-size:66pt">Design</div>
+  <div class="abs" style="left:0;right:0;top:37mm;text-align:center"><span class="pill">Brief, look, system, motion</span></div>
+  <div class="abs grain" style="left:10mm;right:10mm;top:50mm;bottom:20mm;border-radius:7mm;overflow:hidden;background:var(--mint)">
+    <svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 190 227" preserveAspectRatio="none">
+      <g fill="#EEEE9E">
+        <polygon points="0,0 190,0 160,34 30,34"/><polygon points="34,38 156,38 136,62 54,62"/><polygon points="58,66 132,66 122,78 68,78"/>
+        <polygon points="0,227 190,227 160,193 30,193"/><polygon points="34,189 156,189 136,165 54,165"/><polygon points="58,161 132,161 122,149 68,149"/>
+      </g>
+    </svg>
+    <div id="wallL" class="abs" style="left:3mm;top:0;bottom:0;width:66mm;display:flex;align-items:center"></div>
+    <div id="wallR" class="abs" style="right:3mm;top:0;bottom:0;width:66mm;display:flex;align-items:center;justify-content:flex-end"></div>
+    <div class="abs" style="left:70mm;right:70mm;top:98mm;text-align:center;color:#151515;font-weight:600;font-size:7pt;line-height:1.35;text-transform:uppercase;letter-spacing:.01em">“Make it sing.”<br><br>Patterns decide how it’s built.<br>Design skills decide how it looks.<br>Use both.</div>
+    <div class="abs" style="left:70mm;right:70mm;top:130mm;text-align:center;color:#151515;font-weight:800;font-size:7.4pt;letter-spacing:.04em">CHAPTER 02</div>
+  </div>
+  <div class="abs mono" style="left:0;right:0;bottom:9mm;text-align:center;font-size:7.4pt;letter-spacing:.12em">(VARIABLE, DISTORTED, STRETCHED, OVERSIZED)</div>
+</section>
+
+<!-- ============ 09 DESIGN content ============ -->
+<section class="page grain light" style="background:var(--paper)">
+  <div class="abs" style="left:14mm;top:14mm;width:58mm;height:78mm;border-radius:3mm;overflow:hidden;transform:rotate(-2deg);box-shadow:0 2mm 5mm rgba(0,0,0,.18)"><img class="cover" src="web/afklint.jpg"></div>
+  <div class="abs cap" style="left:15mm;top:95mm;width:58mm;color:#6d6b66;text-transform:none;font-size:6.6pt">Hilma af Klint, The Ten Largest, No. 3, Youth, 1907</div>
+  <div class="abs chno" style="left:80mm;top:12mm">02</div>
+  <div class="abs" style="left:80mm;top:44mm;right:14mm">
+    <div class="tight" style="font-size:34pt">Design</div>
+    <div style="font-size:10pt;line-height:1.3;margin-top:2mm;color:#3d3b37">The difference between “made” and “generated”. Your taste is saved in Pastiche: say <b>“use my Pastiche taste”</b> and Claude reads the stylebook first.</div>
+  </div>
+  <div class="abs" style="left:14mm;top:104mm;right:14mm"><table class="reach" id="t-design"></table></div>
+  <div class="abs recipe" style="left:14mm;right:14mm;bottom:19mm;padding:3.6mm 5mm">
+    <div class="k">Recipe</div>
+    <div class="say"><b>/design-flow</b> a landing page for Pastiche Studio, in my Pastiche taste</div>
+  </div>
+  <div class="folio l">09 · Design</div><div class="folio r">The Claude Field Manual</div>
+</section>
+
+<!-- ============ 10 BUILD opener (Kodak bento) ============ -->
+<section class="page grain dark" style="background:var(--black)">
+  <div class="abs" style="left:10mm;top:10mm;right:10mm;bottom:28mm;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:repeat(4,1fr);gap:4mm">
+    <div class="grain" style="position:relative;grid-column:1/3;grid-row:1/2;background:var(--kodak);overflow:hidden">
+      <div class="abs stripes" style="left:0;top:0;bottom:0;width:40mm;background:var(--stripesV);transform:none"></div>
+      <div class="abs" style="left:0;top:0;bottom:0;width:40mm;background:linear-gradient(90deg,var(--orange) 0 16.6%,var(--red) 0 33.3%,var(--magenta) 0 50%,var(--purple) 0 66.6%,var(--blue) 0 83.3%,#1E9E6A 0)"></div>
+      <div class="abs anton" style="left:46mm;top:7mm;font-size:58pt">Build</div>
+      <div class="abs tight" style="left:46mm;bottom:6mm;font-size:12pt;color:var(--red);font-weight:900">CHAPTER 03 · REAL CODE, REAL ROUTES</div>
+    </div>
+    <div style="grid-column:3/4;grid-row:1/3;overflow:hidden;position:relative"><img class="cover" src="web/mechanic.jpg" style="object-position:55% 40%;filter:sepia(.35) contrast(1.08)"></div>
+    <div style="grid-column:1/2;grid-row:2/4;background:var(--white);position:relative;overflow:hidden">
+      <div class="abs" style="left:0;right:0;top:0;height:10mm;background:repeating-linear-gradient(180deg,#141414 0 1.6mm,transparent 1.6mm 3mm)"></div>
+      <div class="abs serif" style="left:5mm;top:15mm;font-size:30pt;line-height:.92;font-style:italic">We’ve got<br>a skill<br>for that!</div>
+      <div class="abs" style="left:6mm;bottom:8mm;width:46mm;height:30mm;background:var(--kodak);transform:skewY(-8deg);border:1.6px solid #141414"></div>
+      <div class="abs anton" style="left:9mm;bottom:20mm;font-size:17pt;color:var(--red);transform:skewY(-8deg)">ECC 2.2.3</div>
+      <div class="abs" style="left:6mm;bottom:8mm;width:46mm;height:8mm;background:var(--stripes);transform:skewY(-8deg);transform-origin:0 100%"></div>
+    </div>
+    <div style="grid-column:2/3;grid-row:2/3;background:var(--kodak);position:relative;padding:5mm">
+      <div class="mono" style="font-size:6.6pt;letter-spacing:.1em">STACKS COVERED</div>
+      <div class="tight" style="font-size:15.5pt;margin-top:2mm;line-height:1.02">React · Next · Node · Python · Django · Go · Swift · Kotlin · Rust · Remotion</div>
+    </div>
+    <div style="grid-column:2/4;grid-row:3/4;background:var(--red);position:relative;overflow:hidden">
+      <div class="anton" style="padding:6mm;font-size:40pt;line-height:.95"><span style="color:var(--kodak)">Plan → Build</span><br><span style="color:var(--white)">→ Review → Prove</span></div>
+    </div>
+    <div style="grid-column:1/2;grid-row:4/5;background:var(--kodak);position:relative;overflow:hidden">
+      <svg class="abs mascot wob" style="left:8mm;top:3mm;width:40mm;height:44mm"><use href="#pip"/></svg>
+    </div>
+    <div style="grid-column:2/4;grid-row:4/5;background:var(--white);position:relative;padding:6mm">
+      <div class="mono" style="font-size:6.6pt;letter-spacing:.1em;color:var(--red)">THE ONE COMMAND TO REMEMBER</div>
+      <div class="tight" style="font-size:30pt;margin-top:3mm">/dev-skills &lt;task&gt;</div>
+      <div style="font-size:9pt;margin-top:2mm;line-height:1.3">Names your stack and gives a 3–6 step route with the exact skills to call. It’s the map; this chapter is the legend.</div>
+    </div>
+  </div>
+  <div class="abs" style="left:10mm;bottom:10mm;color:var(--white)"><div style="font-weight:800;font-size:12pt">Build</div><div style="font-size:10pt;opacity:.85">The “Kodak moment” for code.</div></div>
+  <div class="abs mono" style="right:10mm;bottom:10mm;color:#888;font-size:6.6pt;letter-spacing:.08em;text-align:right">LEWIS HINE, POWER HOUSE MECHANIC, 1920</div>
+</section>
+
+<!-- ============ 11 BUILD content ============ -->
+<section class="page grain light" style="background:var(--paper)">
+  <div class="abs chno" style="left:14mm;top:12mm">03</div>
+  <div class="abs" style="left:52mm;top:15mm;right:14mm">
+    <div class="tight" style="font-size:34pt">Build routes</div>
+    <div style="font-size:10pt;line-height:1.3;margin-top:2mm;color:#3d3b37">Find your stack, follow the chips left to right. Each chip is something you type or say.</div>
+  </div>
+  <div id="routes" class="abs" style="left:14mm;top:46mm;right:14mm"></div>
+  <div class="abs" style="left:14mm;right:14mm;top:204mm">
+    <div class="mono" style="font-size:6.8pt;letter-spacing:.1em;color:var(--grey);margin-bottom:2mm">HOW TO WORK, WHATEVER THE STACK</div>
+    <table class="reach" id="t-build"></table>
+  </div>
+  <div class="folio l">11 · Build</div><div class="folio r">The Claude Field Manual</div>
+</section>
+
+<!-- ============ 12 CHECK (Imperfection) ============ -->
+<section class="page grain" style="background:var(--pink)">
+  <div class="abs marker" style="left:12mm;top:12mm;font-size:52pt;line-height:.9;transform:rotate(-2deg)">DID IT<br>ACTUALLY<br>WORK?</div>
+  <div class="abs" style="right:12mm;top:16mm;width:58mm;height:58mm;background:var(--kodak);border:2px solid #141414;transform:rotate(5deg)" ></div>
+  <svg class="abs mascot wob" style="right:18mm;top:18mm;width:46mm;height:52mm;transform:rotate(5deg)"><use href="#pip"/></svg>
+  <svg class="abs wob" style="right:13mm;top:12mm;width:30mm;height:30mm;transform:rotate(5deg)" viewBox="0 0 30 30"><circle cx="11" cy="11" r="8" fill="none" stroke="#141414" stroke-width="2.2"/><path d="M17 17 L27 27" stroke="#141414" stroke-width="3" stroke-linecap="round"/></svg>
+  <div class="abs mono" style="left:13mm;top:70mm;font-size:8pt;letter-spacing:.06em">CHAPTER 04 · CHECK · TAKE EASY, BUT CHECK.</div>
+  <div id="check" class="abs" style="left:12mm;right:12mm;top:80mm;display:grid;grid-template-columns:1fr 1fr;gap:4.5mm"></div>
+  <div class="abs marker" style="left:118mm;top:228mm;font-size:17pt;color:var(--red);border:3px solid var(--red);padding:1mm 4mm;transform:rotate(-9deg);border-radius:2mm">APPROVED</div>
+  <div class="abs marker" style="left:20mm;top:262mm;font-size:13pt;color:var(--ink);border:2.5px solid var(--ink);padding:.5mm 3mm;transform:rotate(4deg);border-radius:2mm">RECUT</div>
+  <div class="abs marker" style="left:150mm;top:258mm;font-size:12pt;color:var(--blue);border:2.5px solid var(--blue);padding:.5mm 3mm;transform:rotate(7deg);border-radius:2mm">STEAL THIS</div>
+  <div class="folio l">12 · Check</div><div class="folio r">The Claude Field Manual</div>
+</section>
+
+<!-- ============ 13 SHIP opener (Apple) ============ -->
+<section class="page grain dark" style="background:#1B1B1B">
+  <div class="abs card" style="left:12mm;top:12mm;right:12mm;bottom:12mm;border-radius:7mm;background:#F7F6F2;overflow:hidden">
+    <div class="abs" style="left:0;right:0;top:0;height:176mm;overflow:hidden"><img class="cover" src="web/launch.jpg" style="object-position:50% 38%"></div>
+  </div>
+  <div class="abs serif" style="left:12mm;right:12mm;top:202mm;text-align:center;font-size:56pt;letter-spacing:-.01em">Sorry, no localhost.</div>
+  <div class="abs serif" style="left:40mm;right:40mm;top:228mm;text-align:center;font-size:10pt;color:#444;line-height:1.3">Chapter 05. Commit, open the pull request, deploy, share the link. If it only runs on your laptop, it didn’t ship.</div>
+  <div class="abs" style="left:0;right:0;top:254mm;text-align:center"><svg width="9mm" height="9mm"><use href="#pip"/></svg><div class="serif" style="font-size:9.5pt;color:#555;margin-top:1mm">Think shipped.</div></div>
+  <div class="abs mono" style="right:18mm;top:191mm;font-size:6pt;color:#999;letter-spacing:.06em">NASA · APOLLO 11 LAUNCH · 16 JULY 1969</div>
+</section>
+
+<!-- ============ 14 SHIP content ============ -->
+<section class="page grain light" style="background:var(--white)">
+  <div class="abs chno" style="left:14mm;top:12mm">05</div>
+  <div class="abs" style="left:52mm;top:15mm;right:14mm">
+    <div class="tight" style="font-size:34pt">Ship</div>
+    <div style="font-size:10pt;line-height:1.3;margin-top:2mm;color:#3d3b37">Three exits: a pull request, a deploy, or a link someone can open. Claude asks before anything public goes out.</div>
+  </div>
+  <div id="ship" class="abs" style="left:14mm;right:14mm;top:48mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm"></div>
+  <div class="abs" style="left:14mm;right:14mm;top:168mm;height:62mm;border:1.6px solid #141414;border-radius:4mm;background:var(--paper);overflow:hidden">
+    <div class="abs serif" style="left:8mm;top:6mm;font-size:30pt;line-height:.95">It always<br><i>asks first.</i></div>
+    <div class="abs" style="left:8mm;top:34mm;width:70mm;font-size:8.6pt;line-height:1.35;color:#3d3b37">Before anything leaves your Mac, Claude stops and shows you what it’s about to do. You say yes, it goes.</div>
+    <div class="abs" style="left:92mm;top:7mm;right:8mm;columns:2;column-gap:5mm;font-size:8.8pt;line-height:1.9;font-weight:600">
+      <div>☐ push to GitHub</div><div>☐ open or merge a PR</div><div>☐ deploy to production</div><div>☐ send an email</div><div>☐ post or publish</div><div>☐ buy or pay</div><div>☐ share a file</div><div>☐ delete for good</div><div>☐ change a setting</div><div>☐ run a schedule</div></div>
+    <div class="abs hand" style="right:10mm;bottom:5mm;font-size:15pt;transform:rotate(-3deg)">your yes is the button ✓</div>
+  </div>
+  <div class="abs recipe" style="left:14mm;right:14mm;bottom:21mm">
+    <div class="k">Recipe · finish a feature properly</div>
+    <div class="say"><b>ecc:verification-loop</b> → fix what fails → type <b>/ship</b><br>(commits, pushes, opens the PR, reviews it, watches CI. It never merges for you.)</div>
+  </div>
+  <div class="folio l">14 · Ship</div><div class="folio r">The Claude Field Manual</div>
+</section>
+
+<!-- ============ 15 MAKE opener ("Dumb" design) ============ -->
+<section class="page grain" style="background:#F6F5F1">
+  <div class="abs tight" style="left:12mm;top:12mm;font-size:52pt;color:#2a2a2a">“Make” things<br>move.</div>
+  <div class="abs" style="left:14mm;top:58mm;width:96mm;height:66mm;transform:rotate(-8deg);box-shadow:0 2mm 6mm rgba(0,0,0,.25);overflow:hidden;background:#ddd"><img class="cover" src="web/horse.jpg" style="object-position:0% 8%;transform:scale(2.05);transform-origin:0 0;filter:grayscale(1) contrast(1.2)"></div>
+  <div class="abs" style="left:96mm;top:76mm;width:100mm;height:132mm;transform:rotate(4deg);box-shadow:0 3mm 8mm rgba(0,0,0,.3);overflow:hidden;background:#1b2a4a">
+    <img class="cover" src="web/horse.jpg" style="object-position:62% 40%;transform:scale(2.6);transform-origin:62% 40%;filter:grayscale(1) contrast(1.3);mix-blend-mode:screen;opacity:.9">
+    <div class="abs anton" style="left:5mm;top:4mm;font-size:15pt;color:#E8372C;line-height:1.08">PASTICHE STUDIO<br>REMOTION · ELEVENLABS<br>MAGNIFIC · ADOBE</div>
+    <div class="abs marker" style="left:8mm;top:54mm;font-size:32pt;color:#E8372C;transform:rotate(-8deg);line-height:.9">what's your<br>cut?</div>
+    <div class="abs anton" style="left:5mm;bottom:4mm;font-size:10pt;color:#E8372C">CHAPTER 06 · MAKE</div>
+  </div>
+  <div class="abs" style="left:22mm;top:136mm;width:72mm;height:92mm;transform:rotate(-3deg);box-shadow:0 2mm 6mm rgba(0,0,0,.2);background:#EFE9DA;overflow:hidden">
+    <div class="abs" style="left:6mm;top:6mm;right:6mm;height:44mm;overflow:hidden"><img class="cover" src="web/horse.jpg" style="object-position:30% 60%;transform:scale(2.4);transform-origin:40% 60%;filter:grayscale(1)"></div>
+    <div class="abs" style="left:6mm;top:6mm;line-height:.9;font-family:'Caveat';font-weight:500;font-size:34pt;color:#141414;opacity:.9">frame<br>&nbsp;&nbsp;frame<br>&nbsp;&nbsp;&nbsp;&nbsp;fra<br>&nbsp;fr</div>
+    <div class="abs" style="left:6mm;bottom:5mm;font-family:'Instrument Serif';font-size:6.8pt;line-height:1.25;color:#333">Eadweard Muybridge<br>The Horse in Motion, 1878<br>Palo Alto track, 19 June</div>
+  </div>
+  <div class="abs" style="left:12mm;right:12mm;bottom:14mm;font-size:17pt;font-weight:500;letter-spacing:-.045em;line-height:1.08;color:#2a2a2a">Film, voice, motion, posts. Messy on purpose, measured after. In a feed full of polish, the hand is what stops the scroll.</div>
+</section>
+
+<!-- ============ 16 MAKE content ============ -->
+<section class="page grain light" style="background:var(--paper)">
+  <div class="abs chno" style="left:14mm;top:12mm">06</div>
+  <div class="abs" style="left:52mm;top:15mm;right:14mm">
+    <div class="tight" style="font-size:34pt">Make</div>
+    <div style="font-size:10pt;line-height:1.3;margin-top:2mm;color:#3d3b37">Your studio: an editor that knows your taste, plus connectors that make pictures, voices and motion on demand.</div>
+  </div>
+  <div class="abs" style="left:14mm;top:48mm;right:14mm"><table class="reach" id="t-make"></table></div>
+  <div class="abs recipe" style="left:14mm;right:14mm;bottom:21mm">
+    <div class="k">Recipe · the next KNOCK-ON episode</div>
+    <div class="say"><b>/pastiche</b> run topics, brief EP04 with me, then cut it in the EP03 kit</div>
+  </div>
+  <div class="folio l">16 · Make</div><div class="folio r">The Claude Field Manual</div>
+</section>
+
+<!-- ============ 17 LIFE (canvas + Van Gogh) ============ -->
+<section class="page grain light" style="background:var(--canvas)">
+  <div class="abs marker" style="left:14mm;top:13mm;font-size:24pt"><span class="hl" style="padding:0 2mm">LIFE ADMIN</span></div>
+  <div class="abs tight" style="left:14mm;top:27mm;font-size:42pt">Your desk,<br>handled.</div>
+  <div class="abs cap" style="left:118mm;top:14mm;color:#6d6b66">Vincent van Gogh · The Bedroom · 1888</div>
+  <div class="abs card" style="left:118mm;top:18mm;width:78mm;height:62mm;overflow:hidden;border-radius:2.5mm"><img class="cover" src="web/bedroom.jpg"></div>
+  <div class="abs" style="left:14mm;top:58mm;width:98mm;font-size:9.6pt;line-height:1.32;color:#3d3b37">Connectors are doors into your other apps. Just ask in plain words. Claude reads freely, but asks before it sends, books, buys, shares or deletes anything.</div>
+  <div id="life" class="abs" style="left:14mm;right:14mm;top:88mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm"></div>
+  <div class="abs hand" style="left:16mm;top:258mm;font-size:16pt;transform:rotate(-2deg);line-height:1">Notion, Slack, Linear, Asana, GitHub, HubSpot… are installed<br>but signed out → type <span style="font-family:'Space Mono';font-size:10pt">/mcp</span> once to connect them.</div>
+  
+  <div class="folio l">17 · Life</div><div class="folio r">The Claude Field Manual</div>
+</section>
+
+<!-- ============ 18 WORK (Caillebotte) ============ -->
+<section class="page grain light" style="background:var(--white)">
+  <div class="abs" style="left:0;right:0;top:0;height:92mm;overflow:hidden"><img class="cover" src="web/rainy.jpg" style="object-position:50% 45%"></div>
+  <div class="abs mono" style="right:8mm;top:86mm;font-size:6pt;color:#fff;letter-spacing:.06em;text-shadow:0 0 3px rgba(0,0,0,.6)">GUSTAVE CAILLEBOTTE · PARIS STREET; RAINY DAY · 1877</div>
+  <div class="abs" style="left:14mm;top:98mm;right:14mm;display:flex;align-items:baseline;justify-content:space-between">
+    <div class="tight" style="font-size:36pt">Every department, on call.</div>
+  </div>
+  <div class="abs" style="left:14mm;top:113mm;width:170mm;font-size:9.6pt;line-height:1.3;color:#3d3b37">Fourteen work plugins, each a team of specialists. Use them for your own business, FLAME projects, or freelance clients. Type the plugin name, a colon, and the skill.</div>
+  <div id="work" class="abs" style="left:14mm;right:14mm;top:126mm;display:grid;grid-template-columns:repeat(3,1fr);gap:3mm"></div>
+  <div class="folio l">18 · Work</div><div class="folio r">The Claude Field Manual</div>
+</section>
+
+<!-- ============ 19 META (Earthrise) ============ -->
+<section class="page grain dark" style="background:#000;color:var(--white)">
+  <div class="abs" style="left:0;right:0;top:0;height:120mm;overflow:hidden"><img class="cover" src="web/earthrise.jpg" style="object-position:50% 40%;transform:scale(1.6);transform-origin:52% 40%"></div>
+  <div class="abs" style="left:0;right:0;top:80mm;height:40mm;background:linear-gradient(180deg,transparent,#000)"></div>
+  <div class="abs serif" style="left:14mm;top:16mm;font-size:46pt;line-height:.9">The view<br><i>from above.</i></div>
+  <div class="abs mono" style="right:12mm;top:16mm;font-size:6.4pt;letter-spacing:.08em;text-align:right;color:#aaa">CHAPTER 07 · META<br>NASA · APOLLO 8 · EARTHRISE · 24 DEC 1968</div>
+  <div class="abs" style="left:14mm;top:112mm;width:180mm;font-size:10.5pt;line-height:1.32;color:#cfcfcf">The tools that make the other tools better: memory, parallel helpers, schedules, and teaching Claude new tricks. This is where 10× comes from.</div>
+  <div id="meta" class="abs" style="left:14mm;right:14mm;top:128mm;display:grid;grid-template-columns:1fr 1fr;gap:5mm"></div>
+  <div class="folio l" style="color:#888">19 · Meta</div><div class="folio r" style="color:#888">The Claude Field Manual</div>
+</section>
+
+<!-- ============ 20 CHEAT SHEET (Kodak) ============ -->
+<section class="page grain" style="background:var(--kodak)">
+  <div class="abs" style="left:0;right:0;top:0;height:16mm;background:var(--stripes)"></div>
+  <div class="abs anton" style="left:12mm;top:22mm;font-size:76pt">Pin this.</div>
+  <div class="abs tight" style="left:13mm;top:50mm;font-size:13pt;color:var(--red);font-weight:900">I WANT TO… → TYPE THIS</div>
+  <svg class="abs mascot wob" style="right:14mm;top:20mm;width:36mm;height:40mm;transform:rotate(8deg)"><use href="#pip"/></svg>
+  <div id="cheat" class="abs" style="left:12mm;right:12mm;top:60mm;columns:2;column-gap:6mm"></div>
+  <div class="abs" style="left:0;right:0;bottom:0;height:16mm;background:var(--stripes)"></div>
+  <div class="abs mono" style="left:12mm;bottom:20mm;font-size:6.8pt;letter-spacing:.1em">THE CLAUDE FIELD MANUAL · P.20 · CUT HERE AND STICK IT ABOVE THE DESK ✂</div>
+</section>
+
+<!-- ============ 21–22 INDEX ============ -->
+<section class="page grain light" style="background:var(--white)">
+  <div class="abs tight" style="left:12mm;top:11mm;font-size:30pt">The whole shelf.</div>
+  <div class="abs mono" style="right:12mm;top:16mm;font-size:7pt;letter-spacing:.08em;text-align:right">816 NAMES · A–Z BY SOURCE · PREFIX = WHAT YOU TYPE</div>
+  <div id="idx1" class="abs idx" style="left:12mm;right:12mm;top:27mm;bottom:15mm"></div>
+  <div class="folio l">21 · Index</div><div class="folio r">The Claude Field Manual</div>
+</section>
+<section class="page grain light" style="background:var(--white)">
+  <div id="idx2" class="abs idx" style="left:12mm;right:12mm;top:12mm;bottom:15mm"></div>
+  <div class="abs" style="right:14mm;bottom:22mm;width:52mm;text-align:center">
+    <svg class="mascot wob" style="width:34mm;height:38mm;transform:rotate(6deg)"><use href="#pip"/></svg>
+    <div class="hand" style="font-size:16pt;line-height:1;margin-top:2mm">Something missing? Ask Claude to re-run the inventory and reprint p.21–22.</div></div>
+  <div class="folio l">22 · Index</div><div class="folio r">The Claude Field Manual</div>
+</section>
+
+<!-- ============ 23 HARVESTERS / colophon ============ -->
+<section class="page" style="background:#000">
+  <div class="abs" style="left:0;right:0;top:0;height:190mm;overflow:hidden"><img class="cover" src="web/harvesters.jpg" style="object-position:68% 60%"></div>
+  <div class="abs" style="left:0;right:0;top:120mm;height:70mm;background:linear-gradient(180deg,transparent,rgba(0,0,0,.75))"></div>
+  <div class="abs serif" style="left:14mm;top:150mm;font-size:46pt;color:#F7F6F2;line-height:.95">Rest is part<br><i>of the build.</i></div>
+  <div class="abs" style="left:14mm;right:14mm;top:200mm;color:#d8d6d0;display:grid;grid-template-columns:1.2fr 1fr;gap:10mm;font-size:7.6pt;line-height:1.45">
+    <div>
+      <div class="mono" style="font-size:6.6pt;letter-spacing:.1em;color:var(--kodak);margin-bottom:2mm">COLOPHON</div>
+      Art-directed from Gato’s eight print references (research canvas, Kodak Moment, Purpose &amp; Authenticity, Expressive Type, “Dumb” design, mascot branding, imperfection, Apple Think Different), saved in Pastiche as <i>style/references/print-taste-2026-12</i>. Formula: Kodak’s colour-as-system × Apple’s one-line wit × the research canvas’s hand-annotated thinking. Built in HTML/CSS, printed through headless Chrome.<br><br>
+      Type: Anton, Inter Tight, Instrument Serif, Space Mono, Permanent Marker, Caveat, Mrs Saint Delafield (all SIL Open Font License). Mascot: Index, drawn for this book.
+    </div>
+    <div>
+      <div class="mono" style="font-size:6.6pt;letter-spacing:.1em;color:var(--kodak);margin-bottom:2mm">IMAGES · ALL PUBLIC DOMAIN</div>
+      Vermeer, <i>The Astronomer</i>, 1668 · Hilma af Klint, <i>The Ten Largest No. 3</i>, 1907 · Lewis Hine, <i>Power House Mechanic</i>, 1920 · NASA, <i>Apollo 11 Launch</i>, 1969 · Eadweard Muybridge, <i>The Horse in Motion</i>, 1878 · Vincent van Gogh, <i>The Bedroom</i>, 1888 · Gustave Caillebotte, <i>Paris Street; Rainy Day</i>, 1877 · NASA, <i>Earthrise</i>, 1968 · Pieter Bruegel the Elder, <i>The Harvesters</i>, 1565. Scans via Wikimedia Commons (Google Art Project, NASA).<br><br>
+      Inventory taken 12 Dec 2026. Tools change: ask Claude to re-run the inventory and reprint.
+    </div>
+  </div>
+  <div class="folio l" style="color:#777">23 · Colophon</div>
+</section>
+
+<!-- ============ 24 BACK COVER ============ -->
+<section class="page grain" style="background:var(--kodak)">
+  <div class="abs" style="right:0;top:0;width:58mm;height:297mm;background:linear-gradient(90deg,#1E9E6A 0 16.66%,var(--blue) 0 33.33%,var(--purple) 0 50%,var(--magenta) 0 66.66%,var(--red) 0 83.33%,var(--orange) 0)"></div>
+  <div class="abs" style="right:58mm;top:0;width:3mm;height:297mm;background:var(--ink)"></div>
+  <svg class="abs mascot wob" style="left:26mm;top:60mm;width:96mm;height:104mm;transform:scaleX(-1)"><use href="#pip"/></svg>
+  <div class="abs serif" style="left:14mm;top:182mm;width:130mm;font-size:52pt;line-height:.92">Think<br><i>in skills.</i></div>
+  <div class="abs" style="left:15mm;top:232mm;width:120mm;font-size:9.6pt;line-height:1.35">Lost? Say <b>“which skill fits this?”</b> or type <code style="background:rgba(0,0,0,.1)">/dev-skills &lt;task&gt;</code>. Index will point.</div>
+  <div class="abs mono" style="left:15mm;bottom:12mm;font-size:6.8pt;letter-spacing:.1em">THE CLAUDE FIELD MANUAL · VOL. 01 · 816 TOOLS · DEC 2026</div>
+</section>
+
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const C=s=>s.split(' | ').map(x=>`<code>${x}</code>`).join(' ');
+function reach(id,rows){ $(id).innerHTML=`<tr><th>Reach for it when…</th><th>Type or say</th><th>What you get</th></tr>`+
+  rows.map(r=>`<tr><td class="when">${r[0]}</td><td class="type">${C(r[1])}</td><td class="get">${r[2]}</td></tr>`).join(''); }
+
+/* ---- corridor walls: each letter squeezed to the vanishing lines (card is 190x227 units) ---- */
+(function(){
+ const W=190,H=227,cy=H/2,k=2.3, hAt=x=>H-k*Math.min(x,W-x);
+ function wall(word,from,to,grow){ const L=[...word]; let xs=[],x=0;
+  // first pass: proportional widths, then scale to fit [from,to]
+  let ws=L.map((_,i)=>{const t=grow? i/(L.length-1) : 1-i/(L.length-1); return .18+.82*Math.pow(t,1.7);});
+  const sum=ws.reduce((a,b)=>a+b,0), gap=1.4, span=(to-from)-gap*(L.length-1); ws=ws.map(w=>w/sum*span);
+  x=from; return L.map((ch,i)=>{const w=ws[i], h=hAt(x+w/2)*.86, fs=h/.86; const out=`<text x="${x}" y="${cy+h/2}" font-family="Anton" font-size="${fs}" textLength="${w}" lengthAdjust="spacingAndGlyphs" fill="#151515">${ch}</text>`; x+=w+gap; return out;}).join(''); }
+ const svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">${wall('MAKEIT',3,68,false)}${wall('SING',122,187,true)}</svg>`;
+ $('wallL').outerHTML=svg; $('wallR').remove();
+})();
+/* ---- contents ---- */
+const toc=[["01","The crew","what a skill, agent, command, connector, plugin and hook are",4],["↺","The loop","think → design → build → check → ship → make",5],
+["01","Think","brainstorm, plan, research, pressure-test",6],["02","Design","briefs, looks, systems, Figma, Canva",8],["03","Build","routes for every stack, how to work",10],
+["04","Check","review, verify, security, QA",12],["05","Ship","PRs, deploys, links",13],["06","Make","film, voice, motion, posts",15],
+["07","Life","mail, calendar, docs, travel, browser",17],["08","Work","sales to legal, 14 department plugins",18],["09","Meta","memory, parallel sessions, schedules, new skills",19],
+["✂","Pin this","the cheat sheet",20],["A–Z","The whole shelf","all 816 names",21]];
+$('toc').innerHTML=toc.map(t=>`<div class="card" style="display:flex;gap:3mm;align-items:flex-start;padding:2.6mm 3mm;margin-bottom:2.1mm;border-radius:2mm;box-shadow:0 .3mm .8mm rgba(0,0,0,.06)">
+<div style="width:7mm;height:7mm;border-radius:50%;background:${t[1]=='Pin this'?'var(--kodak)':'var(--ink)'};color:${t[1]=='Pin this'?'var(--ink)':'#fff'};font-family:'Space Mono';font-size:5.8pt;display:flex;align-items:center;justify-content:center;flex:none">${t[0]}</div>
+<div style="flex:1"><div style="font-weight:700;font-size:9.4pt;letter-spacing:-.01em">${t[1]}</div><div style="font-size:7.2pt;color:#7a7770">${t[2]}</div></div><div class="mono" style="font-size:6.6pt;color:#999">p.${t[3]}</div></div>`).join('');
+
+/* ---- crew ---- */
+const props={
+ skill:`<path d="M10 14 q14 -6 26 0 v34 q-12 -6 -26 0z M36 14 q12 -6 26 0 v34 q-14 -6 -26 0z" fill="#fff"/><path d="M15 22 h14 M15 28 h14 M41 22 h14 M41 28 h14" stroke="#E8372C" stroke-width="2"/>`,
+ command:`<rect x="10" y="12" width="52" height="40" rx="7" fill="#fff"/><rect x="10" y="12" width="52" height="34" rx="7" fill="#F5B400"/><text x="36" y="38" text-anchor="middle" font-family="Anton" font-size="24" fill="#141414" stroke="none">/</text>`,
+ agent:`<rect x="12" y="22" width="48" height="32" rx="5" fill="#E8372C"/><path d="M27 22 v-7 h18 v7"/><path d="M12 36 h48"/>`,
+ connector:`<path d="M20 30 h12 M20 40 h12" stroke-width="4"/><rect x="32" y="22" width="18" height="26" rx="5" fill="#fff"/><path d="M50 35 q12 0 12 14" />`,
+ plugin:`<path d="M12 24 l24 -10 l24 10 v26 l-24 10 l-24 -10z" fill="#F5B400"/><path d="M12 24 l24 10 l24 -10 M36 34 v26"/>`,
+ hook:`<circle cx="36" cy="36" r="20" fill="#fff"/><path d="M36 24 v12 l8 6"/><path d="M20 14 l-6 6 M52 14 l6 6" stroke-width="4"/>`};
+const crew=[["skill","Skill","A playbook Claude reads before it works. Loads the right know-how for the job.","/name · or “use the api-design skill”","var(--kodak)"],
+["command","Command","A shortcut you type. Usually starts a skill or a whole routine.","/ecc:plan · /ship · /code-review","var(--pink)"],
+["agent","Agent","A colleague sent off with a brief. Works in parallel, reports back.","“use the ecc:python-reviewer agent”","var(--mint)"],
+["connector","Connector","A door into another app: Gmail, Figma, Drive, Canva, Magnific.","just ask · /mcp to sign in","#9DB8F5"],
+["plugin","Plugin","A box that ships skills, agents and connectors together.","ecc · vercel · figma · superpowers","#F7B98A"],
+["hook","Hook","A rule that runs by itself, before or after something happens.","“from now on, whenever X…” → update-config","#D7C6F2"]];
+$('crew').innerHTML=crew.map((c,i)=>`<div style="position:relative;height:62mm;border:1.8px solid #141414;border-radius:5mm;background:${c[4]};overflow:hidden">
+ <svg class="wob" style="position:absolute;left:3mm;bottom:2mm;width:30mm;height:34mm"><use href="#pip"/></svg>
+ <svg class="wob" style="position:absolute;left:29mm;bottom:5mm;width:17mm;height:17mm" viewBox="0 0 72 72"><g fill="none" stroke="#141414" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${props[c[0]]}</g></svg>
+ <div class="bubble" style="position:absolute;left:4mm;top:3mm;font-size:23pt;line-height:1">${c[1]}</div>
+ <div style="position:absolute;left:47mm;right:4mm;top:15mm;font-size:8.6pt;line-height:1.3;font-weight:500">${c[2]}</div>
+ <div style="position:absolute;left:47mm;right:4mm;bottom:4mm;font-family:'Space Mono';font-size:6.6pt;line-height:1.35;background:rgba(255,255,255,.65);padding:1.5mm 2mm;border-radius:1.5mm">${c[3]}</div>
+ <div class="mono" style="position:absolute;right:4mm;top:4mm;font-size:6.6pt">0${i+1}</div></div>`).join('');
+
+/* ---- loop flowchart ---- */
+(function(){
+ const nodes=[["THINK","p.06",18,40],["DESIGN","p.08",104,40],["BUILD","p.10",104,88],["CHECK","p.12",18,88],["SHIP","p.13",18,136],["MAKE","p.15",104,136]];
+ const W=64,H=24; let h='';
+ nodes.forEach(n=>{h+=`<div class="abs" style="left:${n[2]}mm;top:${n[3]}mm;width:${W}mm;height:${H}mm;border:1.4px solid #141414;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="anton" style="font-size:22pt">${n[0]}</div><div class="mono" style="font-size:6.2pt;color:#888">${n[1]}</div></div>`});
+ const lab=(x,y,t,r=0)=>`<div class="abs serif" style="left:${x}mm;top:${y}mm;font-size:8.4pt;font-style:italic;line-height:1.1;transform:rotate(${r}deg);text-align:center;width:${t.length>40?50:30}mm">${t}</div>`;
+ h+=`<svg class="abs" style="left:0;top:0;width:186mm;height:196mm;overflow:visible" viewBox="0 0 186 196">
+  <g fill="none" stroke="#141414" stroke-width=".55" marker-end="url(#arr)">
+   <path d="M83 52 H102" stroke-dasharray="1.6 1.4"/>
+   <path d="M136 65 V86"/>
+   <path d="M103 100 H84" stroke-dasharray="1.6 1.4"/>
+   <path d="M50 113 V134"/>
+   <path d="M83 148 H102"/>
+   <path d="M172 160 C 186 190, 70 190, 22 162" stroke-dasharray="1.6 1.4"/>
+  </g></svg>`;
+ h+=lab(78,44,'brief, look,<br>system')+lab(140,70,'patterns,<br>TDD')+lab(78,92,'review,<br>verify')+lab(54,118,'PR, deploy,<br>link')+lab(78,140,'film, voice,<br>post')+`<div class="abs serif" style="left:28mm;right:28mm;top:188.5mm;text-align:center;font-size:8.4pt;font-style:italic">learn: save what worked to memory, <b>/ecc:learn</b>, the STYLEBOOK ↺</div>`;
+ h+=`<div class="abs hand" style="left:150mm;top:22mm;font-size:13pt;transform:rotate(6deg);line-height:.95">fuzzy?<br>start here ↓</div>`;
+ h+=`<div class="abs hand" style="left:2mm;top:70mm;font-size:12.5pt;transform:rotate(-8deg);width:20mm;line-height:.95">skip this =<br>pay later</div>`;
+ h+=`<div class="abs" style="left:12mm;top:166mm;width:162mm;display:flex;gap:3mm;justify-content:center">
+   <span class="pill" style="font-size:6.6pt;background:var(--kodak)">Always on: LIFE p.17</span><span class="pill" style="font-size:6.6pt;background:#9DB8F5">WORK p.18</span><span class="pill" style="font-size:6.6pt;background:#141414;color:#fff">META p.19</span></div>`;
+ $('loop').innerHTML=h;
+})();
+
+/* ---- tables ---- */
+reach('t-think',[
+ ["The idea is still fuzzy","superpowers:brainstorming","one question at a time, then a design you approve"],
+ ["You want to be interrogated","/grill-me","hard questions until the plan holds up"],
+ ["Your prompt feels vague","/ecc:prompt-optimizer","a sharper prompt + which tools it should use"],
+ ["A feature, clear enough to plan","/ecc:plan","a step plan that waits for your OK"],
+ ["A multi-session monster","ecc:blueprint | ecc:plan-prd","phases with gates, one PR each"],
+ ["Pick a library or a tech","ecc:deep-research | ecc:search-first","a cited answer; reuse before you build"],
+ ["Is it worth building?","ecc:market-research | product-management:competitive-brief","market size, rivals, positioning"],
+ ["Write the spec","product-management:write-spec | design-brief","a PRD or design brief saved as a file"],
+ ["A hard call with trade-offs","ecc:council | ecc:product-lens","four voices argue it out, you decide"],
+ ["Read the live web","Firecrawl | Exa | web-fetch agent","pages, data and sources, fresh"],
+ ["Explain a codebase you didn't write","ecc:codebase-onboarding | ecc:code-explorer","a tour, a map, where to start"]]);
+reach('t-design',[
+ ["New page or app that must look made, not generated","frontend-design","a bold direction, shipped as real code"],
+ ["You want options: styles, palettes, fonts","ui-ux-pro-max | ui-ux-pro-max:brand","50+ styles and pairings to choose from"],
+ ["Design it properly, start to finish","/design-flow","grill → brief → tasks → build → review"],
+ ["Tokens, structure, navigation","design-tokens | information-architecture","a system, a sitemap, labels"],
+ ["Critique, accessibility, words","design:design-critique | design:accessibility-review | design:ux-copy","notes you can act on, WCAG checks, copy"],
+ ["Work inside Figma","figma:figma-use | figma:figma-generate-design | figma:figma-design-to-code","frames, components, code from a file"],
+ ["Decks, flyers, social posts","Canva | Adobe Express | ui-ux-pro-max:slides | anthropic-skills:pptx","editable designs or a .pptx"],
+ ["Images, mockups, cut-outs","Magnific | adobe-product-photo-cutout","generated or edited images, licensed stock"],
+ ["Charts that read right","dataviz | data:create-viz","clean charts, one palette"],
+ ["UI that feels alive","ecc:motion-foundations | ecc:make-interfaces-feel-better","timing, easing, micro-interactions"]]);
+reach('t-build',[
+ ["A bug you can't explain","superpowers:systematic-debugging","root cause before any fix"],
+ ["Write tests first","superpowers:test-driven-development | /ecc:tdd-workflow","red → green → refactor"],
+ ["Keep the diff small and sane","karpathy-guidelines | ecc:coding-standards","less code, clearer names"],
+ ["Finish it completely, no TODOs","boil-the-ocean","the whole thing, not 80%"],
+ ["The build is red","/ecc:build-fix | ecc:build-error-resolver agent","green with the smallest change"]]);
+reach('t-make',[
+ ["Edit, grade, sound, study a reference","/pastiche","your editor: /brief /study /cut /grade /sfx /wrap"],
+ ["Video made in code","remotion:remotion-create | remotion:remotion-captions | remotion:remotion-render","React compositions → MP4"],
+ ["Explainers and maths animations","ecc:manim-video | remotion:remotion-maps | animation-studio","diagrams and maps that move"],
+ ["A voice-over or a voice","ElevenLabs","speech, designed voices, transcripts"],
+ ["Images, video, 3D, upscale, relight","Magnific | ecc:fal-ai-media","generations, edits, stock"],
+ ["Quick cuts, resizes, clean audio","adobe-edit-quick-cut | adobe-resize-photos-and-videos | adobe-cleanup-audio","platform-ready versions"],
+ ["Words that sound like you","humanizer | ecc:brand-voice | ecc:article-writing","drafts without the AI smell"],
+ ["Posts and launch copy","marketing:content-creation | ecc:crosspost | ecc:short-video-distribution","captions per platform, a schedule"],
+ ["A deck or a document to hand over","anthropic-skills:pptx | anthropic-skills:docx | anthropic-skills:pdf","real files, ready to send"],
+ ["Motion in Figma or shaders","figma:figma-use-motion | figma:figma-shaders","prototype motion, live shaders"]]);
+
+/* ---- build routes ---- */
+const routes=[["Web app · React / Next + API","e.g. Benjamin",["/ecc:plan","ecc:api-design","ecc:backend-patterns","ecc:frontend-patterns","frontend-design","ecc:security-review","ecc:verification-loop","/ecc:react-review"]],
+["Python service or script","",["/ecc:plan","ecc:python-patterns","ecc:security-review","ecc:python-reviewer agent","ecc:verification-loop"]],
+["Django / DRF","",["/ecc:plan","ecc:api-design","ecc:django-patterns","ecc:django-security","ecc:python-reviewer agent","ecc:verification-loop"]],
+["Go service","",["/ecc:plan","ecc:api-design","ecc:golang-patterns","/ecc:go-review","ecc:verification-loop"]],
+["iOS / macOS · SwiftUI","",["/ecc:plan","ecc:swiftui-patterns","ecc:liquid-glass-design","ecc:swift-concurrency-6-2","iOS Simulator","ecc:verification-loop"]],
+["An app that calls Claude","",["/ecc:plan","claude-api","ecc:agentic-engineering","ecc:security-review","ecc:verification-loop"]],
+["Host it on Vercel","",["vercel:bootstrap","vercel:env","vercel:ai-sdk","vercel:deploy","vercel:status"]],
+["Video as code","KNOCK-ON",["remotion:remotion-create","remotion:remotion-best-practices","remotion:remotion-render","/pastiche"]]];
+$('routes').innerHTML=routes.map(r=>`<div style="display:grid;grid-template-columns:44mm 1fr;gap:3mm;padding:1.9mm 0;border-top:1px solid rgba(20,20,20,.18)">
+<div><div style="font-weight:800;font-size:9pt;letter-spacing:-.01em;line-height:1.15">${r[0]}</div>${r[1]?`<div class="hand" style="font-size:11pt;line-height:1">${r[1]}</div>`:''}</div>
+<div style="display:flex;flex-wrap:wrap;gap:1.2mm;align-items:center">${r[2].map((c,i)=>`<span style="font-family:'Space Mono';font-size:6.9pt;padding:1mm 2mm;border-radius:99px;background:${i==0?'var(--ink)':(c.includes('verification')||c.includes('review')?'var(--kodak)':'#fff')};color:${i==0?'#fff':'var(--ink)'};border:1px solid #141414">${c}</span>${i<r[2].length-1?'<span style="font-size:8pt">→</span>':''}`).join('')}</div></div>`).join('');
+
+/* ---- check ---- */
+const check=[["Before you say “done”","ecc:verification-loop · superpowers:verification-before-completion","build, types, lint, tests, security, diff → PASS / FAIL"],
+["Review the diff","/code-review low…xhigh · /simplify","bugs first; /simplify tidies. “ultra” is a cloud review you launch yourself"],
+["Security","ecc:security-review while building · /security-review on the branch","auth, input, secrets, payments"],
+["Language reviewers","ecc:typescript- · python- · react- · go- · swift- · database-reviewer agents","a specialist reads your code"],
+["Click through it","run · built-in browser · ecc:browser-qa · ecc:e2e-runner agent · Chrome DevTools","the real app, real clicks, screenshots"],
+["Design & silent bugs","design-review · design:accessibility-review · ecc:silent-failure-hunter agent","polish pass, WCAG, swallowed errors"]];
+$('check').innerHTML=check.map((c,i)=>`<div style="position:relative;background:${i%3==1?'var(--white)':'#FFF7D6'};padding:4.5mm 4.5mm 4mm;min-height:44mm;transform:rotate(${[-1.2,.9,.6,-1,1.1,-.7][i]}deg)">
+<svg class="wob" style="position:absolute;inset:-1mm;width:calc(100% + 2mm);height:calc(100% + 2mm)" preserveAspectRatio="none" viewBox="0 0 100 100"><rect x="1" y="1" width="98" height="98" fill="none" stroke="#141414" stroke-width="1.1" vector-effect="non-scaling-stroke" rx="2"/></svg>
+<div class="marker" style="font-size:14pt;line-height:1.05">${c[0]}</div>
+<div class="mono" style="font-size:7.2pt;line-height:1.45;margin-top:2mm">${c[1]}</div>
+<div style="font-family:Caveat;font-weight:700;font-size:12.5pt;line-height:1;margin-top:2mm;color:#2340B5">${c[2]}</div></div>`).join('');
+
+/* ---- ship ---- */
+const ship=[["Commit & PR","var(--kodak)",[["/ship","commit, push, open PR, review, watch it"],["/steward","babysit an open PR: CI, conflicts, comments"],["ecc:commit-reviewer agent","a proper commit message"],["superpowers:finishing-a-development-branch","merge, PR or clean up"],["ecc:git-workflow · ecc:github-ops","branches, issues, releases"]]],
+["Deploy","#9DB8F5",[["/vercel:deploy","preview or production"],["vercel:status · vercel:env","what's live, which keys"],["vercel:domains","point a domain"],["vercel:vercel-ci","checks on every push"],["engineering:deploy-checklist · ecc:canary-watch","pre-flight and post-launch watch"]]],
+["Publish & share","var(--pink)",[["Claude Artifacts","a page, app or deck at a private link you can share"],["Claude Docs","living documents, comments, tabs"],["anthropic-skills:pdf · docx · pptx · xlsx","files to send"],["Google Docs · Slides · Sheets","straight into Drive"],["ecc:social-publisher · ecc:crosspost","post everywhere (asks first)"]]]];
+$('ship').innerHTML=ship.map(s=>`<div><div style="background:${s[1]};border:1.6px solid #141414;border-radius:3mm 3mm 0 0;padding:3mm 4mm" class="anton"><span style="font-size:20pt">${s[0]}</span></div>
+<div style="border:1.6px solid #141414;border-top:0;border-radius:0 0 3mm 3mm;padding:1mm 4mm 2mm;background:#fff">${s[2].map(x=>`<div style="padding:2.4mm 0;border-bottom:1px dashed rgba(20,20,20,.25)"><div class="mono" style="font-size:7.2pt;font-weight:700;line-height:1.3">${x[0]}</div><div style="font-size:8.2pt;color:#4b4943;line-height:1.25;margin-top:.6mm">${x[1]}</div></div>`).join('')}</div></div>`).join('');
+
+/* ---- life ---- */
+const life=[["G","Gmail","“find the Kotak statement email and draft a reply”","#E8372C"],["C","Calendar","“find 30 free minutes on Thursday”","#2B59C3"],["D","Drive · Docs · Sheets · Slides","“summarise the brief in my Drive”","#1E9E6A"],
+["✈","Flights · Hotels","“cheapest Pune → Goa, Fri to Sun”","#F2711C"],["W","Firecrawl · Exa","“what changed in X this week? cite it”","#6A3FA0"],["◉","Chrome · built-in browser","“open the site and fill the form, then stop for me”","#141414"],
+["⌘","Computer use","drives Mac apps: Finder, Notes, Settings","#555"],["⏰","Scheduled tasks · /schedule","“every morning at 8, brief me”","#C8246E"],["☀","anthropic-skills:morning","a morning briefing on demand","#F5B400"],
+["¶","Claude Docs · Artifacts","living docs and shareable pages","#141414"],["🤗","Hugging Face","models, datasets, Spaces","#F5B400"],["📱","iOS Simulator","run and tap your app","#2B59C3"]];
+$('life').innerHTML=life.map(l=>`<div class="card" style="padding:4mm 3.5mm;border-radius:2mm;display:flex;gap:2.8mm;min-height:33mm;box-shadow:0 .3mm .8mm rgba(0,0,0,.06)">
+<div style="width:6.5mm;height:6.5mm;border-radius:50%;background:${l[3]};color:#fff;font-size:7pt;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none">${l[0]}</div>
+<div><div style="font-weight:700;font-size:10pt;line-height:1.15">${l[1]}</div><div style="font-size:8.6pt;color:#6d6b66;line-height:1.28;margin-top:1.2mm">${l[2]}</div></div></div>`).join('');
+
+/* ---- work ---- */
+const work=[["sales","36","call-prep · account-research · draft-outreach · pipeline-review · daily-briefing"],["marketing","8","campaign-plan · content-creation · seo-audit · email-sequence · brand-review"],
+["legal","9","review-contract · triage-nda · compliance-check · vendor-check"],["human-resources","9","draft-offer · interview-prep · performance-review · onboarding"],
+["operations","9","runbook · process-doc · status-report · risk-assessment"],["product-management","9","write-spec · roadmap-update · sprint-planning · synthesize-research"],
+["customer-support","5","ticket-triage · draft-response · kb-article · customer-escalation"],["data","10","analyze · build-dashboard · sql-queries · create-viz · validate-data"],
+["engineering","10","system-design · debug · incident-response · tech-debt · standup"],["design","7","design-critique · user-research · design-handoff · ux-copy"],
+["enterprise-search","5","search · digest · knowledge-synthesis"],["apollo · sip-cold-email","4","prospect · enrich-lead · sequence-load · cold email system"]];
+const wc=['var(--kodak)','var(--pink)','#9DB8F5','var(--mint)','#F7B98A','#D7C6F2'];
+$('work').innerHTML=work.map((w,i)=>`<div style="border:1.5px solid #141414;border-radius:3mm;overflow:hidden;background:#fff">
+<div style="background:${wc[i%6]};padding:2.2mm 3mm;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid #141414"><span class="mono" style="font-size:7.6pt;font-weight:700">${w[0]}:</span><span class="anton" style="font-size:12pt">${w[1]}</span></div>
+<div style="padding:3mm 3.4mm;font-size:8.8pt;line-height:1.4;min-height:22mm">${w[2]}</div></div>`).join('')+
+`<div style="grid-column:1/4;margin-top:5mm;font-size:9.6pt;line-height:1.6"><span class="hand" style="font-size:14pt">example →</span> <code>sales:call-prep</code> for tomorrow’s 10 am with a client · <code>legal:triage-nda</code> on the PDF they sent · <code>data:analyze</code> this CSV of Benjamin transactions</div>`;
+
+/* ---- meta ---- */
+const meta=[["Remember","var(--kodak)",[["“remember that…”","saved to memory, recalled next time"],["anthropic-skills:consolidate-memory","tidy and merge memories"],["/ecc:save-session · /ecc:resume-session","pick up exactly where you left"],["ecc:strategic-compact","when to /compact a heavy session"]]],
+["Multiply","var(--mint)",[["“do this in a new session”","side sessions run in parallel; you get a card"],["Explore · Plan · general-purpose agents","helpers that search and report back"],["superpowers:dispatching-parallel-agents","fan out independent work"],["/loop · /schedule","repeat a task, or run it later in the cloud"]]],
+["Teach it","var(--pink)",[["/ecc:learn","turn this session's lesson into a skill"],["anthropic-skills:skill-creator · superpowers:writing-skills","write a new skill properly"],["find-skills · ecc:skill-scout","is there already a skill for this?"],["plugin-authoring","mods: themes, panels, status lines"]]],
+["Tune it","#9DB8F5",[["update-config","hooks, permissions, env (“whenever X, do Y”)"],["fewer-permission-prompts","fewer “Allow?” pop-ups, safely"],["ecc:harness-optimizer agent · /ecc:cost-report","reliability and spend"],["claude-code-guide agent","“can Claude…?” answered from the docs"]]]];
+$('meta').innerHTML=meta.map(m=>`<div style="border-radius:4mm;background:#141414;border:1px solid #333;padding:4mm"><div class="anton" style="font-size:22pt;color:${m[1]}">${m[0]}</div>
+${m[2].map(x=>`<div style="padding:2.9mm 0;border-top:1px solid #2c2c2c"><div class="mono" style="font-size:7.9pt;color:#fff;line-height:1.38">${x[0]}</div><div style="font-size:8.9pt;color:#a9a9a9;line-height:1.28;margin-top:.6mm">${x[1]}</div></div>`).join('')}</div>`).join('');
+
+/* ---- cheat sheet ---- */
+const cheat=[["Think a fuzzy idea through","superpowers:brainstorming"],["Get grilled on a plan","/grill-me"],["Plan a feature","/ecc:plan"],["Sharpen my prompt","/ecc:prompt-optimizer"],["Research with sources","ecc:deep-research"],
+["Find the route for a build","/dev-skills <task>"],["Make a UI look designed","frontend-design"],["Run the full design process","/design-flow"],["Design in Figma","figma:figma-use"],
+["Fix a weird bug","superpowers:systematic-debugging"],["Review my changes","/code-review"],["Prove it works","ecc:verification-loop"],["Security check","/security-review"],
+["Commit + PR + watch","/ship"],["Deploy to Vercel","/vercel:deploy"],["Share a page","“publish it as an artifact”"],
+["Edit a video in my taste","/pastiche"],["Video in code","remotion:remotion-create"],["Voice-over","“ElevenLabs, read this”"],["Images / mockups","“Magnific, make…”"],
+["Work in parallel","“start a new session for X”"],["Repeat on a timer","/loop 10m <task>"],["Remember a preference","“remember that…”"],["Save a lesson as a skill","/ecc:learn"],
+["Connect Slack, Notion, GitHub","/mcp"],["Which skill fits?","“which skill fits this?”"]];
+$('cheat').innerHTML=cheat.map((c,i)=>`<div style="break-inside:avoid;display:flex;justify-content:space-between;gap:3mm;align-items:baseline;padding:3.75mm 0;border-bottom:1.4px solid #141414">
+<span style="font-weight:700;font-size:10.6pt;letter-spacing:-.015em">${c[0]}</span><span class="mono" style="font-size:8.2pt;background:#fff;padding:.6mm 1.8mm;border-radius:1mm;border:1px solid #141414;white-space:nowrap">${c[1]}</span></div>`).join('');
+
+/* ---- index ---- */
+(function(){
+ const groups=Object.entries(window.INV); const colors=['#E8372C','#F2711C','#C8246E','#6A3FA0','#2B59C3','#1E9E6A','#B88700'];
+ const prefix={"ecc · commands":"/ecc:","ecc · skills":"ecc:","superpowers":"superpowers:","vercel":"vercel:","remotion":"remotion:","figma":"figma:","adobe-for-creativity":"adobe-for-creativity:","design":"design:","engineering":"engineering:","data":"data:","product-management":"product-management:","marketing":"marketing:","sales":"sales:","legal":"legal:","operations":"operations:","human-resources":"human-resources:","customer-support":"customer-support:","enterprise-search":"enterprise-search:","anthropic-skills":"anthropic-skills:","ui-ux-pro-max":"ui-ux-pro-max:"};
+ const blocks=groups.map(([g,v],i)=>{const items=v.split(/\s+/).sort((a,b)=>a.localeCompare(b));
+  return `<div style="font-family:'Inter Tight';font-weight:800;font-size:7.2pt;letter-spacing:-.01em;color:${colors[i%7]};margin:2.2mm 0 .6mm;break-after:avoid;break-inside:avoid">${g} <span style="font-family:'Space Mono';font-weight:400;color:#999">${items.length}${prefix[g]?' · '+prefix[g]:''}</span></div>`+
+   items.map(n=>`<div style="font-family:'Space Mono';font-size:5.55pt;line-height:1.36;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${n}</div>`).join('')});
+ const i1=$('idx1'), i2=$('idx2');
+ [i1,i2].forEach(e=>{e.style.columns='6';e.style.columnGap='3mm';e.style.columnFill='auto';e.style.overflow='hidden'});
+ i1.innerHTML=blocks.join('');
+ const fits=()=>i1.scrollWidth<=i1.clientWidth+2;
+ while(!fits()){ const last=i1.lastElementChild; if(!last) break; i2.insertBefore(last,i2.firstChild); }
+ // never leave a group header orphaned at the bottom of page 1
+ if(i1.lastElementChild && i1.lastElementChild.style.fontFamily.includes('Inter')) i2.insertBefore(i1.lastElementChild,i2.firstChild);
+ window.__idxOverflow = i2.scrollWidth>i2.clientWidth+2;
+})();
+</script>
+</body>
+</html>

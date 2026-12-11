@@ -30,8 +30,10 @@ Contact sheet: `contact.jpg`. Originals: `img/01…08`. Source: Gato's uploads (
 8. **Captions are tiny and confident**: bold title + light line, bottom-left, lots of air.
 
 ## Build notes (how to make it, learned on the Field Manual)
-- Page = HTML/CSS, A4 portrait, `@page {size: A4; margin: 0}`, every page a `section.page` 210×297 mm, printed with
-  headless Chrome `--print-to-pdf` (`--no-pdf-header-footer`). Fonts from Google Fonts, wait for `document.fonts.ready`.
+- Page = HTML/CSS, A4 portrait, `@page {size: A4; margin: 0}`, every page a `section.page` 210×297 mm.
+  PDF: Remotion's bundled `chrome-headless-shell` driven over CDP (`projects/claude-field-manual/src/print.mjs`, Node 22 for global
+  WebSocket). Its `--print-to-pdf` / `--dump-dom` CLI modes HANG on this Mac (CVDisplayLink error); CDP `Page.printToPDF` works.
+  Wait for `document.fonts.ready` + images. `--png` writes per-page proofs: check them on a contact sheet before the PDF.
 - Font kit (free stand-ins): Anton (condensed wall) · Inter Tight 800, letter-spacing −0.04em (tight grotesk) ·
   Instrument Serif / EB Garamond (Apple wit) · Space Mono (pills, labels) · Permanent Marker + Caveat (hand) ·
   Rubik Bubbles / Chango (mascot bubble type) · Mrs Saint Delafield (script word).
@@ -39,4 +41,7 @@ Contact sheet: `contact.jpg`. Originals: `img/01…08`. Source: Gato's uploads (
   at 8–14% `mix-blend-mode: multiply`.
 - Images: public-domain museum + NASA at ≥2,400 px via Wikimedia `Special:FilePath?width=`; AIC blocks scripts (Cloudflare),
   Met search endpoint is 410. Downscale to 2,600 px / q86 before the PDF or it balloons.
-- Perspective type corridor: four trapezoid walls (`clip-path: polygon`) + `transform: perspective() rotateY()` on the words.
+- Perspective type corridor (ref 04): CSS `rotateY` FAILED (letters overlap). What works: SVG, one `<text>` per letter with
+  `textLength` + `lengthAdjust="spacingAndGlyphs"`; height follows the vanishing line `h = H − 2.3·dist-from-edge`, width weight
+  `.18 + .82·t^1.7` (fat at the edge, thin at the centre), Anton font-size = h/.86. Butter trapezoid bands drawn as polygons.
+- Grain + SVG wobble filters make printToPDF slow (minutes for 24 pages): render proofs with `--no-pdf` while iterating.
