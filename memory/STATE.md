@@ -1,7 +1,11 @@
 # STATE (rewritten by /wrap; ≤60 lines)
-_Last updated: 2026-12-08 · session 004 (KNOCK-ON EP03 built, MMH flow, mix law, topic scout, media-house README)_
+_Last updated: 2026-12-18 · session 005 (WandaVision video essay for Gato's Screen Studies final: both parts built + mastered)_
 
 ## Where we are
+- **NEW: WandaVision essay "Stay Tuned"** (Screen Studies final, brief PDF in ~/Desktop/Sem 5 FLAME/Video Essay Screen Studies/).
+  2 parts, 4:3 1440×1080, Apple type, Gato's voice clone (one take each), P1 4:23 + P2 4:43 = 9:06. Bible: `projects/wandavision-essay/BIBLE.md`,
+  plans `scripts/plan_p1.py|plan_p2.py` → `build.py` → `Knock On/src/wv/p1|p2.json` (Remotion comps WV01/WV02, kit `src/wv/kit.tsx`).
+  Master: `bash projects/wandavision-essay/scripts/master.sh both` → `Knock On/out/stay_tuned_{part1,part2,full_essay}.mp4`. Coursework only.
 - **Pastiche → a media house, one step at a time** (README roadmap). KNOCK-ON is Gato's lab for audience, editing and taste.
 - **Project: KNOCK-ON** (weird cause→effect chains, real facts). Code in `Knock On/` (Remotion 4). Shared rig: `HostRig`,
   `CaptionTrack`/`buildChunks`, `ui.tsx` (Paper/Source/Credit/Draw/Domino), `lib.ts`; new: `src/mix.tsx` + `src/duck.ts` (envelope duck).
@@ -21,6 +25,7 @@ _Last updated: 2026-12-08 · session 004 (KNOCK-ON EP03 built, MMH flow, mix law
   label on real people or religious imagery.
 
 ## Next 3
+0. Gato reviews `stay_tuned_full_essay.mp4`; notes → re-run plan_pN.py + master.sh (VO is fixed: never regenerate without asking).
 1. Gato signs off EP03 v2 → he uploads (paste `description.md`, pin sources). Add any notes to memory/feedback.md.
 2. EP04: run `pastiche topics`, pick from the top 3 with Gato, `/brief` it in the EP03 kit (MMH flow + mix law).
 3. Audience loop (roadmap step 5): log each episode's views/retention/comment themes in `episodes/` and feed the scorer.

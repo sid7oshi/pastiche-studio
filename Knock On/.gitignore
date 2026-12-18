@@ -1,3 +1,8 @@
 node_modules/
 out/
 tools/cutout
+public/wv
+public/wvd
+public/wv_audio
+public/fonts/apple
+vo/wv/takes/

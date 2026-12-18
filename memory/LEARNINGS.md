@@ -44,6 +44,9 @@
 - vox-explainer genome now counts our own KNOCK-ON renders (3 of 5 refs): cite clean refs (vox-01/02) for targets.
 - R128 momentary (400 ms) smears a hit that lands just before a word into the voiced window: judge SFX masking on 100 ms frames.
 ## remotion (Knock On)
+- Symlinked FILES in public/ pointing outside the project 404 in renders (fonts from /System): copy them. Symlinked media DIRS (public/wv → media/) work.
+- `interpolate` keyframes must be strictly increasing: clamp in/out ramps to the overlay length (WV kit `useInOut`) or short overlays crash the render.
+- Volume > 100 crash = a gain computed from a −120 LUFS reading: files shorter than 400 ms have no momentary loudness; normalise SFX by peak (volumedetect).
 - Use Node 24 (`export PATH=/opt/homebrew/bin:$PATH`). First headless launch can hang on "Waiting for root component" behind a macOS pop-up; it clears on retry.
 - Motion blur = N full `<Frame>` samples at opacity 1/(j+1), clamped to the last hard cut. Draw captions/kickers OUTSIDE the samples or they ghost.
 - Numbers under blur smear: snap the counter's time to the held drawing (`snap()` must match POSTER/FPS: 15 dps → `round((t+1/60)*15)/15`).
@@ -55,6 +58,8 @@
 - Real-photo cut-outs: `Knock On/tools/cutout.swift` (Apple Vision foreground mask, on-device) → RGBA PNG. If it matches the backdrop's colour, hang it OVER the photo frame with a white drop-shadow outline.
 - Mix = `src/mix.tsx` + `src/duck.ts` (tests: `npm run test:mix`); levels from `npm run levels` → `src/audio_levels.json`; QA `python3 vo/check_mix.py <bundle> <Comp> src/epNN/envelope.json`; prop `{"stem":"vo|bed|sfx"}` renders one stem.
 ## voice (ElevenLabs MCP)
+- `creative_generate_speech` defaults to generations_count 2: ALWAYS pass 1 (Gato pays). MCP launch discount bills ~0.5 credit/char.
+- v4 tags ([softly], [wry], [pause]) + one CAPS word give emotion without being read aloud (WER check via mlx-whisper: 0.03, all number formatting).
 - `creative_generate_speech` (eleven_v4) returns per-word alignment in `creative_get_flow_run_status` → skip whisper; drop `[tags]` and dashes.
 - Free tier: 10k chars/month (868 chars per 47 s take), non-commercial + attribution. Wikimedia thumbs: request standard widths (1280px), odd widths 4xx.
 - loudnorm linear to TP −1 can land at −0.8 after AAC: target TP −1.4 / I −14.2 and re-measure with ebur128.
@@ -62,6 +67,9 @@
 ## topics (pastiche topics)
 - ANI RSS returns 403 to scripts: fall back to Google News RSS `site:aninews.in` per section; Google 429s bursts → 1.5 s pause + backoff (`MIRROR_PAUSE`, 0 in tests).
 - Dedupe only within a feed family, or the ANI and HN copies of one story merge and lose the cross-source boost.
+## video essays (WandaVision)
+- yt-dlp 403s on some results: `ytsearch10:` + `-i --max-downloads 1` skips blocked ones. YouTube uploads often pillarbox 4:3 inside 16:9 with a TV vignette: cropdetect needs reset=1 and still misses vignettes, so eyeball one frame and override `crop` in meta.
+- No drawtext in this ffmpeg (no freetype): contact sheets are untimed tiles, cell i = start + i*interval.
 ## swift / vision
 - CLT swiftc fails "redefinition of module SwiftBridging": compile with `-vfsoverlay` mapping CommandLineTools/usr/include/swift/bridging.modulemap → empty file. Apple Vision person/instance mattes = no model download (projects/flame-coaches-hype/scripts/vmatte.swift).
 - Picking one person from Vision instances: torso (below centroid) median luma + HSV sat separates a navy suit (L 0.15–0.2, S 0.6) from grey polos (L 0.3+, S 0.4); add a <300 px continuity gate or it jumps to edge people.
