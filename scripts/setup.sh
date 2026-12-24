@@ -43,6 +43,7 @@ claude mcp add -s local blender -e DISABLE_TELEMETRY=true -- /opt/homebrew/bin/u
 say "Global /pastiche skill link + 'pastiche' shell launcher"
 mkdir -p "$HOME/.claude/skills"
 ln -sfn "$R/.claude/skills/pastiche" "$HOME/.claude/skills/pastiche"
+bash "$R/scripts/link_skills.sh"
 if ! grep -q "# >>> pastiche studio >>>" "$HOME/.zshrc" 2>/dev/null; then
   cat >> "$HOME/.zshrc" <<ZRC
 

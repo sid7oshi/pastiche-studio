@@ -38,5 +38,9 @@ node_modules/
 .claude/settings.local.json
 .DS_Store
 
+# --- local only: coursework and private notes (see CLAUDE.md hard rules) ---
+*.local.md
+*.local.tsx
+
 # --- third-party footage (Rockstar/Take-Two): fair-use inserts, never in git ---
 Knock On/public/rockstar/

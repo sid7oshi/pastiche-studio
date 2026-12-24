@@ -34,7 +34,8 @@ Persona, rules and workflow: `.claude/skills/pastiche/SKILL.md` (run `/pastiche`
 - Media never goes to git (>100 MB limit; `media/` is gitignored). Commit analysis, frames ≤320 px, notes, code.
 - Never touch Gato's assignment footage or `.prproj` files outside a project he names
   (`~/Desktop/claude editor/raw`, `~/Desktop/claude editor/action sequence exercise `).
-- Never post, publish or upload anything public. The GitHub repo is PRIVATE.
+- Never post, publish or upload anything public. The GitHub repo is PUBLIC and Gato has OK'd pushing Pastiche to it, so before every push:
+  coursework never goes in (it's local only: `memory/COURSEWORK.local.md`), nor secrets, private numbers or unreleased client work.
 - Licences matter (this becomes a company): log every external asset in `assets/REGISTRY.md` with its licence.
   BBC Rewind SFX are personal/educational only, never in client or monetised work.
 - End every working session with `/wrap`: it keeps the next session cheap.

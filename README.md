@@ -95,7 +95,7 @@ memory/                   STATE, LEARNINGS (tool gotchas), feedback (verdicts), 
 projects/<p>/             brief, EDL, beats, approvals (text only)
 tools/                    `pastiche` CLI (Python 3.12, uv) + pytest suite
 episodes/                 to-publish/, audience.jsonl + AUDIENCE.md (created by the first /learn)
-scripts/                  setup.sh, research.sh (last30days, locked down), pr.mjs (Premiere bridge), pr_build.mjs (EDL → verified timeline)
+scripts/                  setup.sh, link_skills.sh, research.sh (last30days, locked down), pr.mjs (Premiere bridge), pr_build.mjs (EDL → verified timeline)
 assets/                   REGISTRY.md (licences), luts/, presets/, sfx/catalog.tsv
 vendor/                   pinned submodules: Premiere MCP, ghost-editor, claude-shorts, iart motion packs, threejs-skills,
                           last30days, youtube-agent-skill, instagram-agent-skill
@@ -110,7 +110,11 @@ cd pastiche-studio && bash scripts/setup.sh
 Then once: AE > Settings > Scripting & Expressions > *Allow Scripts to Write Files and Access Network*; Premiere >
 Window > Extensions > *MCP Bridge (CEP)*; open Blender. Check everything with `pastiche doctor`.
 
-Already cloned it before v0.2? `git pull && git submodule update --init --depth 1`.
+Already cloned it before v0.2? `git pull && git submodule update --init --depth 1 && bash scripts/link_skills.sh`.
+
+**Use the skills from any folder.** `scripts/link_skills.sh` (setup runs it) links all 25 `yt-*`, `ig-*` and `last30days` skills into
+`~/.claude/skills`, so `/yt-script`, `/ig-caption` or `/last30days` work in every Claude Code session, in your voice. Inside this repo,
+prefer `/yt`, `/ig` and `/research`: they add the house rules and the locked-down research settings.
 
 ## The three social packs
 Pinned as submodules, unmodified, MIT licensed. Our rules sit on top in `.claude/skills/pastiche/references/social.md`.

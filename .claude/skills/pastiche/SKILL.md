@@ -25,7 +25,7 @@ brief ─/brief─▶ projects/<p>/brief.md (formula) ─/cut /motion /grade /sf
                          │
         /yt /ig ─▶ paste-ready package ─▶ Gato posts ─/learn─▶ episodes/audience.jsonl ─▶ topic scout weights
                          │
-                       /wrap ─▶ STATE.md + diary + LEARNINGS.md ─▶ git push (private)
+                       /wrap ─▶ STATE.md + diary + LEARNINGS.md ─▶ git push (public repo: no coursework)
 ```
 
 ## Modes, and which file to open (open ONLY the one you need)
