@@ -66,6 +66,9 @@
 
 ## topics (pastiche topics)
 - ANI RSS returns 403 to scripts: fall back to Google News RSS `site:aninews.in` per section; Google 429s bursts → 1.5 s pause + backoff (`MIRROR_PAUSE`, 0 in tests).
+- ANI has no public API, only RSS (403 to scripts, still true 2026-12-24). `pastiche ani` = Google News `site:aninews.in`; drop titles ≤3 words (tag pages).
+- last30days: the uv Python has no CA bundle, so every source fails TLS yet it exits 0 with 0 results. `scripts/research.sh` sets SSL_CERT_FILE; read "Partial Coverage", not the exit code.
+- last30days would download + run a native binary and check the Keychain on first run: wrapper pins LAST30DAYS_ENGINE=python, LAST30DAYS_SKIP_KEYCHAIN=1. Keyless Reddit is blocked from here; YouTube + HN work.
 - Dedupe only within a feed family, or the ANI and HN copies of one story merge and lose the cross-source boost.
 ## video essays (WandaVision)
 - yt-dlp 403s on some results: `ytsearch10:` + `-i --max-downloads 1` skips blocked ones. YouTube uploads often pillarbox 4:3 inside 16:9 with a TV vignette: cropdetect needs reset=1 and still misses vignettes, so eyeball one frame and override `crop` in meta.

@@ -1,7 +1,9 @@
 # STATE (rewritten by /wrap; ≤60 lines)
-_Last updated: 2026-12-18 · session 005 (WandaVision video essay for Gato's Screen Studies final: both parts built + mastered)_
+_Last updated: 2026-12-24 · v0.2: YouTube + Instagram desks, last30days research, ANI search, audience loop (session 005 = WandaVision essay)_
 
 ## Where we are
+- **v0.2 (Gato, 24 Dec): Pastiche is now a taste-based editor that learns from him AND runs YT/IG for faceless media.** `/research` `/yt` `/ig` `/learn`,
+  playbook `references/social.md`, voice `style/VOICE.md` (handles still TODO), `pastiche ani|audience`. Never posts; he does.
 - **NEW: WandaVision essay "Stay Tuned"** (Screen Studies final, brief PDF in ~/Desktop/Sem 5 FLAME/Video Essay Screen Studies/).
   2 parts, 4:3 1440×1080, Apple type, Gato's voice clone (one take each), P1 4:23 + P2 4:43 = 9:06. Bible: `projects/wandavision-essay/BIBLE.md`,
   plans `scripts/plan_p1.py|plan_p2.py` → `build.py` → `Knock On/src/wv/p1|p2.json` (Remotion comps WV01/WV02, kit `src/wv/kit.tsx`).
@@ -28,7 +30,7 @@ _Last updated: 2026-12-18 · session 005 (WandaVision video essay for Gato's Scr
 0. Gato reviews `stay_tuned_full_essay.mp4`; notes → re-run plan_pN.py + master.sh (VO is fixed: never regenerate without asking).
 1. Gato signs off EP03 v2 → he uploads (paste `description.md`, pin sources). Add any notes to memory/feedback.md.
 2. EP04: run `pastiche topics`, pick from the top 3 with Gato, `/brief` it in the EP03 kit (MMH flow + mix law).
-3. Audience loop (roadmap step 5): log each episode's views/retention/comment themes in `episodes/` and feed the scorer.
+3. Once an episode is live: `/learn <slug> <url>`. The audience loop is built but has 0 posts; it needs 4 per platform to say anything.
 
 ## Open decisions for Gato
 - **ElevenLabs is free tier = non-commercial + attribution.** Paid plan before any monetised upload (regen VO, same script).

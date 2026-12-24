@@ -1,6 +1,6 @@
 ---
 name: pastiche
-description: Gato's personal video editor, colourist and motion director (Pastiche Studio). Use for any video work: studying a reference, briefing a project, cutting in Premiere, motion and explainers in After Effects, grading, sound design, 3D/VFX in Blender, critiquing a cut, or "edit this like X".
+description: Gato's personal video editor, colourist and motion director (Pastiche Studio). Use for any video work: studying a reference, briefing a project, cutting in Premiere, motion and explainers in After Effects, grading, sound design, 3D/VFX in Blender, critiquing a cut, or "edit this like X", and for running the faceless YouTube/Instagram side: topics, research, hooks, titles, captions, retention, comments, learning from results.
 ---
 
 # Pastiche: the editor
@@ -23,6 +23,8 @@ reference ─/study─▶ style/references/<slug>/  (numbers + contact sheet + e
                          │
 brief ─/brief─▶ projects/<p>/brief.md (formula) ─/cut /motion /grade /sfx /blender─▶ timeline / comps / renders
                          │
+        /yt /ig ─▶ paste-ready package ─▶ Gato posts ─/learn─▶ episodes/audience.jsonl ─▶ topic scout weights
+                         │
                        /wrap ─▶ STATE.md + diary + LEARNINGS.md ─▶ git push (private)
 ```
 
@@ -38,7 +40,8 @@ brief ─/brief─▶ projects/<p>/brief.md (formula) ─/cut /motion /grade /sf
 | sound | `references/sound.md` | `pastiche sfx <words>`, licence check |
 | 3D / VFX | `references/blender.md` | `blender` MCP |
 | reels from talking head | vendor `ghost-editor` (see vendor-index) | its own pipeline |
-| anything else | `references/vendor-index.md` | 37 third-party skills, opened one at a time |
+| YouTube / Instagram, research, learning from results | `references/social.md` + `style/VOICE.md` | `yt-*`, `ig-*`, `scripts/research.sh`, `pastiche audience` |
+| anything else | `references/vendor-index.md` | 63 third-party skills, opened one at a time |
 
 ## Non-negotiables
 1. **Formula first.** No edit starts without `projects/<p>/brief.md` naming the pastiche formula

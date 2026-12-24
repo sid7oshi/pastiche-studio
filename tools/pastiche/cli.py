@@ -18,6 +18,9 @@
   pastiche gemini                                                        key + model check (never prints the key)
   pastiche sfx-fetch                                                     fetch the free Mixkit kit into media/sfx/mixkit
   pastiche topics [--limit 15] [--out DIR] [--json]                       topic scout: ANI RSS + Hacker News -> projects/_topics/<date>.md
+  pastiche ani <words...> [--days 30] [--limit 20]                       search ANI's own headlines on a subject
+  pastiche audience log <slug> --platform yt|ig [--url U] [--views N]    record how a published post did (YouTube URL fills itself in)
+  pastiche audience report                                               rank posts vs our own median -> episodes/AUDIENCE.md
   pastiche diary "<title>" ["<body>"]                                    append to memory/diary/<today>.md
   pastiche budget                                                        check the always-read files stay small
   pastiche doctor                                                        toolchain + MCP health
@@ -122,6 +125,25 @@ def main(argv: list[str] | None = None) -> int:
     tp.add_argument("--limit", type=int, default=15)
     tp.add_argument("--out", help="output folder (default projects/_topics)")
     tp.add_argument("--json", action="store_true", help="print the ranked list as JSON instead of a table")
+    an = sub.add_parser("ani")
+    an.add_argument("words", nargs="+")
+    an.add_argument("--days", type=int, default=30)
+    an.add_argument("--limit", type=int, default=20)
+    au = sub.add_parser("audience")
+    asub = au.add_subparsers(dest="audience_cmd", required=True)
+    al = asub.add_parser("log")
+    al.add_argument("slug")
+    al.add_argument("--platform", choices=["yt", "ig"], required=True)
+    al.add_argument("--url", default="")
+    al.add_argument("--title", default="")
+    al.add_argument("--hook", default="", help="the first spoken line")
+    al.add_argument("--theme", default="", help="what the comments argued about")
+    al.add_argument("--date", help="date of the reading (default today)")
+    for m in ("views", "likes", "comments", "shares", "saves", "follows"):
+        al.add_argument(f"--{m}", type=int)
+    al.add_argument("--hold3", type=float, help="%% still watching at 3 s")
+    al.add_argument("--watched", type=float, help="average %% watched")
+    asub.add_parser("report")
     d = sub.add_parser("diary")
     d.add_argument("title")
     d.add_argument("body", nargs="?", default="")
@@ -236,6 +258,31 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"feed note: {e}", file=sys.stderr)
             print(f"-> {paths.rel(md)}")
         return 0 if ranked else 1
+    elif a.cmd == "ani":
+        from .topics import search_ani
+        got = search_ani(" ".join(a.words), a.days, a.limit)
+        for s in got:
+            print(f"{s.published[:10] or '?':<10}  {s.title}\n            {s.url}")
+        print(f"{len(got)} ANI headlines, last {a.days} days", file=sys.stderr)
+        return 0 if got else 1
+    elif a.cmd == "audience":
+        from . import audience
+        if a.audience_cmd == "report":
+            f, txt = audience.report()
+            print(txt + f"-> {paths.rel(f)}")
+            return 0
+        vals = {m: getattr(a, m) for m in audience.METRICS}
+        title = a.title
+        if a.platform == "yt" and a.url:
+            pub = audience.youtube_stats(a.url)
+            title = title or pub.pop("title")
+            vals.update({k: v for k, v in pub.items() if k in vals and vals[k] is None})
+        try:
+            row = audience.log(a.slug, a.platform, title=title, hook=a.hook, theme=a.theme, url=a.url, date=a.date, **vals)
+        except ValueError as e:
+            print(f"not logged: {e}", file=sys.stderr)
+            return 1
+        print(json.dumps(row, ensure_ascii=False))
     elif a.cmd == "diary":
         from .housekeeping import diary
         print(paths.rel(diary(a.title, a.body)))

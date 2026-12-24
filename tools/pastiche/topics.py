@@ -29,7 +29,7 @@ from dataclasses import asdict, dataclass, field
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
-from . import paths
+from . import audience, paths
 
 UA = "pastiche-topic-scout/1.0"
 TIMEOUT = 20
@@ -52,6 +52,7 @@ ANI_GNEWS_Q = {"national": "site:aninews.in/news/national", "business": "site:an
                "science": "site:aninews.in (science OR ISRO OR researchers OR study)",
                "health": "site:aninews.in (health OR doctors OR hospital OR disease)"}
 MIRROR_PAUSE = 1.5  # seconds between mirror calls: Google News answers bursts with HTTP 429
+GNEWS_ANI_SEARCH = "https://news.google.com/rss/search?q={q}+when:{days}d&hl=en-IN&gl=IN&ceid=IN:en"
 HN_FRONT = "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=60"
 HN_RECENT = "https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters=points%3E80,created_at_i%3E{since}&hitsPerPage=60"
 HN_FIREBASE_TOP = "https://hacker-news.firebaseio.com/v0/topstories.json"
@@ -184,6 +185,17 @@ def fetch_ani(feeds: dict[str, str] | None = None, errors: list[str] | None = No
     return stories
 
 
+def search_ani(query: str, days: int = 30, limit: int = 20) -> list[Story]:
+    """ANI's own headlines about a subject, newest first (Google News index of aninews.in; ANI has no search API)."""
+    if not query.strip():
+        raise ValueError("search_ani needs a query")
+    url = GNEWS_ANI_SEARCH.format(q=urllib.parse.quote_plus(f"site:aninews.in {query.strip()}"), days=max(1, int(days)))
+    got = parse_rss(_get_patient(url), "ani:search")
+    # ANI's tag pages ("Crop Prices", "Latest News on onion") come back as items: they aren't stories
+    got = [s for s in got if len(s.title.split()) > 3 and not s.title.lower().startswith("latest news on ")]
+    return sorted(got, key=lambda s: s.published, reverse=True)[:limit]
+
+
 def fetch_hn(now: dt.datetime | None = None, errors: list[str] | None = None) -> list[Story]:
     now = now or dt.datetime.now(dt.timezone.utc)
     since = int((now - dt.timedelta(hours=36)).timestamp())
@@ -224,14 +236,17 @@ def tokens(text: str) -> set[str]:
     return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) > 2 and w not in STOP}
 
 
-def score_story(s: Story) -> Story:
+def score_story(s: Story, learned: dict[str, float] | None = None) -> Story:
+    """`learned` = audience multipliers per bucket (audience.weights()); none = the formula as written."""
+    learned = learned or {}
     text = _norm(f"{s.title} {s.summary if not s.source == 'hn' else ''}")
     score, why = 0.0, []
     for name, (w, terms) in BUCKETS.items():
         hits = [t for t in terms if _has(text, t)]
         if hits:
-            score += w * min(len(hits), 2)  # two hits max per bucket: no keyword stuffing
-            why.append(f"{name}: {', '.join(hits[:3])}")
+            k = learned.get(name, 1.0)
+            score += w * k * min(len(hits), 2)  # two hits max per bucket: no keyword stuffing
+            why.append(f"{name}: {', '.join(hits[:3])}" + (f" (audience ×{k})" if k != 1.0 else ""))
     pw, pterms = PENALTY
     bad = [t for t in pterms if _has(text, t)]
     if bad:
@@ -304,9 +319,10 @@ def cross_boost(stories: list[Story], bonus: float = 2.0) -> None:
                         s.why.append(f"cross-source: {', '.join(sorted(shared)[:3])}")
 
 
-def rank(stories: list[Story], covered: list[set[str]] | None = None, limit: int = 15) -> list[Story]:
+def rank(stories: list[Story], covered: list[set[str]] | None = None, limit: int = 15,
+         learned: dict[str, float] | None = None) -> list[Story]:
     covered = covered if covered is not None else load_covered()
-    scored = [score_story(s) for s in stories]
+    scored = [score_story(s, learned) for s in stories]
     scored = [s for s in scored if not is_covered(s, covered)]
     cross_boost(scored)
     return [s for s in dedupe(scored) if s.score > 0][:limit]
@@ -331,13 +347,13 @@ def render_md(ranked: list[Story], when: dt.datetime, errors: list[str], n_in: i
 
 def scout(limit: int = 15, out_dir: Path | None = None, now: dt.datetime | None = None,
           ani: list[Story] | None = None, hn: list[Story] | None = None,
-          covered_file: Path | None = None) -> tuple[Path, list[Story], list[str]]:
+          covered_file: Path | None = None, audience_file: Path | None = None) -> tuple[Path, list[Story], list[str]]:
     """Fetch both feeds (or use the given lists), rank, write <out_dir>/<date>.md + .json."""
     now = now or dt.datetime.now(dt.timezone.utc)
     errors: list[str] = []
     ani = ani if ani is not None else fetch_ani(errors=errors)
     hn = hn if hn is not None else fetch_hn(now, errors=errors)
-    ranked = rank(ani + hn, covered=load_covered(covered_file), limit=limit)
+    ranked = rank(ani + hn, covered=load_covered(covered_file), limit=limit, learned=audience.weights(audience_file))
     out_dir = out_dir or (paths.ROOT / "projects" / "_topics")
     out_dir.mkdir(parents=True, exist_ok=True)
     md = out_dir / f"{now:%Y-%m-%d}.md"

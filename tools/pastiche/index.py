@@ -108,12 +108,12 @@ def vendor_index() -> str:
             "Third-party skills are NOT auto-loaded. Open the one SKILL.md a task needs, then follow it.", "",
             "| skill | path | use when |", "|---|---|---|"]
     for f in sorted(paths.VENDOR.glob("**/SKILL.md")):
-        if "node_modules" in f.parts:
+        if {"node_modules", "tests", "fixtures"} & set(f.parts):
             continue
         txt = f.read_text(errors="ignore")
         name = re.search(r"^name:\s*(.+)$", txt, re.M)
-        desc = re.search(r"^description:\s*(.+?)(?:\n\w+:|\n---)", txt, re.M | re.S)
-        d = re.sub(r"\s+", " ", (desc.group(1) if desc else "")).strip().strip('"').lstrip("> ").strip()
+        desc = re.search(r"^description:\s*(.+?)(?:\n[\w-]+:|\n---)", txt, re.M | re.S)
+        d = re.sub(r"\s+", " ", (desc.group(1) if desc else "")).strip().strip('"').lstrip(">-| ").strip()
         d = re.sub(r'^This skill should be used when the user asks to ', "", d)
         rows.append(f"| {(name.group(1).strip() if name else f.parent.name)} | `{paths.rel(f)}` | {d[:170]} |")
     out = paths.SKILL / "references" / "vendor-index.md"

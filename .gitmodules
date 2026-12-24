@@ -29,3 +29,12 @@
 [submodule "vendor/b-roll-skills"]
 	path = vendor/b-roll-skills
 	url = https://github.com/iart-ai/b-roll-skills.git
+[submodule "vendor/last30days-skill"]
+	path = vendor/last30days-skill
+	url = https://github.com/mvanhorn/last30days-skill.git
+[submodule "vendor/youtube-agent-skill"]
+	path = vendor/youtube-agent-skill
+	url = https://github.com/Jakeschincariol/youtube-agent-skill.git
+[submodule "vendor/instagram-agent-skill"]
+	path = vendor/instagram-agent-skill
+	url = https://github.com/Jakeschincariol/instagram-agent-skill.git
