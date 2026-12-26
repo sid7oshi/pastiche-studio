@@ -29,6 +29,8 @@
 
 ## blender
 - Blender 5.3. Addon "MCP for Blender" installed + enabled persistently (blender_mcp.py in ~/Library/Application Support/Blender/5.3/scripts/addons). Server auto-starts when Blender opens.
+- Cycles/Metal crashes when big objects or volumes change visibility mid-run with persistent data: render in chunks, shrink instead of hide. One render at a time.
+- Auto weights fail on scans: weight by smoothing over the surface. More craft in `blender/`.
 - MCP server started with DISABLE_TELEMETRY=true.
 
 ## analysis (pastiche study)

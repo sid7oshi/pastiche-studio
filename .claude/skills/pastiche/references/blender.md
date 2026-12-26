@@ -13,3 +13,5 @@ Workflow
 4. Render to an EXR or PNG sequence in `media/renders/<project>/blender/` and comp in AE (grain/halation pass so it matches the footage).
 5. Match the camera to footage: same focal length and sensor (log it in the brief); for tracked shots use AE's 3D camera tracker and export.
 The MCP can also run Python in Blender. Keep the scripts in `projects/<p>/blender/*.py` so shots can be rebuilt.
+
+Craft notes from finished work (scroll films, scanned figures, product sets, traps): `blender/README.md`. Open one file, not all.

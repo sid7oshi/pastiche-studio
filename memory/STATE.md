@@ -1,5 +1,5 @@
 # STATE (rewritten by /wrap; ≤60 lines)
-_Last updated: 2026-12-24 · v0.2: YouTube + Instagram desks, last30days research, ANI search, audience loop_
+_Last updated: 2026-12-26 · v0.2: YouTube + Instagram desks, last30days research, ANI search, audience loop_
 
 ## Where we are
 - **v0.2 (Gato, 24 Dec): Pastiche is now a taste-based editor that learns from him AND runs YT/IG for faceless media.** `/research` `/yt` `/ig` `/learn`,
@@ -22,6 +22,8 @@ _Last updated: 2026-12-24 · v0.2: YouTube + Instagram desks, last30days researc
 - Laws now: every render ships with description.md · `vo/check_mix.py` PASS before showing a render · real photos for every
   depicted object (props too), drawn only for data/diagrams · no like/subscribe CTAs, end on a question · never stamp a negative
   label on real people or religious imagery.
+
+- **3D craft notes (26 Dec):** `blender/README.md`. Scroll films, scanned figures, product sets, traps. From a client site that stays unnamed until it is live.
 
 ## Next 3
 1. Gato signs off EP03 v2 → he uploads (paste `description.md`, pin sources). Add any notes to memory/feedback.md.
